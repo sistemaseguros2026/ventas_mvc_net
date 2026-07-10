@@ -1,0 +1,269 @@
+﻿<style>
+    .credito-cancelado td {
+        background-color: #ccffcc;
+    }
+
+    .pago-eliminado td {
+        background-color: #fcf4f2;
+        color: #e06e5a !important;
+    }
+</style>
+<div class="page-header">
+    <h1>Ventas a Crédito</h1>
+</div>
+<div class="row" id="divCredito">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12" id="divVentaBusqueda">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblVenta">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_CreditoVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        <input type="text" id="txtNroPedidoFiltro" class="form-control input-large" placeholder="N° Pedido" maxlength="16" style="max-width:120px" />
+                                        <select class="form-control" id="ddlTipoComprobanteFiltro" data-bind="options: _CreditoVM.Comprobantes, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO', optionsCaption: 'Tipo Comprobante'"></select>
+                                        <input type="text" id="txtNroSerieFiltro" class="form-control input-large" placeholder="N° Serie" maxlength="20" style="max-width:80px" />
+                                        <input type="text" id="txtNroComprobanteFiltro" class="form-control input-large" placeholder="N° Comprobante" maxlength="20" style="max-width:100px" />
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" id="txtFechaVentaFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width:100px" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <input type="checkbox" id="chkTodos" class="ace ace-checkbox-2" data-bind="click:_CreditoVM.BuscarTodos">
+                                        <span class="lbl"></span>
+                                        <label>
+
+                                            <span class="label label-warning arrowed-in-left arrowed">Ver Todos los Créditos</span>
+
+                                        </label>
+                                    </div>
+
+                                </div>
+                                <div class="col-xs-2">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_CreditoVM.Excel">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color:green"></i>
+                                        </button>
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>CLIENTE</th>
+                                <th>TIPO COMPROBANTE</th>
+                                <th>N° COMPROBANTE</th>
+                                <th>FECHA Venta</th>
+                                <th>TOTAL VENTA S/.</th>
+                                <th>NRO. DIAS CREDITO</th>
+                                <th>FECHA DE VENCIMIENTO</th>
+                                <th>DIAS VENCIDOS</th>
+                                <th>PAGADO S/.</th>
+                                <th>PENDIENTE S/.</th>
+                                <th>ESTADO</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _CreditoVM.Grilla().Data().length>0 -->
+                            <!--ko foreach:_CreditoVM.Grilla().Data()-->
+                            <tr data-bind="css:DADO_BAJA?'anulado':(ESTADO_PAGO=='1'?'credito-cancelado':'')">
+                                <td>
+                                    <div class="hidden-sm hidden-xs action-buttons">
+                                        <!--ko if: ESTADO_PAGO=='2'&& !DADO_BAJA -->
+                                        <a class="green" data-bind="click:_CreditoVM.Pagar" title="Pagar">
+                                            <i class="ace-icon fa fa-money bigger-130"></i>
+                                        </a>
+                                        <!-- /ko -->
+                                        <a data-bind="click:_CreditoVM.VerPagos" title="Ver Pagos">
+                                            <i class="ace-icon fa fa-list-alt bigger-130"></i>
+                                        </a>
+                                        <a class="green" data-bind="click:_CreditoVM.ImprimirItem" title="Imprimir Comprobante">
+                                            <i class="ace-icon fa fa-print bigger-130" style="color:#555555"></i>
+                                        </a>
+
+
+
+                                    </div>
+                                </td>
+                                <td class="text-left" data-bind="text:CLIENTE_NOMBRE"></td>
+                                <td class="text-center" data-bind="text:ID_TIPO_COMPROBANTE_NOMBRE"></td>
+                                <td class="text-center" data-bind="text:SERIE_COMPROBANTE+'-'+NUMERO_COMPROBANTE"></td>
+                                <td class="text-center" data-bind="text:FECHA_VENTA"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_VENTA)"></td>
+                                <td class="text-center" data-bind="text:DIAS_CREDITO"></td>
+                                <td class="text-center" data-bind="text:FECHA_PLAZO_CREDITO"></td>
+                                <td class="text-center" data-bind="text:DIAS_FUERA_CREDITO"></td>
+
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_PAGADO)"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_VENTA-TOTAL_PAGADO)"></td>
+
+                                <td class="text-right" data-bind="text:ESTADO_PAGO_NOMBRE"></td>
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _CreditoVM.Grilla().Data().length==0 -->
+                            <tr>
+                                <td colspan="12">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="12">
+                                    <datagrid-pagination params='observableGrid:_CreditoVM.Grilla'></datagrid-pagination>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!--PAGAR-->
+    <div id="divPagarVenta">
+        <div class="row">
+            <form id="frmPagarVenta">
+                <div class="form-row">
+                    <div class="col-sm-4">
+                        <label>Tipo Comprobante</label>
+                        <input type="text" class="form-control " data-bind="value:_CreditoVM.Venta().ID_TIPO_COMPROBANTE_VENTA_NOMBRE" readonly />
+                    </div>
+                    <div class="col-sm-4">
+                        <label>N° Comprobante</label>
+                        <input type="text" class="form-control " data-bind="value:_CreditoVM.Venta().SERIE_COMPROBANTE()+'-'+_CreditoVM.Venta().NUMERO_COMPROBANTE()" readonly />
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Fecha</label>
+                        <div class='input-group date'>
+                            <input type="text" class="form-control" id="txtFechaPago" name="txtFechaPago" />
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                        </div>
+                        <label id="txtFechaPago-error" class="error help-block" for="txtFechaPago" style="display: none; color: #a94442"></label>
+                    </div>
+
+                </div>
+
+                <hr style="border-top-color: #7aa1b4;" />
+                <div class="form-row">
+
+                    <div class="col-sm-4">
+                        <label>Total Venta S/.</label>
+                        <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_CreditoVM.TotalVenta())" style="background-color: #edf3ea !important; text-align: right; font-weight: bold; color: #7b9e6c !important; font-size: 20px; border-color: #87b87f">
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Forma de Pago</label>
+                        <select class="form-control" name="ddlFormaPago" data-bind="options: _CreditoVM.TipoFormaPago, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO', value:_CreditoVM.Venta().ID_TIPO_FORMA_PAGO"></select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>N° Recibo</label>
+                        <input type="text" class="form-control" name="txtNroRecibo" data-bind="value:_CreditoVM.Venta().NRO_RECIBO">
+
+
+                    </div>
+                </div>
+                <div class="form-row" data-bind="visible:_CreditoVM.Venta().ID_TIPO_FORMA_PAGO()!=CONF.CONSTANTE.ID_TIPO_FORMA_PAGO.EFECTIVO">
+                    <div class="col-sm-12">
+                        <label>Bancos</label>
+                        <select class="form-control" name="ddlBancos" data-bind="options: _CreditoVM.Bancos, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO', value:_CreditoVM.Venta().ID_BANCO"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-sm-4">
+                        <label>Importe Recibido S/.</label>
+                        <input type="text" id="txtImporteRecibido" name="txtImporteRecibido" class="form-control" data-bind="value: _CreditoVM.ImporteRecibido" style="text-align: right; font-weight: bold; font-size: 18px; border-color: #3175b0" maxlength="18" />
+                        <label id="txtImporteRecibido-error" class="error help-block" for="txtImporteRecibido" style="display: none; color: #a94442"></label>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Devolución S/.</label>
+                        <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_CreditoVM.Devolucion())" style="background-color: #fcf8e3 !important; text-align: right; font-weight: bold; color: #ab4842 !important; font-size: 18px; border-color: #ab4842" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Total Pagar S/.</label>
+                        <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_CreditoVM.TotalPagar())" style="background-color: #edf3ea !important; text-align: right; font-weight: bold; color: #7b9e6c !important; font-size: 26px; border-color: #87b87f">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!--VER PAGOS-->
+    <div id="divListarPagos">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>N° PAGO</th>
+                                <th>FORMA DE PAGO</th>
+                                <th>FECHA</th>
+                                <th>MONTO</th>
+                                <th>N° RECIBO</th>
+                                <th>ESTADO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _CreditoVM.GrillaPagos().length>0 -->
+                            <!--ko foreach:_CreditoVM.GrillaPagos()-->
+                            <tr data-bind="css:ESTADO==2?'pago-eliminado':''">
+                                <td>
+                                    <div class="hidden-sm hidden-xs action-buttons">
+                                        <!--ko if: ESTADO!=2 -->
+                                        <a data-bind="click:_CreditoVM.PagoEditar" title="Editar">
+                                            <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                        </a>
+                                        <!--ko if: NRO_PAGO!=1 -->
+                                        <a class="red" data-bind="click:_CreditoVM.PagoEliminar" title="Ver Pagos">
+                                            <i class="ace-icon fa fa-trash bigger-130"></i>
+                                        </a>
+                                        <!-- /ko -->
+                                        <!-- /ko -->
+                                    </div>
+                                </td>
+                                <td class="text-left" data-bind="text:NRO_PAGO"></td>
+                                <td class="text-left" data-bind="text:ID_TIPO_FORMA_PAGO_NOMBRE"></td>
+                                <td class="text-center" data-bind="text:FECHA"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(MONTO)"></td>
+                                <td class="text-center" data-bind="text:NRO_RECIBO"></td>
+                                <td class="text-center" data-bind="text:(ESTADO==1?'ACTIVO':'ELIMINADO')"></td>
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _CreditoVM.GrillaPagos().length==0 -->
+                            <tr>
+                                <td colspan="6">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="6"></td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Styles.Render("~/Content/css-jquery-ui")
+@Scripts.Render("~/bundles/venta/js-credito")
+

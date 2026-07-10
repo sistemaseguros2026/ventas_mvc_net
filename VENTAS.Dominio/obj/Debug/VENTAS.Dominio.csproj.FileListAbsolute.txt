@@ -1,0 +1,12 @@
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\bin\Debug\VENTAS.Dominio.dll
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\bin\Debug\VENTAS.Dominio.pdb
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\obj\Debug\VENTAS.Dominio.dll
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\obj\Debug\VENTAS.Dominio.pdb
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\obj\Debug\VENTAS.Dominio.csproj.AssemblyReference.cache
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\obj\Debug\VENTAS.Dominio.csproj.CoreCompileInputs.cache
+D:\V1.1\VENTAS.Dominio\bin\Debug\VENTAS.Dominio.dll
+D:\V1.1\VENTAS.Dominio\bin\Debug\VENTAS.Dominio.pdb
+D:\V1.1\VENTAS.Dominio\obj\Debug\VENTAS.Dominio.csproj.AssemblyReference.cache
+D:\V1.1\VENTAS.Dominio\obj\Debug\VENTAS.Dominio.csproj.CoreCompileInputs.cache
+D:\V1.1\VENTAS.Dominio\obj\Debug\VENTAS.Dominio.dll
+D:\V1.1\VENTAS.Dominio\obj\Debug\VENTAS.Dominio.pdb

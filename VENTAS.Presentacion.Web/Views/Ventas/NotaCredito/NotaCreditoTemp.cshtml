@@ -1,0 +1,18 @@
+﻿<div class="page-header">
+    <h1>Nota de Crédito</h1>
+</div>
+<div class="row" id="divNotaCredito">
+    <!--BANDEJA-->
+    <div class="col-xs-12 partial-view" id="divBandeja" data-url="/Ventas/NotaCredito/Bandeja">
+    </div>
+    <!--MANTENIMIENTO-->
+    <div class="col-xs-12 partial-view" id="divMantenimiento" style="display:none" data-url="/Ventas/NotaCredito/Mantenimiento">
+    </div>
+   
+    <!--GENERAR VENTA-->
+    @*<div id="divRegistrarNotaCredito" class="partial-view" data-url="/Ventas/NotaCredito/Generar">
+    </div>*@
+   
+</div>
+@Scripts.Render("~/bundles/venta/js-nota-credito-temp")
+

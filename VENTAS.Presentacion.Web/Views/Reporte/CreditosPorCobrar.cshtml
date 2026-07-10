@@ -1,0 +1,104 @@
+﻿<style>
+    /*.tr-cabecera-info th {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #3175b0;
+        font-size: 12px;
+    }*/
+</style>
+<div class="page-header">
+    <h1>Créditos por Cliente por Cobrar</h1>
+</div>
+<div class="row" id="divCreditosPorCobrar">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12" id="divBusqueda">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblBusqueda">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_CreditosPorCobrarVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        <input type="text" id="txtFiltro" class="form-control input-large" placeholder="Digite un texto a buscar" maxlength="16" style="max-width:120px" />
+                                    </div>
+
+                                </div>
+                                <div class="col-xs-2">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_CreditosPorCobrarVM.ExcelTodo">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color:green"></i>
+                                        </button>
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr class="tr-cabecera-info">
+                                <th colspan="6" class="text-left"><span  data-bind="text:('Nro. Total de Creditos: '+_CreditosPorCobrarVM.Grilla().length)"></span></th>
+                                <th style="background-color: #fee074 !important;"><span  data-bind="text:('Pendiente:S/. '+formatoMilesDecimal(_CreditosPorCobrarVM.MontoTotalPendiente()))"></span></th>
+                                <th><span data-bind="text:('Total: S/.'+formatoMilesDecimal(_CreditosPorCobrarVM.MontoTotalVenta()))"></span></th>
+                            </tr>
+                        <tr>
+                            <th></th>
+                            <th>CLIENTE</th>
+                            <th>DIRECCION</th>
+                            <th>ÚLIMA FECHA DE PAGO</th>
+                            <th>DÍAS TRANSCURRIDOS</th>
+                            <th>TOTAL PAGADO S/.</th>
+                            <th>TOTAL PENDIENTE S/.</th>
+                            <th>TOTAL S/.</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _CreditosPorCobrarVM.Grilla().length>0 -->
+                            <!--ko foreach:_CreditosPorCobrarVM.Grilla()-->
+                            <tr>
+                                <td>
+                                    <div class="hidden-sm hidden-xs action-buttons">
+                                        <a class="green" data-bind="click:_CreditosPorCobrarVM.Excel" title="Imprimir Detalle">
+                                            <i class="ace-icon fa fa-print bigger-130" style="color:#555555"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                                <td class="text-left" data-bind="text:CLIENTE_NOMBRE"></td>
+                                <td class="text-center" data-bind="text:DIRECCION_CLIENTE"></td>
+                                <td class="text-center" data-bind="text:ULTIMA_FECHA_PAGO"></td>
+                                <td class="text-center" data-bind="text:DIAS_ULTIMA_FECHA_PAGO"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_PAGADO)"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_PAGO_PENDIENTE)"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_VENTA)"></td>
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _CreditosPorCobrarVM.Grilla().length==0 -->
+                            <tr>
+                                <td colspan="6">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="6">
+                                    
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+   
+</div>
+
+
+@Scripts.Render("~/bundles/reporte/js-creditos-por-cobrar")

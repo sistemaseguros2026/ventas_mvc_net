@@ -1,0 +1,205 @@
+﻿<div class="page-header">
+    <h1>Flujo de Caja Mensual</h1>
+</div>
+<div class="row" id="divReporte">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12" id="divBusqueda">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="col-xs-10">
+                    <div class="form-inline">
+                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_ReporteVM.Buscar">
+                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                        </button>
+
+                        <div class='input-group date'>
+                            <input type="text" class="form-control" id="txtFechaInicioFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width: 100px" />
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                        </div>
+                        <div class='input-group date'>
+                            <input type="text" class="form-control" id="txtFechaFinFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width: 100px" />
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-xs-2">
+
+                    <!--BOTONES-->
+                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_ReporteVM.ExcelTodo">
+                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color: green"></i> Descargar Reporte
+                        </button>
+
+                    </div>
+                    <!--BOTONES-->
+                </div>
+            </div>
+        </div>
+        <div class="space"></div>
+        <div class="row">
+            
+            <div class="col-xs-6">
+                <div class="datagrid">
+                    <table>
+                        <caption>
+                            FLUJO MENSUAL
+                        </caption>
+                        <thead>
+                        <tr>
+
+                            <th>TOTAL INGRESO</th>
+                            <th>TOTAL EGRESO</th>
+                            <th>UTILIDADES</th>
+
+                        </tr>
+                        </thead>
+                        <tbody>
+
+                        <tr>
+
+                            <td class="text-right" data-bind="text:formatoMilesDecimal(_ReporteVM.Datos.TOTAL_CONTADO()+_ReporteVM.Datos.TOTAL_AMOTIZADO())"></td>
+                            <td class="text-right" data-bind="text:formatoMilesDecimal(_ReporteVM.Datos.MONTO_SALIDA())"></td>
+                            <td class="text-right" data-bind="text:formatoMilesDecimal(_ReporteVM.Datos.TOTAL_CONTADO()+_ReporteVM.Datos.TOTAL_AMOTIZADO()-_ReporteVM.Datos.MONTO_SALIDA())"></td>
+                        </tr>
+
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="3"></td>
+                        </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="space"></div>
+        <div class="row">
+            <div class="col-xs-6">
+                <div class="datagrid">
+                    <table>
+                        <caption>
+                            INGRESOS
+                        </caption>
+                        <thead>
+                            <tr>
+
+                                <th>VENTAS AL CONTADO</th>
+                                <th>AMOTIZACIONES</th>
+                                <th>TOTAL INGRESOS</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(_ReporteVM.Datos.TOTAL_CONTADO())"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(_ReporteVM.Datos.TOTAL_AMOTIZADO())"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(_ReporteVM.Datos.TOTAL_CONTADO()+_ReporteVM.Datos.TOTAL_AMOTIZADO())"></td>
+                            </tr>
+
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3"></td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+            <div class="col-xs-6">
+                <div class="datagrid">
+                    <table>
+                        <caption>
+                            VENTAS A CRÉDITO
+                        </caption>
+                        <thead>
+                        <tr>
+
+                            <th>VENTAS A CRÉDITO</th>
+                            <th>TOTAL PAGADO</th>
+                            <th>PENDIENTE</th>
+
+                        </tr>
+                        </thead>
+                        <tbody>
+
+                        <tr>
+
+                            <td class="text-right" data-bind="text:formatoMilesDecimal(_ReporteVM.Datos.TOTAL_CREDITOS())"></td>
+                            <td class="text-right" data-bind="text:formatoMilesDecimal(_ReporteVM.Datos.TOTAL_CREDITO_PAGADO())"></td>
+                            <td class="text-right" data-bind="text:formatoMilesDecimal(_ReporteVM.Datos.TOTAL_CREDITOS()-_ReporteVM.Datos.TOTAL_CREDITO_PAGADO())"></td>
+                        </tr>
+
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="3"></td>
+                        </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <div class="space"></div>
+        <div class="row">
+            <div class="col-xs-6">
+                <div class="datagrid">
+                    <table >
+                        <caption>
+                            DETALLE DE EGRESOS
+                        </caption>
+                        <thead>
+                        <tr>
+
+                            <th>OPERACION</th>
+                            <th>TOTAL S/.</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <!--ko if: _ReporteVM.Datos.EgresosDetalles().length>0 -->
+                        <!--ko foreach:_ReporteVM.Datos.EgresosDetalles()-->
+                        <tr>
+
+                            <td class="text-left" data-bind="text:OPERACION"></td>
+                            <td class="text-right" data-bind="text:formatoMilesDecimal(MONTO_SALIDA())"></td>
+
+
+
+                        </tr>
+                        <!-- /ko -->
+                        <!-- /ko -->
+                        <!-- ko if: _ReporteVM.Datos.EgresosDetalles().length==0 -->
+                        <tr>
+                            <td colspan="2">No se encontraron registros</td>
+                        </tr>
+                        <!-- /ko -->
+                        </tbody>
+                        <tfoot class="paginacion2">
+                        <tr>
+                            <td colspan="2">
+                            </td>
+
+                        </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<script src="~/App_Js/Reportes/FLujoCajaMensual.js"></script>
+
+@*@Scripts.Render("~/bundles/reporte/js-comision-vendedor")*@

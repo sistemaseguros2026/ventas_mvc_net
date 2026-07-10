@@ -1,0 +1,433 @@
+﻿html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f6f9ff !important;
+}
+
+body {
+    overflow: hidden;
+}
+
+/* Fondo general login */
+.login-layout,
+.login-container,
+.main-container {
+    min-height: 100vh;
+    background: #f6f9ff !important;
+}
+
+/* Contenedor principal */
+.login-modern-wrapper {
+    min-height: 100vh;
+    display: flex;
+    background: #f6f9ff;
+}
+
+/* Panel izquierdo */
+.login-modern-left {
+    width: 48%;
+    min-height: 100vh;
+    padding: 55px 70px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #061b56 0%, #073fae 55%, #0758d8 100%);
+    border-top-right-radius: 48% 100%;
+    border-bottom-right-radius: 48% 100%;
+}
+
+    .login-modern-left:before {
+        content: "";
+        position: absolute;
+        width: 480px;
+        height: 480px;
+        right: -180px;
+        bottom: 80px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .07);
+    }
+
+    .login-modern-left:after {
+        content: "";
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        left: -40px;
+        bottom: -40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .08);
+    }
+
+.login-modern-brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 80px;
+}
+
+.login-modern-logo {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: end;
+    gap: 6px;
+}
+
+    .login-modern-logo span {
+        display: block;
+        width: 12px;
+        background: #ffffff;
+        border-radius: 8px 8px 2px 2px;
+    }
+
+        .login-modern-logo span:nth-child(1) {
+            height: 24px;
+        }
+
+        .login-modern-logo span:nth-child(2) {
+            height: 38px;
+            background: #ffd600;
+        }
+
+        .login-modern-logo span:nth-child(3) {
+            height: 52px;
+        }
+
+.login-modern-brand h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+    .login-modern-brand h1 strong {
+        color: #ffd600;
+    }
+
+.login-modern-brand p {
+    margin: 6px 0 0;
+    font-size: 18px;
+    opacity: .95;
+}
+
+.login-modern-title {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    margin-bottom: 35px;
+}
+
+    .login-modern-title h2 {
+        margin: 0 0 18px;
+        font-size: 36px;
+        line-height: 1.22;
+        font-weight: 800;
+    }
+
+        .login-modern-title h2 strong {
+            color: #ffd600;
+        }
+
+    .login-modern-title p {
+        font-size: 17px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, .88);
+    }
+
+.login-modern-divider {
+    position: relative;
+    z-index: 2;
+    width: 430px;
+    height: 1px;
+    background: rgba(255, 255, 255, .25);
+    margin: 30px 0;
+}
+
+/* Lista características */
+.login-modern-features {
+    position: relative;
+    z-index: 2;
+}
+
+.login-feature {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.login-feature-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.login-feature h4 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.login-feature p {
+    margin: 0;
+    font-size: 14px;
+    opacity: .85;
+}
+
+/* Seguridad */
+.login-secure-box {
+    position: relative;
+    z-index: 2;
+    margin-top: 35px;
+    max-width: 440px;
+    padding: 22px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.14);
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+    .login-secure-box .secure-icon {
+        min-width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+    }
+
+    .login-secure-box h4 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .login-secure-box p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        opacity: .88;
+    }
+
+/* Panel derecho */
+.login-modern-right {
+    width: 52%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+    .login-modern-right:before {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        right: 50px;
+        top: -80px;
+        border-radius: 50%;
+        background: #eef4ff;
+    }
+
+.login-modern-card {
+    width: 520px;
+    padding: 52px 58px 44px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, .13);
+    position: relative;
+    z-index: 2;
+}
+
+.login-card-icon {
+    width: 108px;
+    height: 108px;
+    margin: -18px auto 25px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    box-shadow: 0 12px 35px rgba(37, 99, 235, .16);
+}
+
+.login-modern-card h3 {
+    margin: 0;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.login-modern-card .login-subtitle {
+    text-align: center;
+    margin: 10px 0 34px;
+    color: #64748b;
+    font-size: 15px;
+}
+
+.login-modern-form-group {
+    margin-bottom: 22px;
+}
+
+    .login-modern-form-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        color: #1f2937;
+    }
+
+.login-modern-input {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: all .2s ease;
+}
+
+    .login-modern-input:focus-within {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px rgba(37,99,235,.10);
+    }
+
+    .login-modern-input .input-icon {
+        width: 54px;
+        height: 48px;
+        background: #f8fafc;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .login-modern-input input {
+        flex: 1;
+        height: 48px;
+        border: 0 !important;
+        outline: none !important;
+        box-shadow: none !important;
+        padding: 0 14px;
+        font-size: 15px;
+        color: #111827;
+        background: #f8fbff;
+    }
+
+        .login-modern-input input:focus {
+            box-shadow: none !important;
+        }
+
+.login-form-extra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8px 0 30px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+    .login-form-extra a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .login-form-extra a:hover {
+            text-decoration: underline;
+        }
+
+.btn-login-modern {
+    width: 100%;
+    height: 58px;
+    border-radius: 8px !important;
+    border: 0 !important;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #2f6bff 0%, #173fd2 100%) !important;
+    font-size: 20px;
+    font-weight: 800;
+    box-shadow: 0 12px 25px rgba(37, 99, 235, .25);
+    transition: all .2s ease;
+}
+
+    .btn-login-modern:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 30px rgba(37, 99, 235, .30);
+    }
+
+.login-modern-footer {
+    position: absolute;
+    bottom: 42px;
+    z-index: 2;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+    .login-modern-footer a {
+        display: block;
+        margin-top: 8px;
+        color: #2563eb;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+/* Responsive */
+@media (max-width: 991px) {
+    body {
+        overflow: auto;
+    }
+
+    .login-modern-wrapper {
+        display: block;
+    }
+
+    .login-modern-left,
+    .login-modern-right {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .login-modern-left {
+        border-radius: 0;
+        padding: 35px 30px;
+    }
+
+    .login-modern-brand {
+        margin-bottom: 35px;
+    }
+
+    .login-modern-right {
+        padding: 45px 20px 90px;
+    }
+
+    .login-modern-card {
+        width: 100%;
+        max-width: 520px;
+        padding: 42px 28px 34px;
+    }
+
+    .login-modern-footer {
+        bottom: 18px;
+    }
+}

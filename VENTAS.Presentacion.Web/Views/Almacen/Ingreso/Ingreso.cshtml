@@ -1,0 +1,21 @@
+﻿<div class="page-header">
+    <h1>Ingreso de artículos</h1>
+</div>
+<div class="row" id="divIngreso">
+    <!--BANDEJA-->
+    <div class="col-xs-12 partial-view" id="divBandeja" data-url="/Almacen/Ingreso/Bandeja">
+    </div>
+    <!--MANTENIMIENTO-->
+    <div class="col-xs-12 partial-view" id="divMantenimiento" style="display:none" data-url="/Almacen/Ingreso/Mantenimiento">
+    </div>
+   
+    <!--GENERAR-->
+    <div id="divRegistrarIngreso" class="partial-view" data-url="/Almacen/Ingreso/Generar">
+    </div>
+
+    <!--ELIMINAR-->
+    <div id="divEliminarIngreso" class="partial-view" data-url="/Almacen/Ingreso/Eliminar">
+    </div>
+</div>
+@Scripts.Render("~/bundles/almacen/js-ingreso")
+

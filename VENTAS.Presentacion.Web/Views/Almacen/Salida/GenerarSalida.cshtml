@@ -1,0 +1,46 @@
+﻿<div class="row">
+    <form id="frmRegistrarSalida">
+        <div class="form-row">
+            <div class="col-sm-12">
+                <label>Fecha de Salida de almacén</label>
+                <div class='input-group date'>
+                    <input type="text" class="form-control" id="txtFechaSalida" name="txtFechaSalida"/>
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+                <label id="txtFechaSalida-error" class="error help-block" for="txtFechaSalida" style="display: none; color: #a94442"></label>
+            </div>
+            <div class="col-sm-12">
+                <label>Observación</label>
+                
+                <textarea class="form-control" id="txtObservacion" name="txtObservacion" maxlength="500"
+                          placeholder="Ingrese algún detalle u observación a consignar en la guía de remisión"
+                          data-bind="value:_salidaVM.Salida().OBSERVACIONES" ></textarea>
+            </div>
+        </div>
+    </form>
+</div>
+<script>
+    
+    $("#divRegistrarSalida").ModalPopUp({
+        title: "Registrar Salida",
+        fnCreated: function () { ko.applyBindings(_salidaVM, document.getElementById("divRegistrarSalida")); },
+        fnOk: _salidaVM.RegistrarSalidaAceptar,
+        fnReady: function () {
+            $(".date").datetimepicker({
+                format: 'DD/MM/YYYY',
+                locale: 'es'
+
+            });
+            
+            $("#frmRegistrarSalida").validate({
+                rules: {
+                    txtFechaSalida: { required: true }
+                    
+                }
+            }).resetForm();
+
+        }
+    });
+</script>

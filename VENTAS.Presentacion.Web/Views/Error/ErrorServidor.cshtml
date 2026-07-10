@@ -1,0 +1,24 @@
+﻿@{
+    ViewBag.Title = "Error Servidor";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head style="border-bottom: 1px solid gainsboro">
+    <meta name="viewport" content="width=device-width" />
+    <title>Error en el Servidor</title>
+    @Styles.Render("~/Content/css-layout")
+</head>
+<body>
+    <header style="height:100px;background-color: #e4e4e4;height:100px">
+        <img src="~/Imagenes/l_minedu.gif" class="posicionar-derecha">
+    </header>
+    <div class="posicionar">
+        <img src="~/Imagenes/acceso_denegado.png" style="float:left;margin-right:7px">
+        <h3 style="font-weight: bold">
+            Ha ocurrido un error en el servidor.
+            <br /><br />Por favor intente nuevamente si el problema persiste comuniquese con el administrador del sistema.
+        </h3>
+    </div>
+</body>
+</html>

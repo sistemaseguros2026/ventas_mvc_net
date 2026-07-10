@@ -1,0 +1,937 @@
+﻿a {
+    cursor: pointer;
+}
+
+.form-row {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -5px;
+    margin-left: -5px;
+}
+/**********MODALES**********/
+.progressOverlay {
+    z-index: 9990;
+    border: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+    position: fixed;
+    cursor: wait;
+    opacity: 0.2;
+    background-color: #000;
+    display: none;
+}
+
+.progressMessage {
+    z-index: 9999;
+    border: none;
+    position: fixed;
+    cursor: wait;
+    opacity: 0.5;
+    background-color: #000;
+    color: #fdfcbc;
+    font-size: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    display: none;
+    padding: 15px 15px 15px 15px;
+    border-width: medium;
+    border-color: currentColor;
+    width: 30%;
+}
+
+    .progressMessage .icon-downloading {
+        width: 16px;
+        height: 16px;
+        background-image: url(../Imagenes/downloading.GIF);
+        display: inline-block;
+    }
+
+/**********GRILLA**********/
+
+.datagrid table:not(.no-grid) {
+    position: center;
+    border-collapse: collapse;
+    text-align: left;
+    width: 100%;
+}
+
+.datagrid:not(.no-grid) {
+    font: normal 12px/150% Arial, Helvetica, sans-serif;
+    background: #fff;
+    /*overflow-x: auto;*/
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.datagrid table caption:not(.no-grid) {
+    background-color: #ecf2f7;
+    padding: 10px 10px;
+}
+
+.datagrid table td, .datagrid table th {
+    padding: 1px 3px;
+}
+
+.datagrid table thead th:not(.no-grid) {
+    background-color: #3175b0;
+    color: #FFFFFF;
+    font-size: 11px;
+    border-left: 1px solid #a8a8a8;
+    padding: 7px 4px;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 12px;
+}
+
+.datagrid table thead .tr-cabecera-info th:not(.no-grid) {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #3175b0;
+    font-size: 12px;
+}
+
+.datagrid table tbody td:not(.no-grid) {
+    border-left: 1px solid #ffffff;
+    font-size: 11px;
+    line-height: 10px;
+    /*font-weight: normal;*/
+    padding: 5px 4px;
+    text-transform: uppercase;
+    color: #000000;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+
+@media screen and (max-width: 1000px) and (min-width: 100px) {
+    .datagrid table thead th:not(.no-grid) {
+        background-color: #3175b0;
+        color: #FFFFFF;
+        font-size: 9px;
+        border-left: 1px solid #a8a8a8;
+        padding: 7px 4px;
+        text-transform: uppercase;
+        text-align: center;
+        line-height: 12px;
+    }
+
+    .datagrid table tbody td:not(.no-grid) {
+        font-size: 9px;
+        line-height: 10px;
+        font-weight: normal;
+        padding: 5px 4px;
+    }
+}
+
+/*.datagrid table thead th:first-child:not(.tr-cabecera-info) {
+    border: none;
+}*/
+
+
+
+.datagrid table tbody .alt td:not(.no-grid) {
+    background: #ffffff;
+    color: #000000;
+}
+
+.datagrid table tbody tr:nth-child(even):hover,
+.datagrid table tbody tr:hover {
+    background-color: #C9E8FF;
+}
+
+.datagrid table tbody tr:nth-child(even) {
+    background-color: #f0f0f0;
+}
+
+.datagrid table tbody td:first-child {
+    border-left: none;
+}
+
+.datagrid table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.datagrid table tfoot td {
+    padding: 0;
+    font-size: 12px;
+    color: #000000;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.datagrid table tbody tr.selected td {
+    background-color: #c9e8ff !important;
+}
+
+.datagrid table tfoot td .paginacion {
+    display: inline-flex;
+    padding: 6px;
+    width: 100%;
+    font-size: 11px;
+    border-top: 1px solid #a8a8a8;
+    background: #949494;
+    color: #ffffff;
+    word-spacing: 2px;
+    text-transform: uppercase;
+}
+
+    .datagrid table tfoot td .paginacion span {
+        padding: 0 5px;
+    }
+
+    .datagrid table tfoot td .paginacion .disabled .icono-arrow-right {
+        border-left-color: gray;
+    }
+
+    .datagrid table tfoot td .paginacion .disabled .icono-arrow-left {
+        border-right-color: gray;
+    }
+
+    .datagrid table tfoot td .paginacion select {
+        cursor: pointer;
+        color: #000000;
+    }
+
+
+.paginacion a {
+    padding: 3px;
+}
+
+.datagrid .paginacion2 td {
+    /*display: inline-flex;*/
+    padding: 5px;
+    width: 100%;
+    font-size: 11px;
+    border-top: 1px solid #a8a8a8;
+    background: #949494;
+    color: #ffffff;
+    word-spacing: 2px;
+    text-transform: uppercase;
+    /*background-color: #949494;
+    padding: 5px 5px;
+    color: #ffffff;
+    font-size: 12px;*/
+}
+
+.datagrid table tfoot td ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: right;
+}
+
+.datagrid table tfoot li {
+    display: inline;
+}
+
+    .datagrid table tfoot li a {
+        text-decoration: none !important;
+        display: inline-block;
+        padding: 2px 8px;
+        margin: 1px;
+        color: #FFFFFF;
+        border: 1px solid #006699;
+        -webkit-border-radius: 3px;
+        -moz-border-radius: 3px;
+        border-radius: 3px;
+        background: -webkit-gradient( linear, left top, left bottom, color-stop(0.05, #006699), color-stop(1, #00557F) );
+        background: -moz-linear-gradient( center top, #006699 5%, #00557F 100% );
+        filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#006699', endColorstr='#00557F');
+        background-color: #006699;
+    }
+
+.datagrid table tfoot ul.active, .datagrid table tfoot ul a:hover {
+    text-decoration: none !important;
+    border-color: #006699;
+    color: #FFFFFF;
+    background: none;
+    background-color: #00557F;
+}
+
+.icono-arrow-left {
+    width: 0 !important;
+    height: 0 !important;
+    padding: 0 !important;
+    border-top: 10px solid transparent !important;
+    border-bottom: 10px solid transparent;
+    border-right: 15px solid #00557F;
+}
+
+.icono-arrow-right {
+    width: 0 !important;
+    height: 0 !important;
+    padding: 0 !important;
+    border-top: 10px solid transparent !important;
+    border-bottom: 10px solid transparent;
+    border-left: 15px solid #00557F;
+}
+/********************************************/
+/**********GRILLA FLUJO CAJA**********/
+
+.datagrid-caja {
+    padding-top: 15px !important;
+}
+.datagrid-caja table {
+    position: center;
+    border-collapse: collapse;
+    text-align: left;
+    width: 100%;
+}
+
+.datagrid-caja table thead th.titulo {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    /*border: 1px solid #3175b0;*/
+    border-left: 1px solid #fff !important;
+    font-size: 14px !important;
+    text-transform: none !important;
+}
+
+.datagrid-caja table thead th.ingreso {
+    background-color: #87b87f !important;
+    color: #FFFFFF;
+    font-size: 11px;
+    border-left: 1px solid #fff !important;
+    padding: 7px 4px;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 12px;
+}
+.datagrid-caja table thead th.egreso {
+    background-color: #ffcd42 !important;
+    color: #FFFFFF;
+    font-size: 11px;
+    border-left: 1px solid #fff !important;
+    padding: 7px 4px;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 12px;
+}
+.datagrid-caja table thead th.total {
+    background-color: #4f96cc !important;
+    color: #FFFFFF;
+    font-size: 11px;
+    border-left: 1px solid #fff;
+    padding: 7px 4px;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 12px;
+}
+
+
+.datagrid-caja table tbody td {
+    background-color: #ffffff !important;
+    border-left: 1px solid #ecf2f7 !important;
+    font-size: 14px !important;
+    line-height: 10px;
+    /*font-weight: normal;*/
+    padding: 5px 4px;
+    text-transform: uppercase;
+    color: #000000;
+    font-family: monospace;
+    font-weight: bold;
+    text-align: right;
+}
+
+
+/********************************************/
+
+/*********************FILE MANAGER***********************/
+/*DRAG AND DROP*/
+.fileUploadDrag {
+    height: 100%;
+    width: 100%;
+}
+    /*Search*/
+    .fileUploadDrag .fileUploadDragSearch {
+        padding: 4px;
+        background-color: #fff;
+        border: 1px solid #dddddd;
+        border-radius: 4px;
+        webkit-transition: border .2s ease-in-out;
+        transition: border .2s ease-in-out;
+    }
+
+.fileUploadDragSearch .fileUploadSearchContent {
+    background-color: #f5f5f5;
+    border: 1px solid #dddddd;
+    height: 100%;
+}
+
+.fileUploadDragSearchContent.dragOver {
+    background-color: #fff;
+    border: 2px dashed #dddddd;
+}
+
+.fileUploadDrag input {
+    position: absolute;
+    opacity: 0;
+    -ms-filter: 'alpha(opacity=0)';
+    height: 94%;
+    width: 85%;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.fileUploadDrag span.fileUploadIcon {
+    font-size: 35px;
+    top: 35%;
+    left: 45%;
+    position: absolute;
+}
+
+.fileUploadDrag span.fileUploadIconMsg {
+    top: 50%;
+    left: 25%;
+    position: absolute;
+    width: 55%;
+    text-align: center;
+}
+
+/*thumbnail*/
+.fileUploadDrag .thumbnail {
+    display: none;
+    width: 100%;
+    height: 90%;
+}
+
+    .fileUploadDrag .thumbnail img {
+        /*width: 100%;*/
+        /*height: 85%;*/
+        width: auto;
+    }
+
+    .fileUploadDrag .thumbnail .botones {
+        text-align: center;
+        position: relative;
+        bottom: 15px;
+    }
+
+/*SIMPLE*/
+.fileUpload {
+    width: 100%;
+}
+
+    .fileUpload .fileinput-button {
+        width: 100%;
+        cursor: pointer;
+    }
+
+.fileinput-button button[name=btnSearch] {
+    width: 100%;
+}
+
+.fileinput-button .fileUploadIcon::after {
+    content: " Seleccione un archivo";
+}
+
+
+.fileinput-button .searchToLoad {
+    width: 70% !important;
+}
+
+.fileinput-button .searchLoaded {
+    width: 85% !important;
+}
+
+.fileUpload input {
+    position: absolute;
+    opacity: 0;
+    -ms-filter: 'alpha(opacity=0)';
+    height: 30px;
+    width: 100%;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+@media(max-width: 1450px) {
+    .fileinput-button .fileUploadIcon::after {
+        content: "";
+    }
+}
+
+
+/*****************************/
+.btn-white {
+    height: 38px;
+    margin-top: -1px;
+}
+/*****************************/
+.huge {
+    font-size: 25px;
+}
+
+panel-green {
+    border-color: #5cb85c !important;
+}
+
+.panel-green > .panel-heading {
+    border-color: #5cb85c;
+    color: white;
+    background-color: #5cb85c;
+}
+
+.panel-green > a {
+    color: #5cb85c;
+}
+
+    .panel-green > a:hover {
+        color: #3d8b3d;
+    }
+
+.panel-yellow {
+    border-color: #f0ad4e;
+}
+
+    .panel-yellow > .panel-heading {
+        border-color: #f0ad4e;
+        color: white;
+        background-color: #f0ad4e;
+    }
+
+    .panel-yellow > a {
+        color: #f0ad4e;
+    }
+
+        .panel-yellow > a:hover {
+            color: #df8a13;
+        }
+/********ACE EXNTED****/
+input[type=email], input[type=url], input[type=search], input[type=tel], input[type=color], input[type=text], input[type=password], input[type=datetime], input[type=datetime-local], input[type=date], input[type=month], input[type=time], input[type=week], input[type=number], textarea {
+    color: #000000 !important;
+}
+
+/******COLOR POR ESTADO DE COMPROBANTE*****/
+.comprobante-por-cancelar {
+    background-color: #fee074;
+    color: #000000 !important;
+}
+
+.comprobante-cancelado {
+    background-color: #dff0d8;
+    color: #3c763d !important;
+}
+
+.comprobante-dado-baja {
+    background-color: #e06e5a;
+    color: #ffffff !important;
+}
+
+/******COLOR POR ESTADO DE COMPRA*****/
+.compra-pendiente {
+    background-color: #fee074;
+    color: #000000 !important;
+}
+
+.compra-ingresada {
+    background-color: #dff0d8;
+    color: #3c763d !important;
+}
+.compra-anulada {
+    background-color: #e06e5a;
+    color: #ffffff !important;
+}
+
+/* TODA LA FILA  */
+.anulado td {
+    /*background-color: #fcf4f2;
+    color: #e06e5a !important;*/
+}
+.anulado td.anulado-estado {
+   background-color: #e06e5a;
+    color: #ffffff !important;
+}
+
+/*BOOSTRAP*/
+select.form-control {
+    padding: 4px 0px !important;
+}
+
+/*********TOAST************/
+.toast-top-right {
+    top: 50px !important;
+}
+
+/************************/
+.form-control, select {
+    font-weight: bold !important;
+    color: #000 !important;
+}
+
+.widget-header-small > .widget-title {
+    font-size: 16px !important;
+    font-weight: bold !important;
+    color: #6ba761 !important;
+}
+
+label {
+    font-weight: bold !important;
+    color: #438eb9;
+}
+
+.panel-salida {
+    border-color: #f8d058;
+}
+
+    .panel-salida > .panel-heading {
+        color: #3c763d;
+        background-color: #fae094;
+        border-color: #f8d058;
+    }
+/******SALIDA ESTADO*******/
+.traslado-emitido {
+    /*background-color: #fee074;
+    color: #000000 !important;*/
+}
+
+.traslado-en-ruta {
+    background-color: #fee074;
+    color: #000000 !important;
+}
+
+.traslado-recibido-conforme {
+    background-color: #3c763d;
+    color: #fff !important;
+}
+
+.traslado-recibido-observado {
+    background-color: #ceb161;
+    color: #000000 !important;
+}
+
+/**************************************/
+.separate-line {
+    border: 1px solid #7aa1b4;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.title-form-1 {
+    font-size: 16px;
+    font-weight: bold !important;
+    font-style: italic;
+    color: #09882f;
+}
+
+/**************PADDING & MARGIN******************************/
+.m-0 {
+    margin: 0 !important;
+}
+
+.mt-0,
+.my-0 {
+    margin-top: 0 !important;
+}
+
+.mr-0,
+.mx-0 {
+    margin-right: 0 !important;
+}
+
+.mb-0,
+.my-0 {
+    margin-bottom: 0 !important;
+}
+
+.ml-0,
+.mx-0 {
+    margin-left: 0 !important;
+}
+
+.m-1 {
+    margin: 0.25rem !important;
+}
+
+.mt-1,
+.my-1 {
+    margin-top: 0.25rem !important;
+}
+
+.mr-1,
+.mx-1 {
+    margin-right: 0.25rem !important;
+}
+
+.mb-1,
+.my-1 {
+    margin-bottom: 0.25rem !important;
+}
+
+.ml-1,
+.mx-1 {
+    margin-left: 0.25rem !important;
+}
+
+.m-2 {
+    margin: 0.5rem !important;
+}
+
+.mt-2,
+.my-2 {
+    margin-top: 0.5rem !important;
+}
+
+.mr-2,
+.mx-2 {
+    margin-right: 0.5rem !important;
+}
+
+.mb-2,
+.my-2 {
+    margin-bottom: 0.5rem !important;
+}
+
+.ml-2,
+.mx-2 {
+    margin-left: 0.5rem !important;
+}
+
+.m-3 {
+    margin: 1rem !important;
+}
+
+.mt-3,
+.my-3 {
+    margin-top: 1rem !important;
+}
+
+.mr-3,
+.mx-3 {
+    margin-right: 1rem !important;
+}
+
+.mb-3,
+.my-3 {
+    margin-bottom: 1rem !important;
+}
+
+.ml-3,
+.mx-3 {
+    margin-left: 1rem !important;
+}
+
+.m-4 {
+    margin: 1.5rem !important;
+}
+
+.mt-4,
+.my-4 {
+    margin-top: 1.5rem !important;
+}
+
+.mr-4,
+.mx-4 {
+    margin-right: 1.5rem !important;
+}
+
+.mb-4,
+.my-4 {
+    margin-bottom: 1.5rem !important;
+}
+
+.ml-4,
+.mx-4 {
+    margin-left: 1.5rem !important;
+}
+
+.m-5 {
+    margin: 3rem !important;
+}
+
+.mt-5,
+.my-5 {
+    margin-top: 3rem !important;
+}
+
+.mr-5,
+.mx-5 {
+    margin-right: 3rem !important;
+}
+
+.mb-5,
+.my-5 {
+    margin-bottom: 3rem !important;
+}
+
+.ml-5,
+.mx-5 {
+    margin-left: 3rem !important;
+}
+
+.p-0 {
+    padding: 0 !important;
+}
+
+.pt-0,
+.py-0 {
+    padding-top: 0 !important;
+}
+
+.pr-0,
+.px-0 {
+    padding-right: 0 !important;
+}
+
+.pb-0,
+.py-0 {
+    padding-bottom: 0 !important;
+}
+
+.pl-0,
+.px-0 {
+    padding-left: 0 !important;
+}
+
+.p-1 {
+    padding: 0.25rem !important;
+}
+
+.pt-1,
+.py-1 {
+    padding-top: 0.25rem !important;
+}
+
+.pr-1,
+.px-1 {
+    padding-right: 0.25rem !important;
+}
+
+.pb-1,
+.py-1 {
+    padding-bottom: 0.25rem !important;
+}
+
+.pl-1,
+.px-1 {
+    padding-left: 0.25rem !important;
+}
+
+.p-2 {
+    padding: 0.5rem !important;
+}
+
+.pt-2,
+.py-2 {
+    padding-top: 0.5rem !important;
+}
+
+.pr-2,
+.px-2 {
+    padding-right: 0.5rem !important;
+}
+
+.pb-2,
+.py-2 {
+    padding-bottom: 0.5rem !important;
+}
+
+.pl-2,
+.px-2 {
+    padding-left: 0.5rem !important;
+}
+
+.p-3 {
+    padding: 1rem !important;
+}
+
+.pt-3,
+.py-3 {
+    padding-top: 1rem !important;
+}
+
+.pr-3,
+.px-3 {
+    padding-right: 1rem !important;
+}
+
+.pb-3,
+.py-3 {
+    padding-bottom: 1rem !important;
+}
+
+.pl-3,
+.px-3 {
+    padding-left: 1rem !important;
+}
+
+.p-4 {
+    padding: 1.5rem !important;
+}
+
+.pt-4,
+.py-4 {
+    padding-top: 1.5rem !important;
+}
+
+.pr-4,
+.px-4 {
+    padding-right: 1.5rem !important;
+}
+
+.pb-4,
+.py-4 {
+    padding-bottom: 1.5rem !important;
+}
+
+.pl-4,
+.px-4 {
+    padding-left: 1.5rem !important;
+}
+
+.p-5 {
+    padding: 3rem !important;
+}
+
+.pt-5,
+.py-5 {
+    padding-top: 3rem !important;
+}
+
+.pr-5,
+.px-5 {
+    padding-right: 3rem !important;
+}
+
+.pb-5,
+.py-5 {
+    padding-bottom: 3rem !important;
+}
+
+.pl-5,
+.px-5 {
+    padding-left: 3rem !important;
+}
+
+.m-auto {
+    margin: auto !important;
+}
+
+.mt-auto,
+.my-auto {
+    margin-top: auto !important;
+}
+
+.mr-auto,
+.mx-auto {
+    margin-right: auto !important;
+}
+
+.mb-auto,
+.my-auto {
+    margin-bottom: auto !important;
+}
+
+.ml-auto,
+.mx-auto {
+    margin-left: auto !important;
+}

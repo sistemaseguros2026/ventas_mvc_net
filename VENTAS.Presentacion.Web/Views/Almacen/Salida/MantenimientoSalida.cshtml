@@ -1,0 +1,607 @@
+﻿<div class="row">
+
+    <div class="col-sm-6">
+        <!--DATOS GENERALES-->
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="widget-box">
+                    <div class="widget-header widget-header-small">
+                        <div class="widget-title smaller">
+                            <div class="form-horizontal">
+                                <span>Datos de la Guía de Remisión - Remitente</span>
+                                <div style="position: relative; float: right; right: 1px">
+                                    <a class="btn btn-success btn-minier" title="Nueva Salida" data-bind="click:_salidaVM.LimpiarDatos">
+                                        <i class="ace-icon fa fa-clipboard bigger-180"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+                    <div class="widget-body">
+                        <div class="widget-main">
+                            <form id="frmSalidaGeneral">
+                                <!--1RA FILA-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>Motivo Traslado</label>
+                                        <select class="form-control" name="ddlMotivoTraslado"
+                                                data-bind="options: _salidaVM.MotivoTraslado,
+                                                            optionsText: 'TEXTO_ENUMERADO',
+                                                            optionsValue: 'VALOR_ENUMERADO',
+                                                            value:_salidaVM.Salida().ID_MOTIVO_TRASLADO,
+                                                            event:{change:_salidaVM.MotivoTrasladoChange},
+                                                            enable:_salidaVM.MODO_EDICION"></select>
+                                    </div>
+                                    <!--SERIE - NUMERO-->
+                                    <div class="col-sm-4">
+                                        <label>Serie - Numero de Guía</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" maxlength="3" disabled="disabled"
+                                                   id="txtSerieGuia" name="txtSerieGuia"
+                                                   data-bind="value:_salidaVM.Salida().SERIE_COMPROBANTE"
+                                                   name="start"
+                                                   style="padding-right: 0px !important; width: 35px;" />
+                                            <span class="input-group-addon" style="padding: 6px 4px !important; font-size: 5px;">
+                                                <i class="fa fa-window-minimize"></i>
+                                            </span>
+                                            <input type="text" class="form-control" maxlength="6" id="txtNumeroGuia" name="txtNumeroGuia"
+                                                   data-bind="value:_salidaVM.Salida().NUMERO_COMPROBANTE,
+                                                              event:{blur:_salidaVM.fnValidaNumeroGuia},
+                                                              enable:_salidaVM.MODO_EDICION"
+                                                   name="end"
+                                                   style="padding-right: 0px !important" />
+
+                                        </div>
+                                        <label id="txtSerieNumero-error" class="error help-block" style="display: none; color: #a94442">Ingrese el número de guía</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Fecha de Emisión</label>
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" id="txtFechaEmision" name="txtFechaEmision"
+                                                   data-bind="value:_salidaVM.Salida().FECHA_EMISION,enable:_salidaVM.MODO_EDICION" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <label id="txtFechaEmision-error" class="error help-block" for="txtFechaEmision" style="display: none; color: #a94442"></label>
+                                    </div>
+                                </div>
+
+                                <hr style="border-top-color: #7aa1b4;" />
+                                <!--2DA FILA-->
+                                <!--ko if: _salidaVM.Salida().ID_MOTIVO_TRASLADO()==CONF.CONSTANTE.ID_MOTIVO_TRASLADO.VENTA -->
+                                <div class="row">
+                                    <!--ko if: _salidaVM.Salida().ID_VENTA()!='' -->
+                                    <div class="col-sm-12">
+                                        <button class="btn btn-sm btn-default" type="button" title="Imprimir" data-bind="click:_salidaVM.PrintComprobanteVenta">
+                                            Imprimir Venta <i class="ace-icon fa fa-print bigger-120"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" title="Salir" data-bind="click:_salidaVM.CancelarComprobanteVenta">
+                                            <i class="ace-icon fa fa-window-close-o bigger-120"></i> Cancelar Venta
+                                        </button>
+                                    </div>
+                                    <!-- /ko -->
+                                </div>
+                                <!-- /ko -->
+                                <div class="row">
+                                    <!--VENTA-->
+                                    <!--ko if: _salidaVM.Salida().ID_MOTIVO_TRASLADO()==CONF.CONSTANTE.ID_MOTIVO_TRASLADO.VENTA -->
+                                    <div class="col-sm-4">
+                                        <label>N° Comprobante Venta</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" maxlength="4" id="txtSerieVenta" style="padding-right: 0px !important; width: 50px; height: 36px;"
+                                                   data-bind="value:_salidaVM.Salida().SERIE_COMPROBANTE_VENTA,enable:_salidaVM.MODO_EDICION"
+                                                   name="start" />
+                                            <span class="input-group-addon" style="padding: 6px 4px !important; font-size: 5px;">
+                                                <i class="fa fa-window-minimize"></i>
+                                            </span>
+                                            <input type="text" class="form-control" maxlength="8" id="txtNumeroVenta" style="padding-right: 0px !important; height: 36px;"
+                                                   data-bind="value:_salidaVM.Salida().NUMERO_COMPROBANTE_VENTA,
+                                                                    event:{blur:_salidaVM.fnNumeroVentaBlur}
+                                                                    enable:_salidaVM.MODO_EDICION"
+                                                   name="end" />
+                                            <div class="input-group-addon" style="padding: 0px 0px">
+                                                <button class="btn btn-success" title="Validar" style="height: 34px; padding-top: 0; padding-bottom: 0px; width: 30px; padding: 0px 0px;"
+                                                        data-bind="click:_salidaVM.fnValidaNumeroVenta">
+                                                    <i class="ace-icon fa fa-search" style="margin-right: 0px"></i>
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                        <label id="txtNumeroVenta-error" class="error help-block" style="display: none; color: #a94442"></label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <label>Cliente</label>
+                                        <input type="text" class="form-control" id="txtClienteAutoComplete" name="txtClienteAutoComplete"
+                                               data-bind="value:_salidaVM.Salida().CLIENTE_NOMBRE,enable:_salidaVM.MODO_EDICION"
+                                               placeholder="Escriba el nombre o número de documento del cliente" />
+                                        <label id="txtClienteAutoComplete-error" class="error help-block" for="txtClienteAutoComplete" style="display: none; color: #a94442"></label>
+                                    </div>
+                                    <!-- /ko -->
+                                    <!--TRASLADO ENTRE SUCURSAL-->
+                                    <!--ko if: _salidaVM.Salida().ID_MOTIVO_TRASLADO()!=CONF.CONSTANTE.ID_MOTIVO_TRASLADO.VENTA -->
+                                    <div class="col-sm-4">
+                                        <label>Sucursal</label>
+                                        <select class="form-control" name="SucursalTraslado"
+                                                data-bind="options: _salidaVM.SucursalTraslado,
+                                                            optionsText: 'RAZON_SOCIAL',
+                                                            optionsValue: 'ID_SUCURSAL',
+                                                            optionsCaption:'--Seleccione--',
+                                                            value:_salidaVM.Salida().ID_CLIENTE,
+                                                            event:{change:_salidaVM.SucursalTrasladoChange},
+                                                            enable:_salidaVM.MODO_EDICION"></select>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <label>Dirección Llegada</label>
+                                        <input type="text" class="form-control" data-bind="value:_salidaVM.Salida().LLEGADA_DIRECCION,enable:_salidaVM.MODO_EDICION" name="txtClienteDireccion" />
+                                    </div>
+                                    <!-- /ko -->
+                                </div>
+                                <!--3RA FILA-->
+                                <!--ko if: _salidaVM.Salida().ID_MOTIVO_TRASLADO()==CONF.CONSTANTE.ID_MOTIVO_TRASLADO.VENTA -->
+                                <div class="row">
+                                    <div class="col-sm-8">
+                                        <label>Dirección Llegada</label>
+                                        <input type="text" class="form-control" data-bind="value:_salidaVM.Salida().LLEGADA_DIRECCION,enable:_salidaVM.MODO_EDICION" name="txtClienteDireccion" />
+                                    </div>
+                                </div>
+                                <!-- /ko -->
+                                <!--3RA o 4TA FILA-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>Departamento</label>
+                                        <select class="form-control" name="ddlDepartamento"
+                                                data-bind="options: _salidaVM.Departamentos,
+                                                            optionsText: 'DEPARTAMENTO',
+                                                            optionsValue: 'UBIGEO',
+                                                            optionsCaption:'--Seleccione un Departamento--',
+                                                            value:_salidaVM.Salida().LLEGADA_DEPARTAMENTO,
+                                                            event:{change:_salidaVM.DepartamentosChange},
+                                                            enable:_salidaVM.MODO_EDICION"></select>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Provincia</label>
+                                        <select class="form-control" name="ddlProvincia"
+                                                data-bind="options: _salidaVM.ProvinciasSalida,
+                                                           optionsText: 'PROVINCIA',
+                                                           optionsValue: 'UBIGEO',
+                                                           value:_salidaVM.Salida().LLEGADA_PROVINCIA,
+                                                           optionsCaption: '-- Seleccione una Provincia --',
+                                                           event:{change:_salidaVM.ProvinciasChange},
+                                                            enable:_salidaVM.MODO_EDICION"></select>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Distrito</label>
+                                        <select class="form-control" name="ddlDistrito"
+                                                data-bind="options: _salidaVM.DistritosSalida,
+                                                           optionsText: 'DISTRITO',
+                                                           optionsValue: 'UBIGEO',
+                                                           value:_salidaVM.Salida().LLEGADA_UBIGEO,
+                                                           optionsCaption: '-- Seleccione un Distrito --',
+                                                            enable:_salidaVM.MODO_EDICION"></select>
+                                    </div>
+
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--DATOS TOTALES-->
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="widget-box">
+                    <div class="widget-header widget-header-small">
+                        <div class="widget-title smaller">
+                            <div class="form-horizontal">
+                                <span>Datos de Cantidades</span>
+                                <i class="ace-icon fa fa-calculator bigger-110"></i>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="widget-body">
+                        <div class="widget-main">
+                            <form id="frmSalidaTotal">
+                                <!--CANTIDADES-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>Peso:</label>
+                                        <input type="text" class="form-control" id="txtPeso" maxlength="20"
+                                               data-bind="value:_salidaVM.Salida().PESO,enable:_salidaVM.MODO_EDICION" />
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Bultos:</label>
+                                        <input type="text" class="form-control" id="txtBultos" maxlength="10"
+                                               data-bind="value:_salidaVM.Salida().BULTOS,enable:_salidaVM.MODO_EDICION" />
+                                    </div>
+                                    <!--ko if: _salidaVM.Salida().ID_TRASLADO_ESTADO()==CONF.CONSTANTE.ID_TRASLADO_ESTADO.EN_RUTA -->
+                                    <div class="col-sm-4">
+                                        <label>Fecha de Salida:</label>
+                                        <input type="text" class="form-control" maxlength="10"
+                                               data-bind="value:_salidaVM.Salida().FECHA_TRASLADO,enable:_salidaVM.MODO_EDICION" />
+                                    </div>
+                                    <!-- /ko -->
+                                </div>
+                                <!--ko if: _salidaVM.Salida().ID_TRASLADO_ESTADO()==CONF.CONSTANTE.ID_TRASLADO_ESTADO.EN_RUTA -->
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <label>Observación</label>
+                                        <textarea class="form-control" id="txtObservacion" name="txtObservacion" maxlength="500"
+                                                  data-bind="value:_salidaVM.Salida().OBSERVACIONES,enable:_salidaVM.MODO_EDICION"></textarea>
+                                    </div>
+
+                                </div>
+                                <!-- /ko -->
+                                <hr style="border-top-color: #7aa1b4;" />
+                                <!--BOTONES-->
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <!--ko if: _salidaVM.Salida().ESTADO()!=2 -->
+                                        <!--ko ifnot: _salidaVM.Salida().ID_TRASLADO_ESTADO()>CONF.CONSTANTE.ID_TRASLADO_ESTADO.EMITIDO -->
+                                        <button class="btn btn-sm btn-yellow" type="button" title="Registrar Guía"
+                                                data-bind="click:_salidaVM.GuardarGuia">
+                                            <i class="ace-icon fa fa-save bigger-120"></i> Guardar Guía
+                                        </button>
+                                        <button class="btn btn-sm btn-success" title="Registrar Salida" type="button"
+                                                data-bind="click:_salidaVM.RegistrarSalida">
+                                            <i class="ace-icon fa fa-truck bigger-120"></i> Registrar Salida
+                                        </button>
+                                        <!-- /ko -->
+                                        <!--ko if: _salidaVM.Salida().ID_TRASLADO_ESTADO()==CONF.CONSTANTE.ID_TRASLADO_ESTADO.EN_RUTA -->
+                                        <button class="btn btn-sm btn-success" title="Entregado Conforme" type="button"
+                                                data-bind="click:_salidaVM.RegistrarEntrega">
+                                            <i class="ace-icon fa fa-truck bigger-120"></i> Registrar Entrega
+                                        </button>
+                                        <!-- /ko -->
+                                        <!-- /ko -->
+                                        <button class="btn btn-sm btn-danger" title="Salir" type="button"
+                                                data-bind="click:_salidaVM.Cancelar">
+                                            <i class="ace-icon fa fa-window-close-o bigger-120"></i> Salir
+                                        </button>
+                                        <!--ko if: _salidaVM.Salida().ID_TRASLADO_ESTADO()!="" -->
+                                        <button class="btn btn-sm btn-default" title="Imprimir" type="button"
+                                                data-bind="click:_salidaVM.ImprimirGuia">
+                                            <i class="ace-icon fa fa-print bigger-120"></i> Imprimir
+                                        </button>
+                                        <!-- /ko -->
+                                    </div>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <!--DATOS DEL TRANSPORTISTA-->
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="widget-box">
+                    <div class="widget-header widget-header-small">
+                        <div class="widget-title smaller">
+                            <div class="form-horizontal">
+                                <span>Datos de Transportista</span>
+                                <i class="ace-icon fa fa-truck bigger-180"></i>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="widget-body">
+                        <div class="widget-main">
+                            <form id="frmSalidaTranspostista">
+                                <!--1RA FILA-->
+                                <div class="row">
+                                    <!--NUMERO PLACA-->
+                                    <div class="col-sm-4">
+                                        <label>Marca y Número Placa</label>
+                                        <input type="text" class="form-control" maxlength="100" id="txtTransportePlaca"
+                                               data-bind="value:_salidaVM.Salida().TRANSPORTE_PLACA,enable:_salidaVM.MODO_EDICION" />
+                                    </div>
+                                    <!--TIPO DE DOCUMENTO-->
+                                    <div class="col-sm-4">
+                                        <label>Constancia de Inscripción</label>
+                                        <input type="text" class="form-control" maxlength="100" id="txtCertificado"
+                                               data-bind="value:_salidaVM.Salida().TRANSPORTE_CERTIFICADO,enable:_salidaVM.MODO_EDICION" />
+                                    </div>
+                                    <!--LICENCIA DE CONDUCIR-->
+                                    <div class="col-sm-4">
+                                        <label>Licencia de Conducir</label>
+                                        <input type="text" class="form-control" maxlength="100" id="txtLicencia"
+                                               data-bind="value:_salidaVM.Salida().TRANSPORTE_LICENCIA,enable:_salidaVM.MODO_EDICION" />
+                                    </div>
+
+
+                                </div>
+                                <hr style="border-top-color: #7aa1b4;" />
+                                <!--2DA FILA-->
+                                <div class="row">
+                                    <!--RUC-->
+                                    <div class="col-sm-4">
+                                        <label>RUC</label>
+                                        <input type="text" class="form-control" id="txtTransporteRuc" maxlength="20"
+                                               data-bind="value:_salidaVM.Salida().TRANSPORTE_RUC,enable:_salidaVM.MODO_EDICION" />
+                                    </div>
+                                    <!--NOMBRE TRANSPORTISTA-->
+                                    <div class="col-sm-8">
+                                        <label>Nombre o Razón Social</label>
+                                        <input type="text" class="form-control" maxlength="300"
+                                               data-bind="value:_salidaVM.Salida().TRANSPORTE_NOMBRE,enable:_salidaVM.MODO_EDICION"/>
+                                    </div>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--AGREGAR ARTICULOS -->
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="widget-box">
+                    <div class="widget-header widget-header-small">
+                        <div class="widget-title smaller">Articulos</div>
+
+                    </div>
+                    <div class="widget-body">
+                        <div class="widget-main">
+                            <div class="datagrid">
+                                <table>
+                                    <caption>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="form-inline">
+                                                    <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_salidaVM.BuscarArticulos">
+                                                        <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                                    </button>
+                                                    <input type="text" id="txtArticuloNombre" class="form-control input-large" placeholder="digite un algo a buscar" />
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </caption>
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>NOMBRE</th>
+                                            <th>CODIGO</th>
+                                            <th>STOCK</th>
+                                            <th>VENTA x MAYOR S/.</th>
+                                            <th>VENTA x MENOR S/.</th>
+
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!--ko if: _salidaVM.ArticulosBusqueda().Data().length>0 -->
+                                        <!--ko foreach:_salidaVM.ArticulosBusqueda().Data()-->
+                                        <tr>
+                                            <td style="width: 80px">
+                                                <div class="hidden-sm hidden-xs action-buttons">
+
+                                                    <!--ko if: _salidaVM.Salida().ID_MOTIVO_TRASLADO()==CONF.CONSTANTE.ID_MOTIVO_TRASLADO.TRASLADO_MISMA_EMPRESA -->
+                                                    <!--ko if: STOCK_TOTAL>0 && _salidaVM.MODO_EDICION()-->
+                                                    <button class="btn btn-xs btn-success" data-bind="click:_salidaVM.AgregarArticulo" title="Agregar Articulo">
+                                                        <i class="ace-icon fa fa-plus bigger-120"></i>
+                                                    </button>
+                                                    <!-- /ko -->
+                                                    <!--ko if: STOCK_TOTAL<=0 -->
+                                                    <a class="red" title="Articulo no disponible">
+                                                        <i class="ace-icon fa fa-ban bigger-130"></i>
+                                                    </a>
+                                                    <!-- /ko -->
+                                                    <!-- /ko -->
+                                                </div>
+                                                <!--ko if: _salidaVM.Salida().ID_MOTIVO_TRASLADO()==CONF.CONSTANTE.ID_MOTIVO_TRASLADO.TRASLADO_MISMA_EMPRESA -->
+                                                <div class="hidden-md hidden-lg">
+                                                    <div class="inline pos-rel">
+                                                        <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                            <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                                        </button>
+
+                                                        <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+                                                            <!--ko if: STOCK_TOTAL>0 && _salidaVM.MODO_EDICION()-->
+                                                            <li>
+                                                                <button class="btn btn-xs btn-success" data-bind="click:_salidaVM.AgregarArticulo" title="Agregar Articulo">
+                                                                    <i class="ace-icon fa fa-plus bigger-120"></i>
+                                                                </button>
+
+                                                            </li>
+                                                            <!-- /ko -->
+                                                            <!--ko if: STOCK_TOTAL<=0 -->
+                                                            <li>
+                                                                <a class="red" title="Articulo no disponible">
+                                                                    <i class="ace-icon fa fa-ban bigger-130"></i>
+                                                                </a>
+                                                            </li>
+                                                            <!-- /ko -->
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <!-- /ko -->
+                                            </td>
+                                            <td class="text-left" data-bind="text:NOMBRE"></td>
+                                            <td class="text-left" data-bind="text:CODIGO"></td>
+                                            <td class="text-right" data-bind="text:formatoMilesEntero(STOCK_TOTAL)" style="font-size: 16px; font-weight: bold"></td>
+                                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_DISTRIBUIDOR)" style="color: red; font-size: 16px; font-weight: bold"></td>
+                                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_PUBLICO)" style="color: #7b9e6c; font-size: 16px; font-weight: bold"></td>
+
+
+                                        </tr>
+                                        <!-- /ko -->
+                                        <!-- /ko -->
+                                        <!-- ko if: _salidaVM.ArticulosBusqueda().Data().length==0 -->
+                                        <tr>
+                                            <td colspan="7">No se encontraron registros</td>
+                                        </tr>
+                                        <!-- /ko -->
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="7">
+                                                <datagrid-pagination params='observableGrid:_salidaVM.ArticulosBusqueda'></datagrid-pagination>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="space"></div>
+<!--ARTICULOS AGREGADOS-->
+<div class="row">
+    <div class="col-xs-12">
+        <!--ARTICULOS AGREGADOS-->
+        <div class="datagrid">
+            <table id="tblArticulosAgregados">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th>Acción</th>
+                    <th>CODIGO</th>
+                    <th>ARTICULO</th>
+                    <th>DETALLE</th>
+                    <th>CANTIDAD</th>
+                    @*
+                        <!--ko if: _salidaVM.Salida().ID_MOTIVO_TRASLADO()==CONF.CONSTANTE.ID_MOTIVO_TRASLADO.TRASLADO_MISMA_EMPRESA -->
+                        <th>COSTO UNITARIO</th>
+                        <!-- /ko -->
+                        *@
+                    <th>U.M.</th>
+                </tr>
+                </thead>
+                <tbody>
+                    <!--ko if: _salidaVM.PedidoDetalle().length>0 -->
+                    <!--ko foreach:_salidaVM.PedidoDetalle()-->
+                <tr>
+                    <td data-bind="text:($index()+1)"></td>
+                    <td style="width: 62px">
+                        <!--ko if: _salidaVM.Salida().ID_MOTIVO_TRASLADO()==CONF.CONSTANTE.ID_MOTIVO_TRASLADO.TRASLADO_MISMA_EMPRESA && _salidaVM.MODO_EDICION() -->
+                        <div class="hidden-sm hidden-xs action-buttons">
+                            <button class="btn btn-xs btn-danger" data-bind="click:_salidaVM.EliminarArticulo" title="Eliminar">
+                                <i class="ace-icon fa fa-trash bigger-120"></i>
+                            </button>
+                        </div>
+                        <div class="hidden-md hidden-lg">
+                            <div class="inline pos-rel">
+                                <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                    <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                    <li>
+                                        <button class="btn btn-xs btn-danger" data-bind="click:_salidaVM.EliminarArticulo" title="Eliminar">
+                                            <i class="ace-icon fa fa-trash bigger-120"></i>
+                                        </button>
+
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- /ko -->
+                    </td>
+                    <td class="text-center" data-bind="text:CODIGO"></td>
+                    <td class="text-left" data-bind="text:NOMBRE" style="width: 20% !important"></td>
+                    <td class="text-left" style="width: 50% !important">
+                        <div>
+                            <input type="text" class="form-control input-sm" name="DETALLE" style="text-align: left" data-bind="value: DETALLE, enable:_salidaVM.MODO_EDICION" maxlength="300"/>
+                        </div>
+
+                    </td>
+                    <td class="text-right">
+
+                        <div>
+                            <!--ko if: _salidaVM.Salida().ID_MOTIVO_TRASLADO()==CONF.CONSTANTE.ID_MOTIVO_TRASLADO.TRASLADO_MISMA_EMPRESA -->
+                            <input type="text" class="form-control input-sm" name="CANTIDAD" style="text-align: right" data-bind="value: CANTIDAD, enable:_salidaVM.MODO_EDICION" maxlength="10"/>
+                            <!-- /ko -->
+                            <!--ko if: _salidaVM.Salida().ID_MOTIVO_TRASLADO()==CONF.CONSTANTE.ID_MOTIVO_TRASLADO.VENTA -->
+                            <span data-bind="text: CANTIDAD"></span>
+                            <!-- /ko -->
+                        </div>
+
+                    </td>
+
+                    <td class="text-center" data-bind="text:ID_UNIDAD_MEDIDA_PREF"></td>
+                </tr>
+                    <!-- /ko -->
+                    <!-- /ko -->
+                    <!-- ko if: _salidaVM.PedidoDetalle().length==0 -->
+                    <tr>
+                        <td colspan="10">No se encontraron registros</td>
+                    </tr>
+                    <!-- /ko -->
+                </tbody>
+                <tfoot class="paginacion2">
+                    <tr>
+                        <td colspan="10">
+                            <div>
+                                <span data-bind="text:_salidaVM.PedidoDetalle().length+' articulos'"></span>
+                            </div>
+                        </td>
+
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+<script>
+    $(document).ready(function () {
+        ko.applyBindings(_salidaVM, document.getElementById("divMantenimiento"));
+
+        $(".date").datetimepicker({
+            format: 'DD/MM/YYYY',
+            locale: 'es',
+            minDate: '01/01/2018'
+
+        });
+        $("#txtArticuloNombre").on("keypress", function (event) {
+            var key = event.keyCode || event.which;
+            if (key == 13) {
+                _salidaVM.BuscarArticulos();
+            }
+        });
+
+        $("#txtSerieGuia,#txtSerieVenta").SoloLetras("0123456789");
+        $("#txtTransportePlaca,#txtCertificado,#txtLicencia").Alfanumerico();
+        $("#txtNumeroGuia,#txtNumeroVenta,#txtTransporteRuc").NumeroEntero();
+        $("#txtPeso,#txtBultos").NumeroDecimal();
+
+        _salidaVM.fnClienteAutoComplete();
+
+        $("#frmSalidaGeneral").validate({
+            rules: {
+                txtFechaEmision: { required: true },
+                txtClienteAutoComplete: { required: true },
+                SucursalTraslado: { required: true },
+                txtClienteDireccion: { required: true }
+            }
+        }).resetForm();
+    });
+</script>

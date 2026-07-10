@@ -1,0 +1,90 @@
+﻿
+
+<div id="divLoginAgain" class="modal fade" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="color: white; background: #337ab7; padding: 5px">
+                <a data-dismiss="modal" class="close" style="font-size: 25px"><i class="fa fa-window-close"></i></a>
+                <div style="font-size: 20px">Ingrese usuario y contraseña</div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <form id="frmLogin">
+                            <fieldset>
+                                <label class="block clearfix">
+                                    <span class="block input-icon input-icon-right">
+                                        <input type="text" id="txtUsuario" name="txtUsuario" class="form-control" placeholder="nombre usuario" />
+                                        <i class="ace-icon fa fa-user"></i>
+                                    </span>
+                                </label>
+
+                                <label class="block clearfix">
+                                    <span class="block input-icon input-icon-right">
+                                        <input type="password" id="txtContrasenia" name="txtContrasenia" class="form-control" placeholder="contraseña" />
+                                        <i class="ace-icon fa fa-lock"></i>
+                                    </span>
+                                </label>
+
+                                <div class="space"></div>
+
+                                <div class="clearfix">
+
+                                    <button type="button" id="btnLogin" class="btn btn-primary btn-round pull-right">
+                                        <i class="ace-icon fa fa-key"></i>Ingresar
+                                    </button>
+                                </div>
+                                
+                            </fieldset>
+                        </form>
+                    </div>
+                </div>
+            </div>
+          
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#frmLogin").validate({
+            rules: {
+                txtUsuario: { required: true },
+                txtContrasenia: { required: true }
+            }
+        });
+
+
+        $("#btnLogin").click(function (e) {
+            e.preventDefault();
+            $(".error").hide();
+            if ($("#frmLogin").valid()) {
+
+                var usuario = { USUARIO: $("#txtUsuario").val(), CONTRASENIA: $("#txtContrasenia").val() };
+                AjaxRequest({
+                    url: "/App/Autenticar",
+                    data: { usuario: usuario },
+                    success: function (response) {
+                        if (response.StateResult == undefined) {
+                            $("#divLoginAgain").modal("hide");
+                        } else {
+                            if (response.StateResult) {
+                                $("#divLoginAgain").modal("hide");
+                            } else {
+                                MessageAlert({
+                                    icon: "warning",
+                                    title: "Aviso",
+                                    message: response.Message
+                                });
+                            }
+                        }
+
+                    }
+                });
+            }
+
+
+        });
+
+    });
+
+</script>

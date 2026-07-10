@@ -1,0 +1,248 @@
+﻿
+
+<div class="row">
+    <form id="frmGenerarVenta">
+        <div class="form-row">
+
+            <div class="col-sm-6">
+                <label>Tipo Comprobante</label>
+                <select class="form-control" name="ddlComprobanteVenta" data-bind="options: _VentaVM.Comprobantes, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO', value:_VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA,enable:_VentaVM.MODO_EDICION"></select>
+            </div>
+            <div class="col-sm-6" data-bind="visible:_VentaVM.Pedido().ID_TIPO_VENTA()==CONF.CONSTANTE.ID_TIPO_VENTA.CREDITO">
+                <label>Días de Crédito</label>
+                <select class="form-control" name="ddlDiasCredito"
+                        data-bind="options: _VentaVM.ListaDiasCredito,
+                                optionsText: 'TEXTO_ENUMERADO',
+                                optionsValue: 'VALOR_ENUMERADO',
+                                optionsCaption:'--Seleccione--',
+                                value:_VentaVM.Pedido().DIAS_CREDITO"></select>
+            </div>
+
+        </div>
+        <div class="form-row">
+            <div data-bind="css:(_VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA()=='4'||_VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA()=='5'?'col-sm-4':'col-sm-6')">
+                <label>Serie/Folio</label>
+                <input type="text" class="form-control " maxlength="4" id="txtSerieComprobanteVenta" name="txtSerieComprobanteVenta" data-bind="value:_VentaVM.Venta().SERIE_COMPROBANTE,enable:(_VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA()!=CONF.CONSTANTE.ID_TIPO_COMPROBANTE_VENTA.BOLETA_ELECTRONICA.VALUE && _VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA()!=CONF.CONSTANTE.ID_TIPO_COMPROBANTE_VENTA.FACTURA_ELECTRONICA.VALUE)" />
+            </div>
+            <div data-bind="css:(_VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA()=='4'||_VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA()=='5'?'col-sm-4':'col-sm-6')">
+                <label>N° Comprobante</label>
+                <input type="text" class="form-control " maxlength="10" id="txtNroComprobanteVenta" name="txtNroComprobanteVenta" data-bind="value:_VentaVM.Venta().NUMERO_COMPROBANTE,enable:(_VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA()!=CONF.CONSTANTE.ID_TIPO_COMPROBANTE_VENTA.BOLETA_ELECTRONICA.VALUE && _VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA()!=CONF.CONSTANTE.ID_TIPO_COMPROBANTE_VENTA.FACTURA_ELECTRONICA.VALUE)" />
+            </div>
+            <div class="col-sm-4" data-bind="visible:(_VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA()=='4'||_VentaVM.Venta().ID_TIPO_COMPROBANTE_VENTA()=='5')">
+                <label>Fecha Venta</label>
+                <div class='input-group date'>
+                    <input type="text" class="form-control" data-bind="value:_VentaVM.Venta().FECHA_VENTA,enable:_VentaVM.MODO_EDICION" id="txtFechaVenta" name="txtFechaVenta" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+                <label id="txtFechaVenta-error" class="error help-block" for="txtFechaVenta" style="display: none; color: #a94442"></label>
+            </div>
+        </div>
+        <hr style="border-top-color: #7aa1b4;" />
+
+        <!--CLIENTE-->
+        <div class="form-row">
+            <div class="col-sm-6">
+                <label>Cliente</label>
+                <div class='input-group'>
+                    <input type="text" class="form-control" id="txtClienteAutoCompleteVenta" name="txtClienteAutoComplete" data-bind="value:_VentaVM.Pedido().CLIENTE_NOMBRE,enable:!_VentaVM.VentaGenerada()" placeholder="Escriba el nombre o número de documento del cliente" />
+                    <span class="input-group-addon btn-success" data-bind="click:_VentaVM.MostrarClientePopUp,enable:!_VentaVM.VentaGenerada()" style="cursor: pointer; color: #ffffff" title="Agregar Nuevo Cliente">
+                        <span class="ace-icon fa fa-plus"></span>
+                    </span>
+                </div>
+                <label id="txtClienteAutoCompleteVenta-error" class="error help-block" for="txtClienteAutoCompleteVenta" style="display: none; color: #a94442"></label>
+                <label id="txtClienteAutoComplete-detalle"></label>
+            </div>
+            <div class="col-sm-6">
+                <label>Vendedor</label>
+                <select class="form-control" name="ddlVendedor" data-bind="options: _VentaVM.Vendedores, optionsText: 'NOMBRES_COMPLETO', optionsValue: 'ID_EMPLEADO_SUCURSAL',value:_VentaVM.Venta().ID_EMPLEADO_SUCURSAL,optionsCaption: '-- Seleccione un Vendedor --',enable:_VentaVM.MODO_EDICION"></select>
+            </div>
+        </div>
+        <!--UBIGEO-->
+        <div class="form-row">
+            <div class="col-sm-4">
+                <label>Departamento</label>
+                <select class="form-control" name="ddlDepartamentoVenta" data-bind="options: _VentaVM.DepartamentosVenta, optionsText: 'DEPARTAMENTO', optionsValue: 'UBIGEO',value:_VentaVM.Venta().DEPARTAMENTO,optionsCaption: '-- Seleccione un Deparatmento --',event:{change:_VentaVM.DepartamentosVentaChange},enable:_VentaVM.MODO_EDICION"></select>
+            </div>
+            <div class="col-sm-4">
+                <label>Provincia</label>
+                <select class="form-control" name="ddlProvinciaVenta" data-bind="options: _VentaVM.ProvinciasVenta, optionsText: 'PROVINCIA', optionsValue: 'UBIGEO',value:_VentaVM.Venta().PROVINCIA,optionsCaption: '-- Seleccione una Provincia --',event:{change:_VentaVM.ProvinciasVentaChange},enable:_VentaVM.MODO_EDICION"></select>
+            </div>
+            <div class="col-sm-4">
+                <label>Distrito</label>
+                <select class="form-control" name="ddlDistritoVenta" data-bind="options: _VentaVM.DistritosVenta, optionsText: 'DISTRITO', optionsValue: 'UBIGEO',value:_VentaVM.Venta().UBIGEO,optionsCaption: '-- Seleccione un Distrito --',enable:_VentaVM.MODO_EDICION"></select>
+            </div>
+        </div>
+        <!--VENDEDOR-->
+        <div class="form-row">
+
+        </div>
+
+        @*PAGO*@
+        <hr style="border-top-color: #7aa1b4;" />
+        @*FORMA DE PAGO*@
+        @*<div class="form-row pb-2" data-bind="visible:_VentaVM.Pedido().ID_TIPO_VENTA()==CONF.CONSTANTE.ID_TIPO_VENTA.CONTADO">
+
+                <div class="col-sm-4">
+                    <label>Forma de Pago</label>
+                    <select class="form-control" name="ddlFormaPago"
+                            data-bind="options: _VentaVM.TipoFormaPago, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO', value:_VentaVM.Venta().ID_TIPO_FORMA_PAGO"></select>
+                </div>
+
+                <div class="col-sm-8" data-bind="visible:_VentaVM.Venta().ID_TIPO_FORMA_PAGO()!=CONF.CONSTANTE.ID_TIPO_FORMA_PAGO.EFECTIVO">
+                    <label>Bancos</label>
+                    <select class="form-control" name="ddlBancos"
+                            data-bind="options: _VentaVM.Bancos, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO', value:_VentaVM.Venta().ID_BANCO"></select>
+                </div>
+            </div>*@
+        <div class="form-row pb-2">
+            <div class="col-sm-12">
+                <label>Forma de Pago</label>
+                <div class="datagrid">
+                    <table id="tblFormaPago">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-xs btn-success" title="Agregar pago" data-bind="click:_VentaVM.NuevoPago">
+                                        <i class="ace-icon fa fa-plus"></i>
+                                    </button>
+                                </th>
+                                <th>Forma pago</th>
+                                <th>Banco</th>
+                                <th>Monto S/</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _VentaVM.GrillaFormaPago().length>0 -->
+                            <!--ko foreach:_VentaVM.GrillaFormaPago()-->
+                            <tr>
+                                <td>
+                                    <div class="hidden-sm hidden-xs action-buttons" data-bind="visible:$index()>0">
+                                        <a class="red" data-bind="click:_VentaVM.EliminarPago" title="Eliminar pago">
+                                            <i class="ace-icon fa fa-trash bigger-130"></i>
+                                        </a>
+
+                                    </div>
+                                    <div class="hidden-md hidden-lg" data-bind="visible:$index()>0">
+                                        <div class="inline pos-rel">
+                                            <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                            </button>
+
+                                            <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+                                                <li>
+                                                    <a class="red" data-bind="click:_VentaVM.EliminarPago" title="Eliminar pago">
+                                                        <i class="ace-icon fa fa-trash bigger-130"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <select class="form-control"
+                                            data-bind="options: _VentaVM.TipoFormaPago,
+                                        optionsText: 'TEXTO_ENUMERADO',
+                                        optionsValue: 'VALOR_ENUMERADO',
+                                        value:ID_TIPO_FORMA_PAGO"></select>
+                                </td>
+                                <td class="text-left">
+                                    <select class="form-control"
+                                            data-bind="options: _VentaVM.Bancos,
+                                        optionsText: 'TEXTO_ENUMERADO',
+                                        optionsValue: 'VALOR_ENUMERADO',
+                                        value:ID_BANCO,
+                                        visible:ID_TIPO_FORMA_PAGO()!=CONF.CONSTANTE.ID_TIPO_FORMA_PAGO.EFECTIVO
+                                        "></select>
+                                </td>
+                                <td class="text-right">
+                                    <input type="text" name="txtMontoPago" class="form-control" data-bind="value:MONTO" style="text-align: right;" maxlength="10" />
+                                </td>
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <hr style="border-top-color: #7aa1b4;" />
+        @*MONTOS POR PAGAR*@
+        <div class="form-row ">
+            <div class="col-sm-4">
+                <label>Importe Recibido S/.</label>
+                <input type="text" id="txtImporteRecibido" class="form-control importeRecibido"
+                       disabled="disabled"
+                       data-bind="value: _VentaVM.ImporteRecibido"
+                       maxlength="18"
+                       style="text-align: right; font-weight: bold; font-size: 18px; border-color: #3175b0; background-color: #fff !important;" />
+                <label id="txtImporteRecibido-error" class="error help-block" for="txtImporteRecibido" style="display: none; color: #a94442"></label>
+            </div>
+            <div class="col-sm-4">
+                <label>Devolución S/.</label>
+                <input type="text" class="form-control devolucion"
+                       disabled="disabled"
+                       data-bind="value:formatoMilesDecimal(_VentaVM.Devolucion())"
+                       style="background-color: #fcf8e3 !important; text-align: right; font-weight: bold; color: #ab4842 !important; font-size: 18px; border-color: #ab4842;" />
+            </div>
+            <div class="col-sm-4">
+                <label>Total Pagar S/.</label>
+                <input type="text" class="form-control totalPagar"
+                       disabled="disabled"
+                       data-bind="value:formatoMilesDecimal(_VentaVM.TotalPagar())"
+                       style="background-color: #edf3ea !important; text-align: right; font-weight: bold; color: #7b9e6c !important; font-size: 26px; border-color: #87b87f">
+            </div>
+        </div>
+    </form>
+</div>
+
+
+<script>
+
+    $("#divGenerarVenta").ModalPopUp({
+        title: "Generar Venta",
+        //fnOk: _VentaVM.GenerarVentaAceptar,
+        fnCreated: function () { ko.applyBindings(_VentaVM, document.getElementById("divGenerarVenta")); },
+        buttons: function () {
+            return '<button name="btnOkPopUp" id="btnGenerarVentaAceptar" type="button" class="btn btn-success btn-sm" data-bind="click:function(){_VentaVM.GenerarVentaAceptar(_VentaVM.Venta);},visible:_VentaVM.Venta().ID_VENTA()==\'\'"><i class="fa fa-save"></i>&ensp;Aceptar</button>\
+                 <button class="btn btn-sm btn-grey" title="Imprimir" data-bind="click:_VentaVM.PrintComprobante,visible:_VentaVM.Venta().ID_VENTA()!=\'\'"><i class="ace-icon fa fa-print bigger-120"></i></button>\
+                 <button name="btnCancelPopUp" class="btn btn-danger btn-sm" data-bind="click:_VentaVM.SalirVentaGenerada"><i class="fa fa-window-close"></i>&ensp; Salir</button>';
+
+
+        },
+        fnReady: function () {
+            $(".date").datetimepicker({
+                format: 'DD/MM/YYYY',
+                locale: 'es'
+
+            });
+            $("#btnGenerarVentaAceptar").off("mousedown");
+            $("#btnGenerarVentaAceptar").off('dblclick');
+
+            _VentaVM.GrillaFormaPagoDefault();
+            _VentaVM.TipoRegistro = "venta";
+            _VentaVM.SetPedidoInfo();
+            _VentaVM.DepartamentosVenta(_VentaVM.Departamentos());
+            _VentaVM.SetDeafultUbigeoVenta();
+            //$("#txtImporteRecibido").ImporteRecibidoEvents(); ya no se calcula por este medio, se cambió por la grilla
+            _VentaVM.ClienteAutoCompleteVenta();
+
+            $("#frmGenerarVenta").validate({
+                rules: {
+                    txtSerieComprobanteVenta: { required: true },
+                    txtNroComprobanteVenta: { required: true },
+                    txtFechaVenta: { required: true },
+                    //ddlVendedor: { required: true },
+                    ddlDepartamentoVenta: { required: true },
+                    ddlProvinciaVenta: { required: true },
+                    ddlDistritoVenta: { required: true },
+                    ddlDiasCredito: { required: true },
+                    ddlBancos: { required: true }
+                }
+            }).resetForm();
+
+        }
+    });
+</script>

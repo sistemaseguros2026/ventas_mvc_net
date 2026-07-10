@@ -1,0 +1,307 @@
+﻿<div class="row">
+    <form id="frmCliente">
+        <div class="form-row">
+
+            <div class="col-sm-4">
+                <label>Tipo Documento</label>
+                <select class="form-control"
+                        data-bind="options: _VentaVM.TipoDocumento,
+                                            optionsText: 'TEXTO_ENUMERADO',
+                                            optionsValue: 'VALOR_ENUMERADO',
+                                            value:_VentaVM.Cliente().ID_TIPO_DOCUMENTO,
+                                            event:{change:_VentaVM.TipoDocumentoChange}
+                                            "></select>
+            </div>
+            <div class="col-sm-4">
+                <label>N° Documento</label>
+                <div class="input-group">
+                    <input type="text" id="txtNroDocumento" name="txtNroDocumento" class="form-control input-sm"
+                           data-bind="value:_VentaVM.Cliente().NUMERO_DOCUMENTO,
+                                              enable:((_VentaVM.Cliente().ID_PERSONA()=='' && _VentaVM.Cliente().VALIDADO_RENIEC()==false) || _VentaVM.Cliente().ID_TIPO_DOCUMENTO()==CONF.CONSTANTE.TIPO_DOCUMENTO.RUC)"
+                           maxlength="18" />
+                    <span class="input-group-btn" data-bind="visible:(_VentaVM.Cliente().ID_TIPO_DOCUMENTO()==CONF.CONSTANTE.TIPO_DOCUMENTO.DNI && (_VentaVM.Cliente().ID_PERSONA()=='' || _VentaVM.Cliente().VALIDADO_RENIEC()==false))">
+                        <button class="btn btn-xs btn-info" type="button"
+                                data-bind="visible:_VentaVM.Cliente().VALIDADO_RENIEC()==false,click:_VentaVM.BuscarPersona">
+                            <span class="fa fa-search"></span>
+                        </button>
+                        <button class="btn btn-xs btn-danger" type="button"
+                                data-bind="visible:_VentaVM.Cliente().VALIDADO_RENIEC()==true,click:_VentaVM.LimpiarPersona">
+                            <span class="fa fa-trash"></span>
+                        </button>
+                    </span>
+                </div>
+                <label id="txtNroDocumento-error" class="error help-block" for="txtNroDocumento" style="display: none"></label>
+            </div>
+
+        </div>
+        <div class="form-row personaNatural">
+            <div class="col-sm-4">
+                <label>Nombres</label>
+                <input type="text" name="txtNombre" class="form-control input-sm"
+                       data-bind="value:_VentaVM.Cliente().NOMBRES,enable:_VentaVM.Cliente().VALIDADO_RENIEC()==false"
+                       maxlength="100" disabled="disabled" />
+            </div>
+            <div class="col-sm-4">
+                <label>Apellido Paterno</label>
+                <input type="text" name="txtApellidoPaterno" class="form-control input-sm"
+                       data-bind="value:_VentaVM.Cliente().APELLIDO_PATERNO,enable:_VentaVM.Cliente().VALIDADO_RENIEC()==false"
+                       maxlength="100" disabled="disabled" />
+            </div>
+            <div class="col-sm-4">
+                <label>Apellido Materno</label>
+                <input type="text" name="txtApellidoMaterno" class="form-control input-sm"
+                       data-bind="value:_VentaVM.Cliente().APELLIDO_MATERNO,enable:_VentaVM.Cliente().VALIDADO_RENIEC()==false"
+                       maxlength="100" disabled="disabled" />
+            </div>
+
+        </div>
+        <div class="form-row personaJuridica" style="display: none">
+            <div class="col-sm-12">
+                <label>Razon Social</label>
+                <input type="text" name="txtNombre" class="form-control input-sm" data-bind="value:_VentaVM.Cliente().NOMBRES" maxlength="100" />
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-sm-12">
+                <label>Email</label>
+                <input type="text" name="txtCorreo" class="form-control input-sm" data-bind="value:_VentaVM.Cliente().EMAIL" maxlength="50" />
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-sm-6">
+                <label>Teléfono</label>
+                <input type="text" name="txtTelefono" class="form-control input-sm" data-bind="value:_VentaVM.Cliente().TELEFONO" maxlength="15" />
+            </div>
+            <div class="col-sm-6">
+                <label>Celular</label>
+                <input type="text" name="txtCelular" class="form-control input-sm" data-bind="value:_VentaVM.Cliente().CELULAR" maxlength="9" />
+            </div>
+        </div>
+
+        <div class="space"></div>
+        <div class="form-row">
+            <div class="col-sm-12">
+                <label>Direcciones</label>
+
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-sm-12">
+                <div class="datagrid">
+
+                    <table>
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-8">
+                                </div>
+
+                                <div class="col-xs-4">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-sm btn-success"
+                                                title="Agregar dirección"
+                                                type="button"
+                                                data-bind="click:_VentaVM.NuevoDireccion">
+                                            <i class="ace-icon fa fa-plus bigger-120"></i>
+                                        </button>
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>Acción</th>
+                                <th>Dirección</th>
+                                <th>Ubicación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _VentaVM.GrillaDireccion().length>0 -->
+                            <!--ko foreach:_VentaVM.GrillaDireccion()-->
+                            <tr>
+                                <td data-bind="text:($index()+1)"></td>
+                                <td>
+                                    <div class="hidden-sm hidden-xs action-buttons">
+                                        @*<a class="green" data-bind="click:_VentaVM.EditarDomicilio,visible:ACCION()=='L'" title="Editar">
+                                                <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                            </a>
+                                            <a class="red" data-bind="click:_VentaVM.EliminarDomicilio,visible:ACCION()=='L'" title="Eliminar">
+                                                <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                            </a>
+                                            <a class="blue" data-bind="click:_VentaVM.GuardarDomicilio,visible:ACCION()=='E'" title="Guardar">
+                                                <i class="ace-icon fa fa-save bigger-130"></i>
+                                            </a>
+                                            <a class="red" data-bind="click:_VentaVM.CancelarDomicilio,visible:ACCION()=='E'" title="Cancelar">
+                                                <i class="ace-icon fa fa-ban bigger-130"></i>
+                                            </a>*@
+                                        <a class="green" data-bind="click:_VentaVM.EditarDomicilio" title="Editar">
+                                            <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                        </a>
+                                        <a class="red" data-bind="click:_VentaVM.EliminarDomicilio" title="Eliminar">
+                                            <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                        </a>
+
+                                    </div>
+                                    @*<div class="hidden-md hidden-lg">
+                                            <div class="inline pos-rel">
+                                                <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                    <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                                </button>
+
+                                                <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                                    <li>
+                                                        <a class="green" data-bind="click:_VentaVM.EditarDomicilio" title="Editar">
+                                                            <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a class="red" data-bind="click:_VentaVM.EliminarDomicilio" title="Eliminar">
+                                                            <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>*@
+                                </td>
+                                <td>
+                                    <label data-bind="text:DIRECCION"></label>
+                                    @*<input type="text"
+                                        class="form-control"
+                                        name="txtPersonaDireccion"
+                                        data-bind="value:DIRECCION,visible:ACCION()=='E'" />*@
+                                </td>
+                                <td>
+                                    <label data-bind="text:UBIGEO_DESC"></label>
+
+                                </td>
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if: _VentaVM.GrillaDireccion().length==0 -->
+                            <tr>
+                                <td colspan="4">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+@*MODAL DOMICILIO*@
+<div id="divDomicilioModal">
+    <div class="row">
+        <form id="frmDomicilio">
+            @*DIRECCION*@
+            <div class="form-row">
+                <div class="col-sm-12">
+                    <label>Dirección</label>
+                    <input type="text" class="form-control input-sm" data-bind="value:_VentaVM.Domicilio().DIRECCION" name="txtDomicilio" maxlength="100" />
+                </div>
+            </div>
+            <!--UBIGEO-->
+            <div class="form-row">
+                <div class="col-sm-4">
+                    <label>Departamento</label>
+                    <select class="form-control" name="ddlDepartamentoDomicilio"
+                            data-bind="options: _VentaVM.DepartamentosDomicilio,
+                                            optionsText: 'DEPARTAMENTO',
+                                            optionsValue: 'UBIGEO',
+                                            value:_VentaVM.Domicilio().DEPARTAMENTO,
+                                            optionsCaption: '-- Seleccione --',
+                                            event:{change:_VentaVM.DepartamentosDomicilioChange}"></select>
+                </div>
+                <div class="col-sm-4">
+                    <label>Provincia</label>
+                    <select class="form-control" name="ddlProvinciaDomicilio" data-bind="options: _VentaVM.ProvinciasDomicilio, optionsText: 'PROVINCIA', optionsValue: 'UBIGEO',value:_VentaVM.Domicilio().PROVINCIA,optionsCaption: '-- Seleccione --',event:{change:_VentaVM.ProvinciasDomicilioChange}"></select>
+                </div>
+                <div class="col-sm-4">
+                    <label>Distrito</label>
+                    <select class="form-control" name="ddlDistritoDomicilio" data-bind="options: _VentaVM.DistritosDomicilio, optionsText: 'DISTRITO', optionsValue: 'UBIGEO',value:_VentaVM.Domicilio().UBIGEO,optionsCaption: '-- Seleccione --'"></select>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    //$(document).ready(function () {
+    //    ko.cleanNode(document.getElementById("divClienteModal"));
+    //    ko.applyBindings(_VentaVM, document.getElementById("divClienteModal"));
+    //});
+
+    $("#divClienteModal").ModalPopUp({
+        title: "Registro de Cliente",
+        fnOk: _VentaVM.GuardarCliente,
+        fnCreated: function () { ko.applyBindings(_VentaVM, document.getElementById("divClienteModal")); },
+        fnReady: function () {
+            $("#txtNroDocumento").NumeroEntero();
+            $("#frmCliente").validate({
+                rules: {
+                    txtNroDocumento: { required: true, minlength: 8 },
+                    txtNombre: { required: true },
+                    txtApellidoPaterno: { required: true }
+
+                }
+            }).resetForm();
+
+            if (_VentaVM.Cliente().ID_PERSONA() == "") {
+                _VentaVM.Cliente().ID_TIPO_DOCUMENTO(1);
+                _VentaVM.Cliente().ID_TIPO_PERSONA(CONF.CONSTANTE.ID_TIPO_PERSONA.PERSONA_NATURAL);
+                _VentaVM.TipoDocumentoHandle(_VentaVM.Cliente().ID_TIPO_DOCUMENTO());
+
+            } else {
+                _VentaVM.TipoDocumentoHandle(_VentaVM.Cliente().ID_TIPO_DOCUMENTO());
+            }
+        }
+    });
+
+    $("#divDomicilioModal").ModalPopUp({
+        title: "Registro de domicilios",
+        //fnOk: _VentaVM.GuardarDomicilio,
+        buttons: function () {
+            return '<button name="btnOkPopUp"  type="button" class="btn btn-success btn-sm" data-bind="click: _VentaVM.GuardarDomicilio"><i class="fa fa-save"></i>&ensp;Aceptar</button>\
+                 <button name="btnCancelPopUp" class="btn btn-primary btn-sm" ><i class="fa fa-window-close"></i>&ensp; Salir</button>';
+
+
+        },
+        fnReady: function () {
+
+            _VentaVM.DepartamentosDomicilio(_VentaVM.Departamentos());
+
+            $("#frmDomicilio").validate({
+                rules: {
+                    txtDomicilio: { required: true, maxlength: 100 },
+                    ddlDepartamentoDomicilio: { required: true },
+                    ddlProvinciaDomicilio: { required: true },
+                    ddlDistritoDomicilio: { required: true }
+
+                },
+                messages: {
+                    txtDomicilio: { maxlength: "La dirección debe tener como máximo 100 caracteres" }
+                }
+            }).resetForm();
+
+            //if (_VentaVM.Domicilio().ACCION() == "E") {
+            //    _VentaVM.SetDefaultUbigeoDomicilio();
+            //}
+
+            //if (_PersonaVM.DomicilioTemp != null) {
+            //    _PersonaVM.Domicilio(_PersonaVM.DomicilioTemp);
+            //    //_PersonaVM.SetDefaultUbigeoDomicilio();
+            //}
+        }
+    });
+</script>

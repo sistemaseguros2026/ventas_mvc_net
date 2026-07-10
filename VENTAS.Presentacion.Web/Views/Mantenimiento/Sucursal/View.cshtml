@@ -1,0 +1,199 @@
+﻿<div class="page-header">
+    <h1>Sucursales</h1>
+</div>
+<div class="row" id="divSucursal">
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblSucursal">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-4">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_SucursalVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        <input type="text" id="txtRazonSocialFiltro"class="form-control input-large" placeholder="Razon Social o RUC" />
+                                        <!--<input type="text" id="txtRucFiltro"class="form-control input-medium" placeholder="Digite el RUC" />-->
+                                    </div>
+                                   
+                                </div>
+                                <div class="col-xs-2">
+                                    
+                                </div>
+                                <div class="col-xs-2">
+                                    
+                                </div>
+                               
+                                <div class="col-xs-4">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-success" title="Nuevo" data-bind="click:_SucursalVM.Nuevo">
+                                            <i class="ace-icon fa fa-plus bigger-120"></i>
+                                        </button>
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_SucursalVM.Excel">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color:green"></i>
+                                        </button>
+
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>RAZON SOCIAL</th>
+                                <th>NUMERO DOCUMENTO</th>
+                                <th>DIRECCION</th>
+                                <th>TELEFONO</th>
+                                <th>EMAIL</th>
+                                <th>IMPUESTO %</th>
+                                <th>LOGO</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _SucursalVM.Grilla().Data().length>0 -->
+                            <!--ko foreach:_SucursalVM.Grilla().Data()-->
+                            <tr>
+                                <td>
+                                    <div class="hidden-sm hidden-xs action-buttons">
+                                        <a class="blue" data-bind="click: _SucursalVM.Ver" title="Consultar">
+                                            <i class="ace-icon fa fa-search bigger-130"></i>
+                                        </a>
+
+                                        <a class="green" data-bind="click:_SucursalVM.Editar" title="Editar">
+                                            <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                        </a>
+
+                                        <a class="red" data-bind="click:_SucursalVM.Eliminar" title="Eliminar">
+                                            <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                        </a>
+                                    </div>
+                                    <div class="hidden-md hidden-lg">
+                                        <div class="inline pos-rel">
+                                            <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                            </button>
+
+                                            <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                                <li>
+                                                    <a class="blue" data-bind="click: _SucursalVM.Ver" title="Consultar">
+                                                        <i class="ace-icon fa fa-search bigger-130"></i>
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a class="green" data-bind="click:_SucursalVM.Editar" title="Editar">
+                                                        <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                    </a>
+                                                </li>
+                                                
+                                                <li>
+                                                    <a class="red" data-bind="click:_SucursalVM.Eliminar" title="Eliminar">
+                                                        <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-left" data-bind="text:RAZON_SOCIAL"></td>
+                                <td class="text-left" data-bind="text:RUC"></td>
+                                <td class="text-left" data-bind="text:DIRECCION"></td>
+                                <td class="text-left" data-bind="text:TELEFONO"></td>
+                                <td class="text-left" data-bind="text:EMAIL" style="text-transform:lowercase"></td>
+                                <td class="text-left" data-bind="text:IMPUESTO" style="text-align:right"></td>
+                                <td class="text-left">
+                                    <!--ko if: LOGO!=null -->
+                                    <div style="max-height: 150px;max-width:150px">
+                                        <div class="thumbnail" style="max-height: 150px;max-width:150px">
+                                            <img style="max-height: 140px;max-width:140px" data-bind="attr:{src:LOGO}">
+                                        </div>
+                                    </div>
+                                    <!-- /ko -->
+                                </td>
+
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _SucursalVM.Grilla().Data().length==0 -->
+                            <tr>
+                                <td colspan="8">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="10">
+                                    <datagrid-pagination params='observableGrid:_SucursalVM.Grilla'></datagrid-pagination>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="divSucursalModal">
+        <div class="row">
+            <div class="col-xs-12">
+                <form id="frmSucursal">
+                    <div class="form-group">
+                        <label>Razon Social</label>
+                        <input type="text" name="txtRazonSocial" class="form-control input-sm" data-bind="value:_SucursalVM.Sucursal().RAZON_SOCIAL" maxlength="150" />
+                    </div>
+                    <div class="form-group">
+                        <div class="col-xs-6" style="padding-left:0">
+                            <label>RUC</label>
+                            <input type="text" id="txtRuc" name="txtRuc" class="form-control input-sm" data-bind="value:_SucursalVM.Sucursal().RUC" maxlength="20"  />
+                        </div>
+                        <div class="col-xs-6" style="padding-right:0">
+                            <label>IGV%</label>
+                            <input type="text" id="txtImpuesto" name="txtImpuesto" class="form-control input-sm" data-bind="value:_SucursalVM.Sucursal().IMPUESTO" maxlength="5"/>
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <label>Direcci&oacute;n</label>
+                        <input type="text" name="txtDireccion" class="form-control input-sm" data-bind="value:_SucursalVM.Sucursal().DIRECCION" maxlength="150" />
+                    </div>
+                    <div class="form-group">
+                        <div class="col-xs-6" style="padding-left:0">
+                            <label>Tel&eacute;fono</label>
+                            <input type="text" id="txtTelefono" name="txtTelefono"  class="form-control input-sm" data-bind="value:_SucursalVM.Sucursal().TELEFONO" maxlength="15" />
+                        </div>
+                        <div class="col-xs-6" style="padding-right:0">
+                            <label>Email</label>
+                            <input type="text" name="txtEmail" class="form-control input-sm" data-bind="value:_SucursalVM.Sucursal().EMAIL" maxlength="50" />
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <div class="col-xs-6">
+                            <label>Imagen</label>
+                            <div id="divImageLoad" style="height: 200px">
+                                <div id="fuImagen"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+            
+
+        </div>
+    
+</div>
+
+@Scripts.Render("~/bundles/mantenimiento/js-sucursal")
+

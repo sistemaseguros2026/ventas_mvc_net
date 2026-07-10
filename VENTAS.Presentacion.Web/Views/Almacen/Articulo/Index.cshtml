@@ -1,0 +1,186 @@
+﻿<div class="page-header">
+    <h1>Articulo</h1>
+</div>
+<div class="row" id="divArticulo">
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblArticulo">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-8">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_ArticuloVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        <input type="text" id="txtNombreFiltro" class="form-control input-large" placeholder="digite un algo a buscar" />
+                                        <select id="ddlCategoriaFiltro" class="form-control" data-bind="options: _ArticuloVM.Categorias, optionsText: 'NOMBRE', optionsValue: 'ID_CATEGORIA', optionsCaption: '--Categoria--'"></select>
+                                        <select id="ddlUnidadMedidaFiltro" class="form-control" data-bind="options: _ArticuloVM.UnidadesMedida, optionsText: 'NOMBRE', optionsValue: 'ID_UNIDAD_MEDIDA', optionsCaption: '--Unidad de Medida--'"></select>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-xs-4">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-success" title="Nuevo" data-bind="click:_ArticuloVM.Nuevo">
+                                            <i class="ace-icon fa fa-plus bigger-120"></i>
+                                        </button>
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_ArticuloVM.Excel">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color:green"></i>
+                                        </button>
+
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>NOMBRE</th>
+                                <th>CODIGO</th>
+                                <th>DESCRIPCION</th>
+                                <th>UNIDAD MEDIDA</th>
+                                <th>CATEGORIA</th>
+                                <th>IMAGEN</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _ArticuloVM.Grilla().Data().length>0 -->
+                            <!--ko foreach:_ArticuloVM.Grilla().Data()-->
+                            <tr>
+                                <td>
+                                    <div class="hidden-sm hidden-xs action-buttons">
+                                        <a class="green" data-bind="click:_ArticuloVM.Editar" title="Editar">
+                                            <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                        </a>
+
+                                        <a class="red" data-bind="click:_ArticuloVM.Eliminar" title="Eliminar">
+                                            <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                        </a>
+                                    </div>
+                                    <div class="hidden-md hidden-lg">
+                                        <div class="inline pos-rel">
+                                            <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                            </button>
+
+                                            <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                                <li>
+
+                                                    <a class="green" data-bind="click:_ArticuloVM.Editar" title="Editar">
+                                                        <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                    </a>
+
+                                                </li>
+
+                                                <li>
+                                                    <a class="red" data-bind="click:_ArticuloVM.Eliminar" title="Eliminar">
+                                                        <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-left" data-bind="text:NOMBRE"></td>
+                                <td class="text-left" data-bind="text:CODIGO"></td>
+                                <td class="text-left" data-bind="text:DESCRIPCION"></td>
+                                <td class="text-left" data-bind="text:ID_UNIDAD_MEDIDA_NOMBRE"></td>
+                                <td class="text-left" data-bind="text:ID_CATEGORIA_NOMBRE"></td>
+                                <td class="text-left">
+                                    <!--ko if: IMAGEN!=null -->
+                                    <div style="max-height: 150px;max-width:150px">
+                                        <div class="thumbnail" style="max-height: 150px;max-width:150px">
+                                            <img style="max-height: 140px;max-width:140px" data-bind="attr:{src:IMAGEN}">
+                                        </div>
+                                    </div>
+                                    <!-- /ko -->
+                                </td>
+
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _ArticuloVM.Grilla().Data().length==0 -->
+                            <tr>
+                                <td colspan="7">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="7">
+                                    <datagrid-pagination params='observableGrid:_ArticuloVM.Grilla'></datagrid-pagination>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="divArticuloModal">
+        <div class="row">
+            <form id="frmArticulo">
+                <div class="form-group">
+                    <div class="col-xs-12">
+                        <label>Articulo</label>
+                        <input type="text" name="txtNombre" class="form-control input-sm" data-bind="value:_ArticuloVM.Articulo().NOMBRE" maxlength="150" />
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <div class="col-xs-12">
+                        <label>Codigo</label>
+                        <input type="text" name="txtCodigo" class="form-control input-sm" data-bind="value:_ArticuloVM.Articulo().CODIGO" maxlength="24" />
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <div class="col-xs-12">
+                        <label>Descripción</label>
+                        <input type="text" class="form-control input-sm" data-bind="value:_ArticuloVM.Articulo().DESCRIPCION" maxlength="250" />
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <div class="col-xs-6">
+                        <label>Unidad de Medida</label>
+                        <select class="form-control" data-bind="options: _ArticuloVM.UnidadesMedida, optionsText: 'NOMBRE', optionsValue: 'ID_UNIDAD_MEDIDA', optionsCaption: '--seleccione una unidad--',value:_ArticuloVM.Articulo().ID_UNIDAD_MEDIDA"></select>
+                    </div>
+                    <div class="col-xs-6">
+                        <label>Categoria</label>
+                        <select class="form-control"
+                                name="ddlCategoria"
+                                data-bind="options: _ArticuloVM.Categorias,
+                                optionsText: 'NOMBRE',
+                                optionsValue: 'ID_CATEGORIA',
+                                optionsCaption: '--seleccione una categoria--',
+                                value:_ArticuloVM.Articulo().ID_CATEGORIA"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-xs-6">
+                        <label>Imagen</label>
+                        <div id="divImageLoad" style="height: 200px">
+                            <div id="fuImagen"></div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+
+    </div>
+
+</div>
+@Scripts.Render("~/bundles/almacen/js-articulo")

@@ -1,0 +1,106 @@
+﻿<div class="row">
+    <form id="frmRegistrarPedido">
+        <!--DATOS PEDIDO-->
+        <div class="form-row">
+            @*<div class="col-sm-4">
+                    <label>Tipo de Venta</label>
+                    <select class="form-control" name="ddlTipoVenta" data-bind="options: _VentaVM.TipoVenta, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO',value:_VentaVM.Pedido().ID_TIPO_VENTA"></select>
+                </div>*@
+            <div class="col-sm-4">
+                <label>Tipo Comprobante</label>
+                <select class="form-control" name="ddlComprobanteVenta" data-bind="options: _VentaVM.Comprobantes, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO', value:_VentaVM.Pedido().ID_TIPO_COMPROBANTE_VENTA"></select>
+            </div>
+            <div class="col-sm-4">
+                <label>Total Pedido S/.</label>
+                <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_VentaVM.TotalPagar())" style="background-color: #edf3ea !important; text-align: right; font-weight: bold; color: #7b9e6c !important; font-size: 26px; border-color: #87b87f">
+            </div>
+            <div class="col-sm-4" data-bind="visible:_VentaVM.Pedido().ID_TIPO_VENTA()==CONF.CONSTANTE.ID_TIPO_VENTA.CREDITO">
+                <label>Días de Crédito</label>
+                <select class="form-control" name="ddlDiasCredito"
+                        data-bind="options: _VentaVM.ListaDiasCredito,
+                                optionsText: 'TEXTO_ENUMERADO',
+                                optionsValue: 'VALOR_ENUMERADO',
+                                optionsCaption:'--Seleccione--',
+                                value:_VentaVM.Pedido().DIAS_CREDITO"></select>
+            </div>
+        </div>
+        <hr style="border-top-color: #7aa1b4;" />
+        <!--VENDEDOR-->
+        <div class="form-row" data-bind="visible:CONF.PARAMETROS.USUARIO_LOGIN.ID_ROL!='3'">
+            <div class="col-sm-12">
+                <label>Vendedor</label>
+                <select class="form-control" name="ddlVendedor" data-bind="options: _VentaVM.Vendedores, optionsText: 'NOMBRES_COMPLETO', optionsValue: 'ID_EMPLEADO_SUCURSAL',value:_VentaVM.Pedido().ID_EMPLEADO_SUCURSAL,optionsCaption: '-- Seleccione un Vendedor --'"></select>
+            </div>
+        </div>
+
+        <hr style="border-top-color: #7aa1b4;" />
+        <!--CLIENTE-->
+        <div class="form-row">
+            <div class="col-sm-12">
+                <label>Cliente</label>
+                <div class='input-group'>
+                    <input type="text" class="form-control" id="txtClienteAutoCompletePedido" name="txtClienteAutoComplete" data-bind="value:_VentaVM.Pedido().CLIENTE_NOMBRE" placeholder="Escriba el nombre o número de documento del cliente" />
+                    <span class="input-group-addon btn-success" data-bind="click:_VentaVM.MostrarClientePopUp" style="cursor: pointer; color: #ffffff" title="Agregar Nuevo Cliente">
+                        <span class="ace-icon fa fa-plus"></span>
+                    </span>
+                </div>
+                <label id="txtClienteAutoCompletePedido-error" class="error help-block" for="txtClienteAutoCompletePedido" style="display: none; color: #a94442"></label>
+                <label id="txtClienteAutoComplete-detalle"></label>
+            </div>
+        </div>
+        <!--UBIGEO-->
+        <div class="form-row">
+            <div class="col-sm-4">
+                <label>Departamento</label>
+                <select class="form-control" name="ddlDepartamentoVenta" data-bind="options: _VentaVM.DepartamentosPedido, optionsText: 'DEPARTAMENTO', optionsValue: 'UBIGEO',value:_VentaVM.Pedido().DEPARTAMENTO,optionsCaption: '-- Seleccione un Deparatmento --',event:{change:_VentaVM.DepartamentosPedidoChange}"></select>
+            </div>
+            <div class="col-sm-4">
+                <label>Provincia</label>
+                <select class="form-control" name="ddlProvinciaVenta" data-bind="options: _VentaVM.ProvinciasPedido, optionsText: 'PROVINCIA', optionsValue: 'UBIGEO',value:_VentaVM.Pedido().PROVINCIA,optionsCaption: '-- Seleccione una Provincia --',event:{change:_VentaVM.ProvinciasPedidoChange}"></select>
+            </div>
+            <div class="col-sm-4">
+                <label>Distrito</label>
+                <select class="form-control" name="ddlDistritoVenta" data-bind="options: _VentaVM.DistritosPedido, optionsText: 'DISTRITO', optionsValue: 'UBIGEO',value:_VentaVM.Pedido().UBIGEO,optionsCaption: '-- Seleccione un Distrito --'"></select>
+            </div>
+        </div>
+    </form>
+</div>
+<script>
+    //$(document).ready(function () {
+    //    //ko.cleanNode(document.getElementById("divRegistrarPedido"));
+    //    //ko.applyBindings(_VentaVM, document.getElementById("divRegistrarPedido"));
+    //});
+    $("#divRegistrarPedido").ModalPopUp({
+        title: "Registar Pedido",
+        fnCreated: function () { ko.applyBindings(_VentaVM, document.getElementById("divRegistrarPedido")); },
+        buttons: function () {
+            return '<button name="btnOkPopUp" type="button" class="btn btn-success btn-sm" data-bind="click:function(){_VentaVM.RegistrarPedidoAceptar(_VentaVM.Pedido);}"><i class="fa fa-save"></i>&ensp;Aceptar</button>\
+                <button name="btnCancelPopUp" class="btn btn-primary btn-sm" data-bind="click:_VentaVM.SalirRegistrarPedido"><i class="fa fa-window-close"></i>&ensp; Salir</button>';
+
+
+        },
+        fnReady: function () {
+
+            //if (_PedidoVM.Pedido().ID_PEDIDO() == "")
+            _VentaVM.TipoRegistro = "pedido";
+
+            _VentaVM.DepartamentosPedido(_VentaVM.Departamentos());
+            _VentaVM.SetDeafultUbigeoPedido();
+
+            _VentaVM.ClienteAutoCompletePedido();
+
+            $("#frmRegistrarPedido").validate({
+                rules: {
+                    ddlVendedor: { required: true },
+                    ddlDepartamento: { required: true },
+                    ddlProvincia: { required: true },
+                    ddlDistrito: { required: true },
+                    ddlTipoVenta: { required: true },
+                    ddlComprobanteVenta: { required: true },
+                    ddlDiasCredito: { required: true }
+                }
+            }).resetForm();
+
+        }
+    });
+</script>

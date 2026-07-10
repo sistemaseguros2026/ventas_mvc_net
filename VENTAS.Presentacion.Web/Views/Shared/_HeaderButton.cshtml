@@ -1,0 +1,46 @@
+﻿@using VENTAS.Presentacion.Web.Helper
+@{
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    var menus = HelperSession.UsuarioLogin.Menu.Select(x => x.ID_MENU).ToList();
+}
+@*<link href="~/Content/sbAdmin/sb-admin-2.css" rel="stylesheet" />*@
+
+@if (menus.Contains("000401"))
+{
+    <button type="button" class="btn btn-success btn-xs acceso-directo" aria-valuetext="/Ventas/Venta/Venta"><i class="fa fa-cart-plus"></i>&ensp;Ventas</button>
+}
+@if (menus.Contains("000301"))
+{
+    <button type="button" class="btn btn-primary btn-xs acceso-directo" aria-valuetext="/Almacen/Articulo/Stock"><i class="fa fa-object-group"></i>&ensp;Stock</button>
+}
+@if (menus.Contains("000301"))
+{
+    <button type="button" class="btn btn-warning btn-xs acceso-directo" aria-valuetext="/Compras/Ingreso/Index"><i class="fa fa-money"></i>&ensp;Compras</button>
+   
+}
+@if (menus.Contains("000501"))
+{
+    <button type="button" class="btn btn-default btn-xs acceso-directo" aria-valuetext="/Caja/Flujo/Index"><i class="fa fa-calculator"></i>&ensp;Caja</button>
+}
+@if (menus.Contains("000206"))
+{
+    <button type="button" class="btn btn-yellow btn-xs acceso-directo" aria-valuetext="/Almacen/Salida/Salida"><i class="fa fa-sign-out"></i>&ensp;Salida</button>
+   
+}
+@if (menus.Contains("000205"))
+{
+    <button type="button" class="btn btn-success btn-xs acceso-directo" aria-valuetext="/Almacen/Ingreso/Ingreso"><i class="fa fa-sign-in"></i>&ensp;Ingreso</button>
+}
+<script>
+
+    $("button.acceso-directo").click(function (e) {
+        e.preventDefault();
+        CONF.PARAMETROS.MENU_OPCION_ACTUAL = $(this).attr("aria-valuetext");
+        AjaxRequestView({
+            url: CONF.PARAMETROS.MENU_OPCION_ACTUAL,
+            success: function (response) {
+                $("#bodyContent").html(response);
+            }
+        });
+    });
+</script>

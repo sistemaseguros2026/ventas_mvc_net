@@ -1,0 +1,33 @@
+﻿<template id="modal-template">
+    <div id="" class="modal fade" role="dialog">
+
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+
+                <div class="modal-header" style="color: white; background: #337ab7;padding:5px">
+
+                    <a data-dismiss="modal" class="close" style="font-size:25px"><i class="fa fa-window-close"></i></a>
+                    <div style="font-size:20px" data-bind="text:title"></div>
+                </div>
+                <div class="modal-body">
+                    <!-- ko template: { nodes: $componentTemplateNodes} --><!-- /ko -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success btn-sm" data-bind="click:fnOk"><i class="fa fa-save"></i>&ensp;Aceptar</button>
+                    <button type="button" class="btn btn-primary btn-sm" data-bind="click:fnCancel"><i class="fa fa-window-close"></i>&ensp; Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+<template id="modal-header-template">
+    <div style="font-size:20px">
+        <!-- ko template: { nodes: $componentTemplateNodes} --><!-- /ko -->
+    </div>
+</template>
+<template id="modal-body-template">
+    <div>
+        <!-- ko template: { nodes: $componentTemplateNodes} --><!-- /ko -->
+    </div>
+</template>

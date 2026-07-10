@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = "SesionExpirada";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es-pe">
+<head style="border-bottom: 1px solid gainsboro">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Error en el Servidor</title>
+    @Styles.Render("~/Content/css-layout")
+</head>
+<body>
+    <header style="height:100px;background-color: #e4e4e4;height:100px">
+        <img src="~/Imagenes/l_minedu.gif" class="posicionar-derecha">
+    </header>
+    <div class="posicionar">
+        <img src="~/Imagenes/acceso_denegado.png" style="float:left;margin-right:7px">
+        <h3 style="font-weight: bold">
+            No se encontró la pagina solicitada.
+        </h3>
+    </div>
+</body>
+</html>

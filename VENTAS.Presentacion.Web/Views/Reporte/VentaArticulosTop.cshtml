@@ -1,0 +1,111 @@
+﻿<div class="page-header">
+    <h1>Venta de Artículos Top</h1>
+</div>
+<div class="row" id="divReporte">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12" id="divBusqueda">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="col-xs-10">
+                    <div class="form-inline">
+                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_ReporteVM.Buscar">
+                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                        </button>
+
+                        <div class='input-group date'>
+                            <input type="text" class="form-control" id="txtFechaInicioFiltro" placeholder="mm/yyyy" maxlength="7" style="max-width: 100px" />
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                        </div>
+                        <div class='input-group date'>
+                            <input type="text" class="form-control" id="txtFechaFinFiltro" placeholder="mm/yyyy" maxlength="7" style="max-width: 100px"/>
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                        </div>
+                        Mostrar
+                        <select id="cboTop" class="form-control">
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                        </select>
+                        @*<select id="cboOrdenar" class="form-control">
+                            <option value="1">Cantidad</option>
+                            <option value="2">Monto</option>
+                        </select>*@
+                    </div>
+
+                </div>
+                <div class="col-xs-2">
+
+                    <!--BOTONES-->
+                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                        @*<button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_ReporteVM.ExcelTodo">
+                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color: green"></i> Descargar Reporte
+                        </button>*@
+
+                    </div>
+                    <!--BOTONES-->
+                </div>
+            </div>
+        </div>
+        <div class="space"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblBusqueda">
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>CODIGO</th>
+                                <th>NOMBRE</th>
+                                <th>CANTIDAD</th>
+                                <th>MONTO S/.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _ReporteVM.Grilla().length>0 -->
+                            <!--ko foreach:_ReporteVM.Grilla()-->
+                            <tr>
+                                <td class="text-center" data-bind="text:($index()+1)"></td>
+                                <td class="text-center" data-bind="text:CODIGO"></td>
+                                <td class="text-left" data-bind="text:NOMBRE"></td>
+                                <td class="text-right" data-bind="text:formatoMilesEntero(CANTIDAD)"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(MONTO)"></td>
+
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:_ReporteVM.Grilla().length==0 -->
+                            <tr>
+                                <td colspan="10">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="10"></td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <div class="space"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div id="divArticulosTopDetalle" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<script src="~/Scripts/highcharts.js"></script>
+<script src="~/App_Js/Reportes/VentaArticulosTop.js"></script>
+
+

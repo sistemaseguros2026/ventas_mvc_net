@@ -1,0 +1,84 @@
+﻿
+
+<div id="divCambiarContrasenia" class="modal fade" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="color: white; background: #337ab7; padding: 5px">
+                <a data-dismiss="modal" class="close" style="font-size: 25px"><i class="fa fa-window-close"></i></a>
+                <div style="font-size: 20px">Cambiar Contraseña</div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <form id="frmCambiarContrasenia">
+                            <div class="form-group">
+                                <label>Nueva Contraseña</label>
+                                <input type="password" class="form-control" id="txtNuevaContrasenia" name="txtNuevaContrasenia"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Repetir Contraseña</label>
+                                <input type="password" class="form-control" name="txtRepetirContrasenia"/>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success btn-sm" data-bind="click:_cambiarContraseniaVM.Aceptar"><i class="fa fa-save"></i>&ensp;Aceptar</button>
+                <button class="btn btn-primary btn-sm" data-bind="click:_cambiarContraseniaVM.Cancelar"><i class="fa fa-window-close"></i>&ensp; Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $("#frmCambiarContrasenia").validate({
+        rules: {
+            txtNuevaContrasenia: { required: true },
+            txtRepetirContrasenia: { required: true,equalTo: "#txtNuevaContrasenia" }
+        },
+        messages: {
+            txtRepetirContrasenia: {
+                equalTo: "La contraseña no coincide con la nueva contraseña"
+            }
+        }
+    });
+
+    CambiarContraseniaVM = function () {
+        var self = this;
+        self.NuevaContrasenia = ko.observable("");
+        self.RepetirContrasenia = ko.observable("");
+        
+        self.Aceptar = function () {
+            if ($("#frmCambiarContrasenia").valid()) {
+                MessageConfirm({
+                    message: "Está seguro que desea cambiar la contraseña?",
+                    fnOk: function () {
+
+                        AjaxRequest({
+                            url: "/Mantenimiento/Usuario/CambiarContrasenia",
+                            data: { CONTRASENIA: $("#txtNuevaContrasenia").val() },
+                            success: function (response) {
+
+                                MessageAlert({
+                                    message: "Se ha cambiado la contraseña exitosamente.<br/> Debe ingresar al sistema nuevamente.",
+                                    fnOk: function () {
+                                        AjaxRedirectPost("/App/LogOff");
+                                    }
+                                });
+
+                            }
+                        });
+
+
+                    }
+                });
+            }
+        };
+        self.Cancelar = function () {
+            $("#divCambiarContrasenia").modal("hide");
+        };
+    };
+
+    var _cambiarContraseniaVM = new CambiarContraseniaVM();
+    ko.applyBindings(_cambiarContraseniaVM, document.getElementById("divCambiarContrasenia"));
+</script>

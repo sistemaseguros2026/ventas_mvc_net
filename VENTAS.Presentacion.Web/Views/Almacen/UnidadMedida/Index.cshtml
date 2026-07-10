@@ -1,0 +1,129 @@
+﻿<div class="page-header">
+    <h1>Unidad de Medida</h1>
+</div>
+<div class="row" id="divUnidadMedida">
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblUnidadMedida">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-8">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_UnidadMedidaVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        <input type="text" id="txtNombreFiltro" class="form-control input-large" placeholder="digite un algo a buscar" />
+                                    </div>
+
+                                </div>
+                                <div class="col-xs-4">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-success" title="Nuevo" data-bind="click:_UnidadMedidaVM.Nuevo">
+                                            <i class="ace-icon fa fa-plus bigger-120"></i>
+                                        </button>
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_UnidadMedidaVM.Excel">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color: green"></i>
+                                        </button>
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>NOMBRE</th>
+                                <th>PREFIJO</th>
+                                <th>ESTADO</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _UnidadMedidaVM.Grilla().Data().length>0 -->
+                            <!--ko foreach:_UnidadMedidaVM.Grilla().Data()-->
+                            <tr>
+                                <td>
+                                    <div class="hidden-sm hidden-xs action-buttons">
+                                       
+                                        <a class="green" data-bind="click:_UnidadMedidaVM.Editar" title="Editar">
+                                            <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                        </a>
+
+                                        <a class="red" data-bind="click:_UnidadMedidaVM.Eliminar" title="Eliminar">
+                                            <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                        </a>
+                                    </div>
+                                    <div class="hidden-md hidden-lg">
+                                        <div class="inline pos-rel">
+                                            <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                            </button>
+
+                                            <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                                <li>
+                                                    <a class="green" data-bind="click:_UnidadMedidaVM.Editar" title="Editar">
+                                                        <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a class="red" data-bind="click:_UnidadMedidaVM.Eliminar" title="Eliminar">
+                                                        <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-left" data-bind="text:NOMBRE"></td>
+                                <td class="text-left" data-bind="text:PREFIJO"></td>
+                                <td class="text-left" data-bind="text:ESTADO_NOMBRE"></td>
+
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _UnidadMedidaVM.Grilla().Data().length==0 -->
+                            <tr>
+                                <td colspan="4">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4">
+                                    <datagrid-pagination params='observableGrid:_UnidadMedidaVM.Grilla'></datagrid-pagination>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="divUnidadMedidaModal">
+
+            <form id="frmUnidadMedida">
+                <div class="form-group">
+                    <label>Unidad de Medida</label>
+                    <input type="text" name="txtUnidadMedida" class="form-control input-sm" data-bind="value:_UnidadMedidaVM.UnidadMedida().NOMBRE" maxlength="50" />
+                </div>
+                <div class="form-group">
+                    <label>Prefijo</label>
+                    <input type="text"  class="form-control input-sm" data-bind="value:_UnidadMedidaVM.UnidadMedida().PREFIJO" maxlength="5" />
+                </div>
+            </form>
+
+        </div>
+    
+</div>
+@Scripts.Render("~/bundles/almacen/js-unidad_medida")
+

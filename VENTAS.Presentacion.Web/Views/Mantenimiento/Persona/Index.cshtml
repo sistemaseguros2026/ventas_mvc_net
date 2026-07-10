@@ -1,0 +1,501 @@
+﻿<div class="page-header">
+    <h1>Persona</h1>
+</div>
+<div class="row" id="divPersona">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblPersona">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_PersonaVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        <input type="text" id="txtNombreFiltro" class="form-control input-large" placeholder="digite un algo a buscar" />
+                                        <!--NUEVO FILTROS-->
+                                        <select class="form-control" id="ddlDepartamentoFiltro" name="ddlDepartamentoFiltro"
+                                                data-bind="options: _PersonaVM.DepartamentosFiltro,
+                                            optionsText: 'DEPARTAMENTO',
+                                            optionsValue: 'UBIGEO',
+                                            optionsCaption: '-- departamento --',
+                                            event:{change:_PersonaVM.DepartamentosFiltroChange}"></select>
+                                        <select class="form-control" id="ddlProvinciaFiltro"
+                                                data-bind="options: _PersonaVM.ProvinciasFiltro,
+                                                optionsText: 'PROVINCIA',
+                                                optionsValue: 'UBIGEO',
+                                                optionsCaption: '-- provincia --',
+                                                event:{change:_PersonaVM.ProvinciasFiltroChange}"></select>
+                                        <select class="form-control" id="ddlDistritoFiltro"
+                                                data-bind="options: _PersonaVM.DistritosFiltro,
+                                                optionsText: 'DISTRITO',
+                                                optionsValue: 'UBIGEO',
+                                                optionsCaption: '-- distrito --'"></select>
+                                        <select class="form-control" id="ddlClasificacionClienteFitro"
+                                                data-bind="options: _PersonaVM.ListaClasificacionCliente,
+                                            optionsText: 'TEXTO_ENUMERADO',
+                                            optionsValue: 'VALOR_ENUMERADO',
+                                            optionsCaption: '--clasificación cliente--'
+                                            "></select>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-xs-2">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-success" title="Nuevo" data-bind="click:_PersonaVM.Nuevo">
+                                            <i class="ace-icon fa fa-plus bigger-120"></i>
+                                        </button>
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_PersonaVM.Excel">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color:green"></i>
+                                        </button>
+
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>NOMBRES</th>
+                                <th>TIPO DOC.</th>
+                                <th>NRO. DOC.</th>
+                                <th>TIPO PERSONA</th>
+                                <th>EMPLEADO</th>
+                                <th>TELEFONO</th>
+                                <th>CELULAR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _PersonaVM.Grilla().Data().length>0 -->
+                            <!--ko foreach:_PersonaVM.Grilla().Data()-->
+                            <tr>
+                                <td>
+                                    <div class="hidden-sm hidden-xs action-buttons">
+                                        <a class="green" data-bind="click:_PersonaVM.Editar" title="Editar">
+                                            <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                        </a>
+
+                                        <a class="red" data-bind="click:_PersonaVM.Eliminar" title="Eliminar">
+                                            <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                        </a>
+                                        <!-- ko if:  ID_TIPO_DOCUMENTO!='6' -->
+                                        <a class="blue" data-bind="click:_PersonaVM.Empleado" title="Editar Empleado">
+                                            <i class="ace-icon fa fa-user bigger-130"></i>
+                                        </a>
+                                        <!-- /ko -->
+                                        <!--ko if: CONF.PARAMETROS.USUARIO_STOCK.includes(CONF.PARAMETROS.USUARIO_LOGIN.ID_USUARIO) -->
+                                        @*<a data-bind="click:_PersonaVM.EditarTipoCliente,attr:{title:CLIENTE_PREMIUM?'Activar cliente premium':'desactivar cliente premium'}">
+                                                <i class="ace-icon fa fa-credit-card bigger-130" data-bind="style: { color: CLIENTE_PREMIUM?'#87b87f':'#000000' }"></i>
+                                            </a>*@
+                                        <a data-bind="click:_PersonaVM.EditarTipoCliente,attr:{title:ID_TIPO_CLIENTE==1?'Cliente normal':ID_TIPO_CLIENTE==2?'Cliente premium':'Cliente moroso'}">
+                                            <i class="ace-icon fa fa-credit-card bigger-130" data-bind="style: { color: ID_TIPO_CLIENTE==1?'#000000':(ID_TIPO_CLIENTE==2?'#87b87f':'#cf0a0a') }"></i>
+                                        </a>
+                                        <!-- /ko -->
+                                    </div>
+                                    <div class="hidden-md hidden-lg">
+                                        <div class="inline pos-rel">
+                                            <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                            </button>
+
+                                            <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                                <li>
+                                                    <a class="green" data-bind="click:_PersonaVM.Editar" title="Editar">
+                                                        <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a class="red" data-bind="click:_PersonaVM.Eliminar" title="Eliminar">
+                                                        <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                    </a>
+                                                </li>
+                                                <!-- ko if:  ID_TIPO_DOCUMENTO!='6' -->
+                                                <li>
+                                                    <a class="blue" data-bind="click:_PersonaVM.Empleado" title="Editar Empleado">
+                                                        <i class="ace-icon fa fa-user bigger-130"></i>
+                                                    </a>
+                                                </li>
+                                                <!-- /ko -->
+                                                <!--ko if: CONF.PARAMETROS.USUARIO_STOCK.includes(CONF.PARAMETROS.USUARIO_LOGIN.ID_USUARIO) -->
+                                                <li>
+                                                    <a data-bind="click:_PersonaVM.EditarTipoCliente,attr:{title:ID_TIPO_CLIENTE==1?'Cliente normal':ID_TIPO_CLIENTE==2?'Cliente premium':'Cliente moroso'}">
+                                                        <i class="ace-icon fa fa-credit-card bigger-130" data-bind="style: { color: ID_TIPO_CLIENTE==1?'#000000':(ID_TIPO_CLIENTE==2?'#87b87f':'#cf0a0a') }"></i>
+                                                    </a>
+                                                </li>
+                                                <!-- /ko -->
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-left" data-bind="text:NOMBRE_COMPLETO"></td>
+                                <td class="text-center" data-bind="text:ID_TIPO_DOCUMENTO_NOMBRE"></td>
+                                <td class="text-center" data-bind="text:NUMERO_DOCUMENTO"></td>
+                                <td class="text-center" data-bind="text:ID_TIPO_PERSONA_NOMBRE"></td>
+                                <td class="text-center" data-bind="text:ID_SUCURSAL_NOMBRE"></td>
+                                <td class="text-center" data-bind="text:TELEFONO"></td>
+                                <td class="text-center" data-bind="text:CELULAR"></td>
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _PersonaVM.Grilla().Data().length==0 -->
+                            <tr>
+                                <td colspan="8">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="8">
+                                    <datagrid-pagination params='observableGrid:_PersonaVM.Grilla'></datagrid-pagination>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!--MODAL MANTENIMIENTO-->
+    <div id="divPersonaModal">
+        <div class="row">
+            <form id="frmPersona">
+                <div class="form-row">
+
+                    <div class="col-sm-4">
+                        <label>Tipo Documento</label>
+                        <select class="form-control"
+                                data-bind="options: _PersonaVM.TipoDocumento,
+                                            optionsText: 'TEXTO_ENUMERADO',
+                                            optionsValue: 'VALOR_ENUMERADO',
+                                            value:_PersonaVM.Persona().ID_TIPO_DOCUMENTO,
+                                            event:{change:_PersonaVM.TipoDocumentoChange},
+                                            enable:(_PersonaVM.Persona().ID_PERSONA()=='' || (_PersonaVM.Persona().ID_PERSONA()!='' && _PersonaVM.Persona().VALIDADO_RENIEC()==false) || _PersonaVM.Persona().ID_TIPO_DOCUMENTO()==CONF.CONSTANTE.TIPO_DOCUMENTO.RUC)"></select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>N° Documento</label>
+                        <div class="input-group">
+                            <input type="text" id="txtNroDocumento" name="txtNroDocumento" class="form-control input-sm"
+                                   data-bind="value:_PersonaVM.Persona().NUMERO_DOCUMENTO,
+                                              enable:((_PersonaVM.Persona().ID_PERSONA()=='' && _PersonaVM.Persona().VALIDADO_RENIEC()==false) || _PersonaVM.Persona().ID_TIPO_DOCUMENTO()==CONF.CONSTANTE.TIPO_DOCUMENTO.RUC)"
+                                   maxlength="18" />
+                            <span class="input-group-btn" data-bind="visible:(_PersonaVM.Persona().ID_TIPO_DOCUMENTO()==CONF.CONSTANTE.TIPO_DOCUMENTO.DNI && (_PersonaVM.Persona().ID_PERSONA()=='' || _PersonaVM.Persona().VALIDADO_RENIEC()==false))">
+                                <button class="btn btn-xs btn-info" type="button"
+                                        data-bind="visible:_PersonaVM.Persona().VALIDADO_RENIEC()==false,click:_PersonaVM.BuscarPersona">
+                                    <span class="fa fa-search"></span>
+                                </button>
+                                <button class="btn btn-xs btn-danger" type="button"
+                                        data-bind="visible:_PersonaVM.Persona().VALIDADO_RENIEC()==true,click:_PersonaVM.LimpiarPersona">
+                                    <span class="fa fa-trash"></span>
+                                </button>
+                            </span>
+                        </div>
+                        <label id="txtNroDocumento-error" class="error help-block" for="txtNroDocumento" style="display: none"></label>
+                    </div>
+
+                </div>
+                <div class="form-row personaNatural">
+                    <div class="col-sm-4">
+                        <label>Nombres</label>
+                        <input type="text" name="txtNombre" class="form-control input-sm"
+                               data-bind="value:_PersonaVM.Persona().NOMBRES,enable:_PersonaVM.Persona().VALIDADO_RENIEC()==false"
+                               maxlength="100" disabled="disabled" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Apellido Paterno</label>
+                        <input type="text" name="txtApellidoPaterno" class="form-control input-sm"
+                               data-bind="value:_PersonaVM.Persona().APELLIDO_PATERNO,enable:_PersonaVM.Persona().VALIDADO_RENIEC()==false"
+                               maxlength="100" disabled="disabled" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Apellido Materno</label>
+                        <input type="text" name="txtApellidoMaterno" class="form-control input-sm"
+                               data-bind="value:_PersonaVM.Persona().APELLIDO_MATERNO,enable:_PersonaVM.Persona().VALIDADO_RENIEC()==false"
+                               maxlength="100" disabled="disabled" />
+                    </div>
+
+                </div>
+                <div class="form-row personaJuridica" style="display: none">
+                    <div class="col-sm-12">
+                        <label>Razon Social</label>
+                        <input type="text" name="txtNombre" class="form-control input-sm" data-bind="value:_PersonaVM.Persona().NOMBRES" maxlength="100" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <label>Email</label>
+                        <input type="text" name="txtCorreo" class="form-control input-sm" data-bind="value:_PersonaVM.Persona().EMAIL" maxlength="50" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-sm-6">
+                        <label>Teléfono</label>
+                        <input type="text" name="txtTelefono" class="form-control input-sm" data-bind="value:_PersonaVM.Persona().TELEFONO" maxlength="50" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label>Celular</label>
+                        <input type="text" name="txtCelular" class="form-control input-sm" data-bind="value:_PersonaVM.Persona().CELULAR" maxlength="50" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="col-sm-4">
+                        <label>Clasificación Cliente</label>
+                        <select class="form-control"
+                                data-bind="options: _PersonaVM.ListaClasificacionCliente,
+                                            optionsText: 'TEXTO_ENUMERADO',
+                                            optionsValue: 'VALOR_ENUMERADO',
+                                            optionsCaption: '--seleccione--',
+                                            value:_PersonaVM.Persona().ID_CLASIFICACION_CLIENTE
+                                            "></select>
+                    </div>
+                    <div class="col-sm-8">
+                        <label>Vendedor asignado</label>
+                        <select class="form-control" name="ddlVendedor"
+                                data-bind="options: _PersonaVM.Vendedores,
+                                optionsText: 'NOMBRES_COMPLETO',
+                                optionsValue: 'ID_EMPLEADO_SUCURSAL',
+                                value:_PersonaVM.Persona().ID_VENDEDOR_SUCURSAL,
+                                optionsCaption: '-- Seleccione un Vendedor --'"></select>
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <label>Direcciones</label>
+
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <div class="datagrid">
+
+                            <table>
+                                <caption>
+                                    <div class="row">
+                                        <div class="col-xs-8">
+                                        </div>
+
+                                        <div class="col-xs-4">
+
+                                            <!--BOTONES-->
+                                            <div class="dt-buttons btn-overlap btn-group pull-right">
+                                                <button class="btn btn-sm btn-success"
+                                                        title="Agregar dirección"
+                                                        type="button"
+                                                        data-bind="click:_PersonaVM.NuevoDireccion">
+                                                    <i class="ace-icon fa fa-plus bigger-120"></i>
+                                                </button>
+                                            </div>
+                                            <!--BOTONES-->
+                                        </div>
+
+                                    </div>
+                                </caption>
+                                <thead>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Acción</th>
+                                        <th>Dirección</th>
+                                        <th>Ubicación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!--ko if: _PersonaVM.GrillaDireccion().length>0 -->
+                                    <!--ko foreach:_PersonaVM.GrillaDireccion()-->
+                                    <tr>
+                                        <td data-bind="text:($index()+1)"></td>
+                                        <td>
+                                            <div class="hidden-sm hidden-xs action-buttons">
+                                                @*<a class="green" data-bind="click:_PersonaVM.EditarDomicilio,visible:ACCION()=='L'" title="Editar">
+                                                        <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                    </a>
+                                                    <a class="red" data-bind="click:_PersonaVM.EliminarDomicilio,visible:ACCION()=='L'" title="Eliminar">
+                                                        <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                    </a>
+                                                    <a class="blue" data-bind="click:_PersonaVM.GuardarDomicilio,visible:ACCION()=='E'" title="Guardar">
+                                                        <i class="ace-icon fa fa-save bigger-130"></i>
+                                                    </a>
+                                                    <a class="red" data-bind="click:_PersonaVM.CancelarDomicilio,visible:ACCION()=='E'" title="Cancelar">
+                                                        <i class="ace-icon fa fa-ban bigger-130"></i>
+                                                    </a>*@
+                                                <a class="green" data-bind="click:_PersonaVM.EditarDomicilio" title="Editar">
+                                                    <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                </a>
+                                                <a class="red" data-bind="click:_PersonaVM.EliminarDomicilio" title="Eliminar">
+                                                    <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                </a>
+
+                                            </div>
+                                            @*<div class="hidden-md hidden-lg">
+                                                    <div class="inline pos-rel">
+                                                        <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                            <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                                        </button>
+
+                                                        <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                                            <li>
+                                                                <a class="green" data-bind="click:_PersonaVM.EditarDomicilio" title="Editar">
+                                                                    <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                                </a>
+                                                            </li>
+
+                                                            <li>
+                                                                <a class="red" data-bind="click:_PersonaVM.EliminarDomicilio" title="Eliminar">
+                                                                    <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>*@
+                                        </td>
+                                        <td>
+                                            <label data-bind="text:DIRECCION"></label>
+                                            @*<input type="text"
+                                                class="form-control"
+                                                name="txtPersonaDireccion"
+                                                data-bind="value:DIRECCION,visible:ACCION()=='E'" />*@
+                                        </td>
+                                        <td>
+                                            <label data-bind="text:UBIGEO_DESC"></label>
+
+                                        </td>
+                                    </tr>
+                                    <!-- /ko -->
+                                    <!-- /ko -->
+                                    <!-- ko if: _PersonaVM.GrillaDireccion().length==0 -->
+                                    <tr>
+                                        <td colspan="4">No se encontraron registros</td>
+                                    </tr>
+                                    <!-- /ko -->
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="4"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    @*MODAL EMPLEADO*@
+    <div id="divEmpleadoModal">
+        <div class="row">
+            <form id="frmEmpleado">
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <label>NONBRE</label>
+                        <input type="text" class="form-control input-sm" data-bind="value:_PersonaVM.Persona().NOMBRES()+', ' +_PersonaVM.Persona().APELLIDO_PATERNO()+' ' +_PersonaVM.Persona().APELLIDO_MATERNO()" disabled />
+                    </div>
+                    <div class="col-sm-12">
+                        <label>Alias</label>
+                        <input type="text" name="txtAlias" class="form-control input-sm" data-bind="value:_PersonaVM.Persona().NOMBRE_ALIAS" maxlength="150" />
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label>Activo</label>
+                            <input type="checkbox" name="chkActivo" class="ace ace-checkbox-2" data-bind="checked:_PersonaVM.Persona().ESTADO_EMPLEADO" />
+                            <span class="lbl"></span>
+                        </div>
+
+                    </div>
+                    <div class="col-sm-12">
+                        <label>Sucursal</label>
+                        <select name="txtEmpleadoSucursal"
+                                class="form-control"
+                                data-bind="options: _PersonaVM.Sucursales, optionsText: 'RAZON_SOCIAL', optionsValue: 'ID_SUCURSAL', optionsCaption: '--seleccione una sucursal--',value:_PersonaVM.Persona().ID_SUCURSAL"></select>
+                    </div>
+                    <div class="col-sm-12">
+                        <label>Cargo</label>
+                        <select name="txtEmpleadoCargo"
+                                class="form-control"
+                                data-bind="options: _PersonaVM.Cargos, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO',optionsCaption: '--seleccione un cargo--', value:_PersonaVM.Persona().ID_CARGO"></select>
+                    </div>
+
+
+                </div>
+            </form>
+        </div>
+    </div>
+    @*MODAL DOMICILIO*@
+    <div id="divDomicilioModal">
+        <div class="row">
+            <form id="frmDomicilio">
+                @*DIRECCION*@
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <label>Dirección</label>
+                        <input type="text" class="form-control input-sm" data-bind="value:_PersonaVM.Domicilio().DIRECCION" name="txtDomicilio" maxlength="100" />
+                    </div>
+                </div>
+                <!--UBIGEO-->
+                <div class="form-row">
+                    <div class="col-sm-4">
+                        <label>Departamento</label>
+                        <select class="form-control" name="ddlDepartamentoDomicilio"
+                                data-bind="options: _PersonaVM.DepartamentosDomicilio,
+                                            optionsText: 'DEPARTAMENTO',
+                                            optionsValue: 'UBIGEO',
+                                            value:_PersonaVM.Domicilio().DEPARTAMENTO,
+                                            optionsCaption: '-- Seleccione --',
+                                            event:{change:_PersonaVM.DepartamentosDomicilioChange}"></select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Provincia</label>
+                        <select class="form-control" name="ddlProvinciaDomicilio" data-bind="options: _PersonaVM.ProvinciasDomicilio, optionsText: 'PROVINCIA', optionsValue: 'UBIGEO',value:_PersonaVM.Domicilio().PROVINCIA,optionsCaption: '-- Seleccione --',event:{change:_PersonaVM.ProvinciasDomicilioChange}"></select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Distrito</label>
+                        <select class="form-control" name="ddlDistritoDomicilio" data-bind="options: _PersonaVM.DistritosDomicilio, optionsText: 'DISTRITO', optionsValue: 'UBIGEO',value:_PersonaVM.Domicilio().UBIGEO,optionsCaption: '-- Seleccione --'"></select>
+                    </div>
+                </div>
+                @*REFERENCIA*@
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <label>Referencia</label>
+                        <input type="text" class="form-control input-sm" data-bind="value:_PersonaVM.Domicilio().REFERENCIA" name="txtReferencia" maxlength="500" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    @*MODAL TIPO CLIENTE*@
+    <div id="divTipoClienteModal">
+        <div class="row">
+            <form id="frmTipoCliente">
+                @*DIRECCION*@
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <label>Tipo de cliente</label>
+                        <select class="form-control" name="ddlTipoCliente"
+                                data-bind="options: _PersonaVM.ListaTipoCliente,
+                                optionsText: 'TEXTO_ENUMERADO',
+                                optionsValue: 'VALOR_ENUMERADO',
+                                value:_PersonaVM.Persona().ID_TIPO_CLIENTE"></select>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@*@Scripts.Render("~/bundles/almacen/js-Persona")*@
+@Styles.Render("~/Content/css-jquery-ui")
+<script src="~/App_Js/Mantenimiento/Persona/persona.js"></script>

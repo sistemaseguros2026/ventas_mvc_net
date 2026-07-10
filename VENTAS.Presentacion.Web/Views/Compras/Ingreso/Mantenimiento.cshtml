@@ -1,0 +1,497 @@
+﻿<div class="row">
+    <div class="col-xs-6">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="widget-box">
+                    <div class="widget-header widget-header-small">
+                        <div class="widget-title smaller">Datos Generales</div>
+                    </div>
+                    <div class="widget-body">
+                        <div class="widget-main">
+                            <form id="frmIngreso">
+                                <!--1ra Fila-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>Proveedor</label>
+                                        @*<select class="form-control" name="ddlProveedorIngreso" data-bind="options: _IngresoVM.Proveedores, optionsText: 'NOMBRE', optionsValue: 'ID_PROVEEDOR', optionsCaption: '--seleccione un proveedor--',value:_IngresoVM.Ingreso().ID_PROVEEDOR,enable:_IngresoVM.MODO_EDICION"></select>*@
+                                        <input type="text" class="form-control"
+                                               id="txtProveedorIngresoAutocomplete" name="txtProveedorIngresoAutocomplete"
+                                               data-bind="value:_IngresoVM.Ingreso().ID_PROVEEDOR_NOMBRE"
+                                               placeholder="Escriba el nombre o número de documento del proveedor" />
+
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Fecha de Compra</label>
+                                        <div class='input-group date' id="FECHA_COMPRA">
+                                            <input type="text" class="form-control" data-bind="value:_IngresoVM.Ingreso().FECHA_COMPRA,enable:_IngresoVM.MODO_EDICION" name="txtFechaCompra" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <label id="txtFechaCompra-error" class="error help-block" for="txtFechaIngreso" style="display: none;color: #a94442"></label>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label>Moneda</label>
+                                        <select class="form-control" name="ddlTipoMoneda" data-bind="options:CONF.CONSTANTE.ID_TIPO_MONEDA, optionsText: 'TEXTO', optionsValue: 'VALOR', value:_IngresoVM.Ingreso().ID_TIPO_MONEDA,enable:_IngresoVM.MODO_EDICION,event:{change:_IngresoVM.TipoMonedaChange}"></select>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label>$ Cambio</label>
+                                        <input type="text" id="txtTipoCambio" name="txtTipoCambio" class="form-control " data-bind="value:_IngresoVM.Ingreso().TIPO_CAMBIO,enable:_IngresoVM.Ingreso().ID_TIPO_MONEDA()=='USD',event:{blur:_IngresoVM.ConvertirDolaresASoles}" maxlength="8" onkeypress="return fnNumerosDecimales(event)" />
+                                        <label id="txtTipoCambio-error" class="error help-block" for="txtTipoCambio" style="display: none;color: #a94442"></label>
+                                    </div>
+                                </div>
+                                <div class="space"></div>
+                                <!--2da Fila-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>Forma de Pago</label>
+                                        <select class="form-control" name="ddlFormaPago" data-bind="options:CONF.CONSTANTE.ID_FORMA_PAGO_COMPRA, optionsText: 'TEXTO', optionsValue: 'VALOR', value:_IngresoVM.Ingreso().ID_FORMA_PAGO_COMPRA,enable:_IngresoVM.MODO_EDICION"></select>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Tipo de Comprobante</label>
+                                        <select class="form-control" name="ddlComprobanteIngreso" data-bind="options: _IngresoVM.Comprobantes, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO', optionsCaption: '--seleccione un comprobante--',value:_IngresoVM.Ingreso().ID_TIPO_COMPROBANTE,enable:_IngresoVM.MODO_EDICION"></select>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Serie - Numero</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" data-bind="value:_IngresoVM.Ingreso().SERIE_COMPROBANTE,enable:_IngresoVM.MODO_EDICION" name="start" style="padding-right:0px !important" />
+                                            <span class="input-group-addon" style="padding:6px 4px !important;font-size:5px;">
+                                                <i class="fa fa-window-minimize"></i>
+                                            </span>
+                                            <input type="text" class="form-control" data-bind="value:_IngresoVM.Ingreso().NUMERO_COMPROBANTE,enable:_IngresoVM.MODO_EDICION" name="end" style="padding-right:0px !important" />
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                                <div class="space"></div>
+                                <!--3era Fila-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>Impuesto <span data-bind="text:_IngresoVM.Ingreso().ID_TIPO_MONEDA()=='PEN'?'S/.':'USD $'"></span></label>
+                                        <input type="text" id="txtImpuesto" name="txtImpuesto" class="form-control " data-bind="value:_IngresoVM.Ingreso().IMPUESTO,event:{blur:_IngresoVM.CalcularPrecioTotalArticuloConImpuesto}" onkeypress="return fnNumerosDecimales(event)" />
+                                        <label id="txtImpuesto-error" class="error help-block" for="txtImpuesto" style="display: none;color: #a94442"></label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Descuento <span data-bind="text:_IngresoVM.Ingreso().ID_TIPO_MONEDA()=='PEN'?'S/.':'USD $'"></span></label>
+                                        <input type="text" id="txtDescuento" name="txtImpuesto" class="form-control " data-bind="value:_IngresoVM.Ingreso().DESCUENTO,event:{blur:_IngresoVM.CalcularPrecioTotalArticuloConImpuesto}" onkeypress="return fnNumerosDecimales(event)" />
+                                        <label id="txtDescuento-error" class="error help-block" for="txtDescuento" style="display: none;color: #a94442"></label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Total Pago <span data-bind="text:_IngresoVM.Ingreso().ID_TIPO_MONEDA()=='PEN'?'S/.':'USD $'"></span></label>
+                                        <input type="text" class="form-control" disabled="disabled" data-bind="value:(_IngresoVM.Ingreso().ID_TIPO_MONEDA()=='PEN'?'S/.':'USD $')+formatoMilesDecimal(_IngresoVM.Ingreso().TOTAL())" style="background-color: #edf3ea !important; text-align: right; font-weight: bold;color:#7b9e6c !important; font-size: 20px;border-color: #87b87f">
+                                    </div>
+                                </div>
+                                <div class="space"></div>
+                                <!--4ta Fila-->
+                                <div class="row">
+
+                                    <div class="col-sm-4" data-bind="visible:_IngresoVM.Ingreso().ID_TIPO_MONEDA()=='USD'">
+                                        <label>Total Pago Soles S/.</label>
+                                        <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_IngresoVM.Ingreso().TOTAL_SOLES())" style="background-color: #edf3ea !important; text-align: right; font-weight: bold;color:#7b9e6c !important; font-size: 20px;border-color: #87b87f">
+                                    </div>
+                                    <div class="col-sm-4" data-bind="visible:_IngresoVM.Ingreso().ESTADO_INGRESO()=='2'">
+                                        <label>Fecha de Ingreso a Almacen</label>
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" data-bind="value:_IngresoVM.Ingreso().FECHA_INGRESO,enable:_IngresoVM.MODO_EDICION" name="txtFechaIngreso" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-xs-6">
+        <!--AGREGAR ARTICULOS -->
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="widget-box">
+                    <div class="widget-header widget-header-small">
+                        <div class="widget-title smaller">Articulos</div>
+                    </div>
+                    <div class="widget-body">
+                        <div class="widget-main">
+                            <div class="datagrid">
+                                <table>
+                                    <caption>
+                                        <div class="row">
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_IngresoVM.BuscarArticulos">
+                                                        <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                                    </button>
+                                                    <input type="text" id="txtArticuloNombre" class="form-control input-large" placeholder="digite un algo a buscar" />
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </caption>
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>NOMBRE</th>
+                                            <th>CODIGO</th>
+                                            @*<th>DESCRIPCION</th>*@
+                                            <th>STOCK</th>
+                                            <th>VENTA x MAYOR S/.</th>
+                                            <th>VENTA x MENOR S/.</th>
+                                            <th>VENTA x CRÉDITO S/.</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!--ko if: _IngresoVM.ArticulosBusqueda().Data().length>0 -->
+                                        <!--ko foreach:_IngresoVM.ArticulosBusqueda().Data()-->
+                                        <tr>
+                                            <td>
+                                                <input type="checkbox" class="ace ace-checkbox-2" data-bind="checked:SELECTED()!='',click:_IngresoVM.SeleccionarArticulo,enable:SELECTED()!='A',visible:_IngresoVM.MODO_EDICION"><span class="lbl"></span>
+                                            </td>
+                                            <td class="text-left" data-bind="text:NOMBRE"></td>
+                                            <td class="text-left" data-bind="text:CODIGO"></td>
+                                            @*<td class="text-left" data-bind="text:DESCRIPCION"></td>*@
+                                            <td class="text-right" data-bind="text:formatoMilesEntero(STOCK_TOTAL)"></td>
+                                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_DISTRIBUIDOR)"></td>
+                                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_PUBLICO)"></td>
+                                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_CREDITO)"></td>
+
+                                        </tr>
+                                        <!-- /ko -->
+                                        <!-- /ko -->
+                                        <!-- ko if:  _IngresoVM.ArticulosBusqueda().Data().length==0 -->
+                                        <tr>
+                                            <td colspan="8">No se encontraron registros</td>
+                                        </tr>
+                                        <!-- /ko -->
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="8">
+                                                <datagrid-pagination params='observableGrid:_IngresoVM.ArticulosBusqueda'></datagrid-pagination>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+<div class="space"></div>
+<div class="row">
+    <div class="col-xs-12">
+        <!--ARTICULOS AGREGADOS-->
+        <div class="datagrid">
+            <table id="tblArticulosAgregados">
+                <caption>
+                    <div class="row">
+                        <!--BOTONES-->
+                        <div class="col-sm-12 col-md-6">
+                            <button class="btn btn-sm btn-success" title="Grabar" data-bind="click:_IngresoVM.Guardar,visible:_IngresoVM.MODO_EDICION">
+                                <i class="ace-icon fa fa-save bigger-120"></i> Guardar
+                            </button>
+                            <button class="btn btn-sm btn-info" title="Grabar y Cerrar Compra" data-bind="click:_IngresoVM.CerrarCompra,visible:(_IngresoVM.Ingreso().ID_INGRESO()!=''&& _IngresoVM.Ingreso().ESTADO()==1 && _IngresoVM.Ingreso().ESTADO_INGRESO()==1)">
+                                <i class="ace-icon fa fa-lock bigger-120"></i> Cerrar Compra
+                            </button>
+                            <button class="btn btn-sm btn-danger" title="Salir" data-bind="click:_IngresoVM.Cancelar">
+                                <i class="ace-icon fa fa-window-close-o bigger-120"></i> Salir
+                            </button>
+
+                        </div>
+
+                        <div class="col-sm-12 col-md-6" style="text-align: right">
+                            <button class="btn btn-white btn-default" title="Descargar PDF" data-bind="click:_IngresoVM.PrintDetallePdf,visible:_IngresoVM.Ingreso().ID_INGRESO()!=''" style="color: red !important;">
+                                <i class="ace-icon fa fa-file-pdf-o bigger-120"></i>
+                            </button>
+                            <button class="btn btn-white btn-default" title="Descargar Excel" data-bind="click:_IngresoVM.PrintDetalleExcel,visible:_IngresoVM.Ingreso().ID_INGRESO()!=''" style="color: green !important;">
+                                <i class="ace-icon fa fa-file-excel-o bigger-120"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row" style="height: 12px">
+
+                    </div>
+                    <div class="row">
+                        <!--TOTAL ARTICULOS-->
+                        <div class="col-sm-3">
+                            <div class="form-horizontal">
+                                <div class="btn-group">
+                                    <span class="label label-info label-white label-xlg" style="font-weight: bold">Total Articulos:</span>
+                                    <span class="label label-success label-white label-xlg" style="width: 80px; font-weight: bold" data-bind="text:_IngresoVM.ArticulosIngreso().length"></span>
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <!--CANTIDAD TOTAL-->
+                        <div class="col-sm-3">
+                            <div class="form-horizontal">
+                                <div class="btn-group">
+                                    <span class="label label-info label-white label-xlg" style="font-weight: bold">Cantidad Total:</span><span class="label label-success label-white label-xlg" style="width: 95px; font-weight: bold" data-bind="text:_IngresoVM.CantidadTotal()"></span>
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <!--SUB TOTAL-->
+                        <div class="col-sm-3">
+                            <div class="form-horizontal">
+                                <div class="btn-group">
+                                    <span class="label label-info label-white label-xlg" style="font-weight: bold">Sub Total:</span>
+                                    <span class="label label-success label-white label-xlg" style="width: 100px; font-weight: bold" data-bind="text:_IngresoVM.SubTotal"></span>
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <!--TOTAL-->
+                        <div class="col-sm-3">
+                            <div class="form-horizontal">
+                                <div class="btn-group">
+                                    <span class="label label-info label-white label-xlg" style="font-weight: bold">Compra Total:</span>
+                                    <span class="label label-success label-white label-xlg" style="width: 100px; font-weight: bold" data-bind="text:_IngresoVM.PreciCompraTotal"></span>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </caption>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>N°</th>
+                        <th>ARTICULO</th>
+                        <th>CODIGO</th>
+                        <th>DESCRIPCION</th>
+                        <th>CANTIDAD</th>
+                        <th>P. COMPRA UNITARIO <span data-bind="text:_IngresoVM.Ingreso().ID_TIPO_MONEDA()=='PEN'?'S/.':'USD $'"></span></th>
+                        <th>TOTAL COMPRA <span data-bind="text:_IngresoVM.Ingreso().ID_TIPO_MONEDA()=='PEN'?'S/.':'USD $'"></span></th>
+                        <th>STOCK MINIMO</th>
+                        <th>P. VENTA <br /> X MAYOR S/.</th>
+                        <th>P. VENTA <br /> X MENOR S/.</th>
+                        <th>P. VENTA <br /> X CRÉDITO S/.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!--ko if: _IngresoVM.ArticulosIngreso().length>0 -->
+                    <!--ko foreach:_IngresoVM.ArticulosIngreso()-->
+                    <tr>
+                        <td>
+                            <div class="hidden-sm hidden-xs action-buttons" data-bind="visible:_IngresoVM.Ingreso().ESTADO_INGRESO()=='1'">
+                                <a class="red" data-bind="click:_IngresoVM.ArticuloEliminar" title="Eliminar">
+                                    <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                </a>
+                            </div>
+                            <div class="hidden-md hidden-lg" data-bind="visible:ID_INGRESO_DETALLE()==''">
+                                <div class="inline pos-rel">
+                                    <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                        <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                    </button>
+
+                                    <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+                                        <li>
+                                            <a class="red" data-bind="click:_IngresoVM.ArticuloEliminar" title="Eliminar">
+                                                <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-left" data-bind="text:$index()+1"></td>
+                        <td class="text-left" data-bind="text:NOMBRE"></td>
+                        <td class="text-center" data-bind="text:CODIGO"></td>
+                        <td class="text-left" data-bind="text:DESCRIPCION"></td>
+                        <!--CANTIDAD-->
+                        <td class="text-right">
+                            <div>
+                                <!--ko if: _IngresoVM.MODO_EDICION() -->
+                                <input type="text" class="form-control input-sm" name="STOCK_INGRESO" style="text-align: right" data-bind="value: STOCK_INGRESO,event:{blur:_IngresoVM.CalcularPrecioTotalArticulo}" onkeypress="return fnNumerosEnteros(event)" maxlength="10" />
+                                <!-- /ko -->
+                                <!--ko if: !_IngresoVM.MODO_EDICION() -->
+                                <span style="text-align: right" data-bind="text: formatoMilesEntero(STOCK_INGRESO())"></span>
+                                <!-- /ko -->
+                            </div>
+
+                        </td>
+
+                        <td class="text-right">
+                            <div>
+
+                                <!--ko if: _IngresoVM.MODO_EDICION() -->
+                                <input type="text" class="form-control input-sm" name="PRECIO_COMPRA" style="text-align: right" data-bind="value: PRECIO_COMPRA,event:{blur:_IngresoVM.CalcularPrecioTotalArticulo}" onkeypress="return fnNumerosDecimales(event)" maxlength="18" />
+                                <!-- /ko -->
+                                <!--ko if: !_IngresoVM.MODO_EDICION() -->
+                                <span style="text-align: right" data-bind="text: formatoMilesDecimal(PRECIO_COMPRA())"></span>
+                                <!-- /ko -->
+                            </div>
+
+                        </td>
+                        <td class="text-right" data-bind="text:(_IngresoVM.Ingreso().ID_TIPO_MONEDA()=='PEN'?'S/.':'USD $ ')+formatoMilesDecimal(TOTAL_PRECIO_COMPRA())"></td>
+                        <td class="text-right">
+                            <div>
+
+                                <!--ko if: _IngresoVM.MODO_EDICION() -->
+                                <input type="text" class="form-control input-sm" name="STOCK_MINIMO" style="text-align: right" data-bind="value:STOCK_MINIMO" onkeypress="return fnNumerosEnteros(event)" maxlength="10" />
+                                <!-- /ko -->
+                                <!--ko if: !_IngresoVM.MODO_EDICION() -->
+                                <span style="text-align: right" data-bind="text: formatoMilesEntero(STOCK_MINIMO())"></span>
+                                <!-- /ko -->
+                            </div>
+
+                        </td>
+                        <td class="text-right">
+                            <div>
+                                <!--ko if: _IngresoVM.MODO_EDICION() -->
+                                <input type="text" class="form-control input-sm" name="PRECIO_VENTA_DISTRIBUIDOR" style="text-align: right" data-bind="value: PRECIO_VENTA_DISTRIBUIDOR" onkeypress="return fnNumerosDecimales(event)" maxlength="18" />
+                                <!-- /ko -->
+                                <!--ko if: !_IngresoVM.MODO_EDICION() -->
+                                <span style="text-align: right" data-bind="text: formatoMilesDecimal(PRECIO_VENTA_DISTRIBUIDOR())"></span>
+                                <!-- /ko -->
+                            </div>
+
+                        </td>
+                        <td class="text-right">
+                            <div>
+                                <!--ko if: _IngresoVM.MODO_EDICION() -->
+                                <input type="text" class="form-control input-sm" name="PRECIO_VENTA_PUBLICO" style="text-align: right" data-bind="value: PRECIO_VENTA_PUBLICO" onkeypress="return fnNumerosDecimales(event)" maxlength="18" />
+                                <!-- /ko -->
+                                <!--ko if: !_IngresoVM.MODO_EDICION() -->
+                                <span style="text-align: right" data-bind="text: formatoMilesDecimal(PRECIO_VENTA_PUBLICO())"></span>
+                                <!-- /ko -->
+                            </div>
+
+                        </td>
+                        <td class="text-right">
+                            <div>
+                                <!--ko if: _IngresoVM.MODO_EDICION() -->
+                                <input type="text" class="form-control input-sm" name="PRECIO_VENTA_CREDITO" style="text-align: right" data-bind="value: PRECIO_VENTA_CREDITO" onkeypress="return fnNumerosDecimales(event)" maxlength="18" />
+                                <!-- /ko -->
+                                <!--ko if: !_IngresoVM.MODO_EDICION() -->
+                                <span style="text-align: right" data-bind="text: formatoMilesDecimal(PRECIO_VENTA_CREDITO())"></span>
+                                <!-- /ko -->
+                            </div>
+
+                        </td>
+
+                    </tr>
+                    <!-- /ko -->
+                    <!-- /ko -->
+                    <!-- ko if: _IngresoVM.ArticulosIngreso().length==0 -->
+                    <tr>
+                        <td colspan="12">No se encontraron registros</td>
+                    </tr>
+                    <!-- /ko -->
+                </tbody>
+                <tfoot class="paginacion2">
+                    <tr>
+                        <td colspan="12">
+                            <div>
+                                <span data-bind="text:_IngresoVM.ArticulosIngreso().length+' articulos'"></span>
+                            </div>
+                        </td>
+
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+    </div>
+    <!--MODAL CERRAR COMPRA-->
+    <div class="row" id="divCompraCerrar">
+        <form id="frmCompraCerrar">
+            <div class="form-row">
+                <div class="col-sm-12">
+                    <label style="font-size: 16px; color: red; background-color: #f7f701;">¿Esta compra afectará el <b>STOCK</b>?</label><br />
+                    <input type="checkbox" class="ace ace-checkbox-2" id="chkAfectaStock" data-bind="value:_IngresoVM.Ingreso().AFECTA_STOCK">
+                    <span class="lbl"></span>
+                </div>
+                <div class="col-sm-12">
+                    <label>Fecha de Ingreso a almacén</label>
+                    <div class='input-group date'>
+                        <input type="text" class="form-control" data-bind="enable:_IngresoVM.MODO_EDICION" id="txtFechaIngreso" name="txtFechaIngreso" />
+                        <span class="input-group-addon">
+                            <span class="glyphicon glyphicon-calendar"></span>
+                        </span>
+                    </div>
+                    <label id="txtFechaIngreso-error" class="error help-block" for="txtFechaIngreso" style="display: none; color: #a94442"></label>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        ko.applyBindings(_IngresoVM, document.getElementById("divIngresoMantenimiento"));
+
+        $(".date").datetimepicker({
+            format: 'DD/MM/YYYY',
+            locale: 'es'
+
+        });
+
+        $("#txtArticuloNombre").on("keypress", function (event) {
+            var key = event.keyCode || event.which;
+            if (key == 13) {
+                _IngresoVM.BuscarArticulos();
+            }
+        });
+        _IngresoVM.ProveedorAutoCompleteVenta();
+
+        $("#frmIngreso").validate({
+            rules: {
+                //ddlProveedorIngreso: { required: true },
+                txtProveedorIngresoAutocomplete: { required: true },
+                txtFechaCompra: { required: true },
+                //txtTipoCambio: { required: true,min:0 },
+                ddlComprobanteIngreso: { required: true },
+                start: { required: true },
+                end: { required: true },
+                txtImpuesto: { required: true }
+            }
+        });
+
+        $("#divCompraCerrar").ModalPopUp({
+            title: "Cerrar Compra",
+            fnOk: _IngresoVM.CerrarCompraConfirmar,
+            modalSize:"sm",
+            fnReady: function () {
+                _IngresoVM.Ingreso().AFECTA_STOCK(true);
+                _IngresoVM.Ingreso().FECHA_INGRESO(moment().format('DD/MM/YYYY'));
+
+                $(".date").datetimepicker({
+                    format: 'DD/MM/YYYY',
+                    locale: 'es'
+
+                });
+
+                $("#frmCompraCerrar").validate({
+                    rules: {
+                        txtFechaIngreso: { required: true }
+                    }
+                }).resetForm();
+
+            }
+        });
+    });
+</script>
+

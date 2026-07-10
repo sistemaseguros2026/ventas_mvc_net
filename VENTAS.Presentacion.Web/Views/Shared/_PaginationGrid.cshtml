@@ -1,0 +1,41 @@
+﻿@model string
+
+<div id="@("divPaginationGridTemplate" + Model)" class="paginacion">
+    <div style="width: 35%; text-align: left;">
+        <!-- ko if:@(Model).TotalPages()>0 -->
+        <span data-bind="text:@(Model).pageNumber"></span>- <span data-bind="text:@(Model).TotalPages()"></span>de
+        <!-- /ko -->
+        <span data-bind="text:@(Model).TotalRows"></span>Registros
+    </div>
+
+
+    <div style="width: 65%;">
+        <!-- ko if:@(Model).TotalPages()>0 -->
+        <!--boton first-->
+        <a data-bind="click:@(Model).firstPage  , css: { disabled:@(Model).pageNumber() == 1 }" href="#" style="float: left">
+            <div>
+                <div class="icono-arrow-left" style="margin-bottom: -12px; margin-left: 2px"></div>
+                <div class="icono-arrow-left" style="margin-top: -5px; margin-left: 5px"></div>
+            </div>
+        </a>
+        <!--boton previous-->
+        <a data-bind="click:@(Model).previousPage, css: { disabled:@(Model).pageNumber() == 1 }" href="#" style="float: left">
+            <div class="icono-arrow-left"></div>
+        </a>
+        <!--combo select-->
+        <select data-bind="ddlPaginationGrid:@(Model), value:@(Model).pageNumber" style="float: left"></select>
+        <!--boton next-->
+        <a data-bind="click:@(Model).nextPage, css: { disabled:@(Model).pageNumber()>=@(Model).TotalPages() }" href="#" style="float: left">
+            <div class="icono-arrow-right"></div>
+        </a>
+        <!--boton last-->
+        <a data-bind="click:@(Model).lastPage, css: { disabled:@(Model).pageNumber() >=@(Model).TotalPages() }" href="#" style="float: left">
+            <div>
+                <div class="icono-arrow-right" style="margin-bottom: -12px; margin-left: 2px"></div>
+                <div class="icono-arrow-right" style="margin-top: -5px; margin-left: 5px"></div>
+            </div>
+        </a>
+        <!-- /ko -->
+    </div>
+
+</div>

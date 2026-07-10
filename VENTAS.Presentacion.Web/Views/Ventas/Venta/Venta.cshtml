@@ -1,0 +1,29 @@
+﻿<style>
+    .cliente-width {
+        max-width: 200px;
+    }
+</style>
+<div class="page-header">
+    <h1>Ventas</h1>
+</div>
+<div class="row" id="divVenta">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12 partial-view" id="divVentaBusqueda" data-url="/Ventas/Venta/Busqueda">
+    </div>
+    <!--MANTENIMIENTO-->
+    <div class="col-xs-12 partial-view" id="divVentaMantenimiento" style="display:none" data-url="/Ventas/Venta/Mantenimiento">
+
+    </div>
+    <!--CLIENTE-->
+    <div id="divClienteModal" class="partial-view" data-url="/Ventas/Venta/Cliente">
+    </div>
+    <!--GENERAR VENTA-->
+    <div id="divGenerarVenta" class="partial-view" data-url="/Ventas/Venta/Generar">
+    </div>
+
+    <!--REGISTRAR PEDIDO-->
+    <div id="divRegistrarPedido" class="partial-view" data-url="/Ventas/Venta/Pedido">
+    </div>
+</div>
+@Scripts.Render("~/bundles/venta/js-venta")
+

@@ -1,0 +1,95 @@
+﻿<div class="page-header">
+    <h1>Comisión de Vendedores</h1>
+</div>
+<div class="row" id="divComisionVendedor">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12" id="divBusqueda">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblBusqueda">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_ComisionVendedorVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        <input type="text" id="txtFiltro" class="form-control input-large" placeholder="Digite un texto a buscar" maxlength="16" style="max-width:120px" />
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" id="txtFechaInicioFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width:100px" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" id="txtFechaFinFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width:100px" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-xs-2">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_ComisionVendedorVM.ExcelTodo">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color:green"></i>
+                                        </button>
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>VENDEDOR</th>
+                                <th>MONTO FACTURADO S/.</th>
+                                <th>MONTO COMISIONADO S/.</th>
+                                <th>COMISIÓN S/.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _ComisionVendedorVM.Grilla().length>0 -->
+                            <!--ko foreach:_ComisionVendedorVM.Grilla()-->
+                            <tr>
+                                <td style="text-align:center">
+                                    <div class="hidden-sm hidden-xs action-buttons">
+                                        <a class="green" data-bind="click:_ComisionVendedorVM.Excel" title="Descargar Detalle">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-130" style="color:#207245"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                                <td class="text-left" data-bind="text:VENDEDOR"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(MONTO_FACTURADO)"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(MONTO_COMISIONADO)"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(COMISION)"></td>
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _ComisionVendedorVM.Grilla().length==0 -->
+                            <tr>
+                                <td colspan="4">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4"></td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+@Scripts.Render("~/bundles/reporte/js-comision-vendedor")

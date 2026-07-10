@@ -1,0 +1,24 @@
+
+===============================Nro. Error 17062026023051======================================================
+ -Fecha: 17/06/2026 02:30:51 
+ -Proyecto: VENTAS.Presentacion.Web 
+ -NameSpace: VENTAS.Helper |  Clase: ReportManager  
+---------------------------------------TRAZA------------------------------------------------------
+-Método: CargarByteFromReporteLocal
+-Nº Linea: 76
+-Error : No se puede cargar el archivo o ensamblado 'Microsoft.ReportViewer.Common, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91' ni una de sus dependencias. El sistema no puede encontrar el archivo especificado.
+-Detalle :No se puede cargar el archivo o ensamblado 'Microsoft.ReportViewer.Common, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91' ni una de sus dependencias. El sistema no puede encontrar el archivo especificado.
+=============================================================================================
+
+===============================Nro. Error 17062026023051======================================================
+ -Fecha: 17/06/2026 02:30:51 
+ -Proyecto: VENTAS.Presentacion.Web 
+ -NameSpace: VENTAS.Presentacion.Web.Controllers |  Clase: PedidoController  
+---------------------------------------TRAZA------------------------------------------------------
+-Método: PedidoImprimir
+-Nº Linea: 266
+-Error : El valor no puede ser nulo.
+Nombre del parámetro: content
+-Detalle :El valor no puede ser nulo.
+Nombre del parámetro: content
+=============================================================================================

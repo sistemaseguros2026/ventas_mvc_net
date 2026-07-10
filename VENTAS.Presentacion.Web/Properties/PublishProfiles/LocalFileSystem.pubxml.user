@@ -1,0 +1,1008 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit http://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\DEPLOY_VS_NET\VILIANG</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="App_Js/Almacen/Articulo/articulo.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Almacen/Articulo/stock.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Almacen/Categoria/categoria.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Almacen/Ingreso/ingreso.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Almacen/Salida/salida.js">
+      <publishTime>08/19/2020 19:44:50</publishTime>
+    </File>
+    <File Include="App_Js/Almacen/UnidadMedida/unidad_medida.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Caja/flujo_caja.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Compras/Ingreso/ingreso.js">
+      <publishTime>06/23/2020 09:54:13</publishTime>
+    </File>
+    <File Include="App_Js/Compras/Proveedor/proveedor.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Configuracion.js">
+      <publishTime>08/06/2020 22:33:41</publishTime>
+    </File>
+    <File Include="App_Js/FileManager.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Helper.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/HelperKnockout.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/HelperModal.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Login.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Mantenimiento/Persona/persona.js">
+      <publishTime>08/19/2020 19:31:42</publishTime>
+    </File>
+    <File Include="App_Js/Mantenimiento/Sucursal/sucursal.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Mantenimiento/Usuario/usuario.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Reportes/ArticuloMovimientoMensual.js">
+      <publishTime>08/17/2020 22:32:57</publishTime>
+    </File>
+    <File Include="App_Js/Reportes/ComisionVendedor.js">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="App_Js/Reportes/CreditosPorCobrar.js">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="App_Js/Reportes/FlujoCajaMensual.js">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="App_Js/Reportes/VentaArticulosTop.js">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="App_Js/Reportes/VentasCreditosVendedor.js">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="App_Js/Reportes/VentasRangoFecha.js">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="App_Js/Ventas/Venta/credito.js">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="App_Js/Ventas/Venta/nota-credito-temp.js">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="App_Js/Ventas/Venta/nota-credito.js">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="App_Js/Ventas/Venta/pedido.js">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="App_Js/Ventas/Venta/venta.js">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>06/14/2020 17:59:37</publishTime>
+    </File>
+    <File Include="bin/App_global.asax.compiled">
+      <publishTime>08/31/2020 23:41:21</publishTime>
+    </File>
+    <File Include="bin/App_global.asax.dll">
+      <publishTime>08/31/2020 23:41:21</publishTime>
+    </File>
+    <File Include="bin/Autofac.dll">
+      <publishTime>06/14/2020 17:59:37</publishTime>
+    </File>
+    <File Include="bin/Autofac.Integration.Mvc.dll">
+      <publishTime>06/14/2020 17:59:37</publishTime>
+    </File>
+    <File Include="bin/Autofac.Integration.WebApi.dll">
+      <publishTime>06/14/2020 17:59:37</publishTime>
+    </File>
+    <File Include="bin/de/Microsoft.SqlServer.Types.resources.dll">
+      <publishTime>02/21/2014 05:26:06</publishTime>
+    </File>
+    <File Include="bin/DotNetZip.dll">
+      <publishTime>06/14/2020 17:59:40</publishTime>
+    </File>
+    <File Include="bin/EPPlus.dll">
+      <publishTime>06/14/2020 17:59:47</publishTime>
+    </File>
+    <File Include="bin/es/Microsoft.ReportViewer.WebForms.resources.dll">
+      <publishTime>05/29/2015 21:25:26</publishTime>
+    </File>
+    <File Include="bin/es/Microsoft.SqlServer.Types.resources.dll">
+      <publishTime>02/21/2014 05:25:54</publishTime>
+    </File>
+    <File Include="bin/fr/Microsoft.SqlServer.Types.resources.dll">
+      <publishTime>02/21/2014 05:27:18</publishTime>
+    </File>
+    <File Include="bin/it/Microsoft.SqlServer.Types.resources.dll">
+      <publishTime>02/21/2014 05:26:02</publishTime>
+    </File>
+    <File Include="bin/itextsharp.dll">
+      <publishTime>06/14/2020 17:59:46</publishTime>
+    </File>
+    <File Include="bin/ja/Microsoft.SqlServer.Types.resources.dll">
+      <publishTime>02/21/2014 05:25:22</publishTime>
+    </File>
+    <File Include="bin/ko/Microsoft.SqlServer.Types.resources.dll">
+      <publishTime>02/21/2014 05:27:16</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>06/14/2020 17:59:50</publishTime>
+    </File>
+    <File Include="bin/Microsoft.ReportViewer.WebForms.dll">
+      <publishTime>05/29/2015 21:27:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.SqlServer.Types.dll">
+      <publishTime>02/21/2014 05:28:46</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>06/14/2020 17:59:52</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>06/14/2020 17:59:52</publishTime>
+    </File>
+    <File Include="bin/pt/Microsoft.SqlServer.Types.resources.dll">
+      <publishTime>02/21/2014 05:25:24</publishTime>
+    </File>
+    <File Include="bin/RazorEngine.dll">
+      <publishTime>06/14/2020 17:59:54</publishTime>
+    </File>
+    <File Include="bin/Reportes/Articulo/ArticuloMovimientoMensual.rdlc">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="bin/Reportes/FlujoCaja/FlujoCajaMensual.rdlc">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="bin/Reportes/FlujoCaja/FlujoDiario.rdlc">
+      <publishTime>08/31/2020 23:41:08</publishTime>
+    </File>
+    <File Include="bin/Reportes/Ventas/CreditosPorCobrar.rdlc">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="bin/Reportes/Ventas/VentasPorRangoFechas.rdlc">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>06/14/2020 17:59:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>06/14/2020 17:59:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>06/14/2020 17:59:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>06/14/2020 17:59:51</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>06/14/2020 17:59:51</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>06/14/2020 17:59:51</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>06/14/2020 17:59:51</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>06/14/2020 17:59:51</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>06/14/2020 17:59:51</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>06/14/2020 17:59:51</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>06/14/2020 17:59:51</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>06/14/2020 17:59:51</publishTime>
+    </File>
+    <File Include="bin/ru/Microsoft.SqlServer.Types.resources.dll">
+      <publishTime>02/21/2014 05:25:46</publishTime>
+    </File>
+    <File Include="bin/SQLite.Interop.dll">
+      <publishTime>06/14/2020 18:00:14</publishTime>
+    </File>
+    <File Include="bin/System.Data.SQLite.dll">
+      <publishTime>06/14/2020 17:59:58</publishTime>
+    </File>
+    <File Include="bin/System.Net.Http.Formatting.dll">
+      <publishTime>06/14/2020 17:59:49</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>06/14/2020 17:59:49</publishTime>
+    </File>
+    <File Include="bin/System.Web.Http.dll">
+      <publishTime>06/14/2020 17:59:49</publishTime>
+    </File>
+    <File Include="bin/System.Web.Http.WebHost.dll">
+      <publishTime>06/14/2020 17:59:49</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>06/14/2020 17:59:48</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>06/14/2020 17:59:49</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>06/14/2020 17:59:48</publishTime>
+    </File>
+    <File Include="bin/System.Web.Webpages.Deployment.dll">
+      <publishTime>06/14/2020 17:59:49</publishTime>
+    </File>
+    <File Include="bin/System.Web.Webpages.dll">
+      <publishTime>06/14/2020 17:59:50</publishTime>
+    </File>
+    <File Include="bin/System.Web.Webpages.Razor.dll">
+      <publishTime>06/14/2020 17:59:50</publishTime>
+    </File>
+    <File Include="bin/TSHAK.Components.dll">
+      <publishTime>06/14/2020 18:00:07</publishTime>
+    </File>
+    <File Include="bin/VENTAS.Dominio.dll">
+      <publishTime>08/31/2020 23:38:17</publishTime>
+    </File>
+    <File Include="bin/VENTAS.Infraestructura.dll">
+      <publishTime>08/31/2020 23:38:18</publishTime>
+    </File>
+    <File Include="bin/VENTAS.Presentacion.Web.dll">
+      <publishTime>08/31/2020 23:41:13</publishTime>
+    </File>
+    <File Include="bin/VENTAS.Servicio.dll">
+      <publishTime>08/31/2020 23:38:19</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>06/14/2020 18:00:07</publishTime>
+    </File>
+    <File Include="bin/zh-Hans/Microsoft.SqlServer.Types.resources.dll">
+      <publishTime>02/21/2014 05:27:58</publishTime>
+    </File>
+    <File Include="bin/zh-Hant/Microsoft.SqlServer.Types.resources.dll">
+      <publishTime>02/21/2014 05:28:10</publishTime>
+    </File>
+    <File Include="bin/zxing.dll">
+      <publishTime>06/14/2020 18:00:08</publishTime>
+    </File>
+    <File Include="Content/ace-ie.min.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/ace-part2.min.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/ace-rtl.min.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/ace-skins.min.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/ace.min.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap-datetimepicker-build.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap-datetimepicker.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap-datetimepicker.min.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.css.map">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.min.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.min.css.map">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css.map">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css.map">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/alerts.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/badges.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/bootstrap.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/breadcrumbs.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/button-groups.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/buttons.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/carousel.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/close.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/code.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/component-animations.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/dropdowns.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/forms.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/glyphicons.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/grid.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/input-groups.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/jumbotron.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/bootstrap/labels.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/list-group.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/media.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/alerts.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/background-variant.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/border-radius.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/buttons.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/center-block.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/clearfix.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/forms.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/gradients.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/grid-framework.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/grid.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/hide-text.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/image.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/labels.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/list-group.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/nav-divider.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/nav-vertical-align.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/opacity.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/pagination.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/panels.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/progress-bar.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/reset-filter.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/reset-text.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/resize.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/responsive-visibility.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/size.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/tab-focus.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/table-row.less">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/text-emphasis.less">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/text-overflow.less">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/bootstrap/mixins/vendor-prefixes.less">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/bootstrap/modals.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/navbar.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/navs.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/normalize.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/pager.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/pagination.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/panels.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/popovers.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/print.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/progress-bars.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/responsive-embed.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/responsive-utilities.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/scaffolding.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/tables.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/theme.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/thumbnails.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/tooltip.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/type.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/utilities.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/variables.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/bootstrap/wells.less">
+      <publishTime>06/14/2020 18:00:17</publishTime>
+    </File>
+    <File Include="Content/font-awesome.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/font-awesome.min.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/fonts/glyphicons-halflings-regular.eot">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/fonts/glyphicons-halflings-regular.svg">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/fonts/glyphicons-halflings-regular.woff">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/fonts/glyphicons-halflings-regular.woff2">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/jquery.ui/jquery-ui.min.css">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/sbAdmin/sb-admin-2.css">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/sbAdmin/sb-admin-2.min.css">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="Content/site.css">
+      <publishTime>08/20/2020 23:20:24</publishTime>
+    </File>
+    <File Include="Content/toastr.min.css">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="Content/_bootstrap-datetimepicker.less">
+      <publishTime>06/14/2020 18:00:16</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.eot">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.svg">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.ttf">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff2">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="fonts/FontAwesome.otf">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>06/14/2020 18:00:18</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff2">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/anulado.png">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/banner.png">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/favicon-16x16.png">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/favicon.ico">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/favicon.png">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/image-not-found.png">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/import_export.jpg">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/import_export_keyboard.jpg">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/logo.png">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/logo_viliang_mart.jpg">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/SesionExpirada.png">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Images/sistema-de-pedidos.jpg">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>06/14/2020 18:00:15</publishTime>
+    </File>
+    <File Include="PlantillasXml/Boleta.xml">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="PrecompiledApp.config">
+      <publishTime>08/31/2020 23:41:16</publishTime>
+    </File>
+    <File Include="Reportes/Articulo/ArticuloMovimientoMensual.rdlc">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Reportes/Comision/ComisionVendedor.rdlc">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/Comprobantes/BoletaElectronica.rdlc">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/Comprobantes/BoletaManual.rdlc">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/Comprobantes/NotaCredito.rdlc">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Reportes/Comprobantes/PedidoVenta.rdlc">
+      <publishTime>06/14/2020 18:00:19</publishTime>
+    </File>
+    <File Include="Reportes/DataSet/DtsBoletaElectronica.xsc">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/DataSet/DtsBoletaElectronica.xss">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/FlujoCaja/FlujoCajaMensual.rdlc">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/FlujoCaja/FlujoDiario.rdlc">
+      <publishTime>08/31/2020 23:41:08</publishTime>
+    </File>
+    <File Include="Reportes/Kardex/Kardex.xlsx">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/Traslado/GuiaRemision.rdlc">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/Ventas/CreditosPorCobrar.rdlc">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/Ventas/venta.xlsx">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/Ventas/VentasCreditosVendedor.xlsx">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Reportes/Ventas/VentasPorRangoFechas.rdlc">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Reportes/Ventas/VentasPorRangoFechas.xlsx">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Scripts/ace-editable.min.js">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Scripts/ace-elements.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/ace-extra.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/ace.min.js">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Scripts/aes.js">
+      <publishTime>06/14/2020 18:00:20</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap-datetimepicker-4.17.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap-datetimepicker.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap-datetimepicker.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/domReady.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/highcharts.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.min.map">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.slim.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.slim.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.slim.min.map">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery-ui-widget-factory.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery-ui.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/knockout-3.4.2.debug.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/knockout-3.4.2.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/knockout.mapping-latest.debug.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/knockout.mapping-latest.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.6.2.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/moment-with-locales.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/moment-with-locales.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/moment.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/moment.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/r.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/require.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/toastr.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Scripts/tree.min.js">
+      <publishTime>06/14/2020 18:00:21</publishTime>
+    </File>
+    <File Include="Views/Almacen/Articulo/Index.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Articulo/Stock.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Categoria/Index.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Ingreso/BandejaIngreso.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Ingreso/EliminarIngreso.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Ingreso/GenerarIngreso.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Ingreso/Ingreso.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Ingreso/MantenimientoIngreso.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Salida/BandejaSalida.cshtml">
+      <publishTime>08/20/2020 23:12:01</publishTime>
+    </File>
+    <File Include="Views/Almacen/Salida/EliminarSalida.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Salida/GenerarSalida.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Salida/MantenimientoSalida.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/Salida/Salida.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Almacen/UnidadMedida/Index.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/App/Index.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/App/Login.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/App/Reportes.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Caja/Flujo.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Compras/Ingreso/Busqueda.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Compras/Ingreso/Index.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Compras/Ingreso/Mantenimiento.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Compras/Proveedor/Index.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Error/AccesoDenegado.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Error/ErrorServidor.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Error/PaginaNoEncontrada.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Error/SesionExpirada.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Mantenimiento/Persona/Index.cshtml">
+      <publishTime>08/18/2020 22:37:24</publishTime>
+    </File>
+    <File Include="Views/Mantenimiento/Sucursal/View.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Mantenimiento/Usuario/View.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Reporte/ArticuloMovimientoMensual.cshtml">
+      <publishTime>08/17/2020 22:26:53</publishTime>
+    </File>
+    <File Include="Views/Reporte/ComisionVendedor.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Reporte/CreditosPorCobrar.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Reporte/CreditosVendedor.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Reporte/FlujoCajaMensual.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Reporte/VentaArticulosTop.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Reporte/VentasRangoFecha.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Shared/_CambiarContrasenia.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Shared/_Footer.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Shared/_Header.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Shared/_LoginAgain.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Shared/_Menu.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Shared/_MessageAlert.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/Shared/_MessageConfirm.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Shared/_ModalPopUp.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Shared/_PaginationGrid.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Shared/_ReportPanel.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/NotaCredito/BandejaNotaCredito.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/NotaCredito/MantenimientoNotaCredito.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/NotaCredito/NotaCredito.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/NotaCredito/NotaCreditoTemp.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/Venta/Credito.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/Venta/Pedido.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/Venta/Venta.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/Venta/VentaBusqueda.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/Venta/VentaCliente.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/Venta/VentaGenerar.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/Venta/VentaMantenimiento.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Ventas/Venta/VentaPedido.cshtml">
+      <publishTime>06/14/2020 18:00:23</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>06/14/2020 18:00:22</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>08/31/2020 23:38:27</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

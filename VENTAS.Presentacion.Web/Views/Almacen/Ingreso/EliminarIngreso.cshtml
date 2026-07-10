@@ -1,0 +1,36 @@
+﻿<div class="row">
+    <form id="frmEliminarIngreso">
+        <div class="form-row">
+            <div class="col-sm-12">
+                <label>Observación</label>
+
+                <textarea class="form-control" id="txtObservacionEliminar" name="txtObservacionEliminar" maxlength="500"
+                          placeholder="Ingrese el motivo de la eliminación"
+                          data-bind="value:_ingresoVM.Ingreso().ELIMINAR_SUSTENTO,
+                          enable:_ingresoVM.Ingreso().ESTADO() == CONF.CONSTANTE.ESTADO.ACTIVO"></textarea>
+            </div>
+        </div>
+    </form>
+</div>
+<script>
+
+    $("#divEliminarIngreso").ModalPopUp({
+        title: "Eliminar Ingreso",
+        fnCreated: function () { ko.applyBindings(_ingresoVM, document.getElementById("divEliminarIngreso")); },
+        fnOk: _ingresoVM.EliminarGuiaAceptar,
+        buttons: function () {
+            return '<button name="btnOkPopUp" type="button" data-bind="visible_ingresoVM.Ingreso().ESTADO() == CONF.CONSTANTE.ESTADO.ACTIVO" class="btn btn-success btn-sm"><i class="fa fa-save"></i>&ensp;Aceptar</button>\
+                  <button name="btnCancelPopUp" class="btn btn-danger btn-sm"><i class="fa fa-window-close"></i>&ensp; Cancelar</button>';
+        },
+        fnReady: function () {
+
+            $("#frmEliminarIngreso").validate({
+                rules: {
+                    txtObservacionEliminar: { required: true }
+
+                }
+            }).resetForm();
+
+        }
+    });
+</script>

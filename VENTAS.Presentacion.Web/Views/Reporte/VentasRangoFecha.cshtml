@@ -1,0 +1,233 @@
+﻿<style>
+    /*.anulado td {
+        background-color: #fcf4f2;
+        color: #e06e5a !important;
+    }*/
+    .montos-etiqueta {
+        font-size: 14px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+        .montos-etiqueta div {
+            display: inline-block;
+        }
+
+    .monto-title {
+        color: #000000;
+        font-weight: bold;
+        padding: 4px 5px 4px 5px;
+    }
+
+    .montos-alt .monto-title {
+        background-color: #a7c9a1;
+    }
+
+    .montos .monto-title {
+        background-color: #FEE188;
+    }
+
+    .monto-content {
+        color: #3175b0;
+        font-weight: bold;
+        padding: 2px 5px 2px 5px;
+        margin-left: -5px;
+    }
+
+    .montos-alt .monto-content {
+        border: 2px solid #a7c9a1;
+    }
+
+    .montos .monto-content {
+        border: 2px solid #f9cf4f;
+    }
+</style>
+<div class="page-header">
+    <h1>Venta por Rango de Fechas</h1>
+</div>
+<div class="row" id="divReporte">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12" id="divBusqueda">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblBusqueda">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_ReporteVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        @*FECHA INIIO*@
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" id="txtFechaInicioFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width: 100px" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        @*FECHA FIN*@
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" id="txtFechaFinFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width: 100px" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        @*TIPO VENTA*@
+                                        <select class="form-control" id="ddlTipoVenta">
+                                            <option value="">Tipo de venta</option>
+                                            <option value="1">CONTADO</option>
+                                            <option value="2">CREDITO</option>
+                                        </select>
+                                        @*VENDEDOR*@
+                                        <select class="form-control" id="ddlVendedor"
+                                                data-bind="options: _ReporteVM.Vendedores,
+                                                optionsText: 'NOMBRES_COMPLETO',
+                                                optionsValue: 'ID_EMPLEADO_SUCURSAL',
+
+                                                optionsCaption: 'Vendedor',
+                                                "></select>
+                                    </div>
+
+                                </div>
+                                <div class="col-xs-2">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_ReporteVM.ExcelTodo">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color:green"></i> Descargar Reporte
+                                        </button>
+
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+                                <!--CANTIDAD VENTA-->
+                                <div class="col-xs-12 montos">
+                                    <div class="col-md-4">
+                                        <div class="montos-etiqueta">
+                                            <div class="monto-title">Número de Ventas</div>
+                                            <div class="monto-content"><span id="spnCantidadVenta"></span></div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="montos-etiqueta">
+                                            <div class="monto-title">Número de Ventas al Contado</div>
+                                            <div class="monto-content"><span id="spnCantidadContado"></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="montos-etiqueta">
+                                            <div class="monto-title">Número de Ventas a Crédito</div>
+                                            <div class="monto-content"><span id="spnCantidadCredito"></span></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--TOTALES VENTA-->
+                                <div class="col-xs-12 montos-alt">
+                                    <div class="col-md-4">
+                                        <div class="montos-etiqueta">
+                                            <div class="monto-title">Monto Total de Ventas</div>
+                                            <div class="monto-content"><span id="spnTotalVenta"></span></div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="montos-etiqueta">
+                                            <div class="monto-title">Monto Total Pagado</div>
+                                            <div class="monto-content"><span id="spnTotalPagado"></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="montos-etiqueta">
+                                            <div class="monto-title">Monto Total por Pagar</div>
+                                            <div class="monto-content"><span id="spnTotalPendiente"></span></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!--CONTADO Y CREDITO-->
+                                <div class="col-xs-12 montos">
+                                    <div class="col-md-4">
+                                        <div class="montos-etiqueta">
+                                            <div class="monto-title">Monto Total de Ventas al Contado</div>
+                                            <div class="monto-content"><span id="spnTotalContado"></span></div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="montos-etiqueta">
+                                            <div class="monto-title">Monto Total de Ventas a Crédito</div>
+                                            <div class="monto-content"><span id="spnTotalCredito"></span></div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th>FECHA</th>
+                                <th>TIPO VENTA</th>
+                                <th>CLIENTE</th>
+                                <th>COMPROBANTE</th>
+                                <th>PAGO TOTAL</th>
+                                <th>PAGO PENDIENTE</th>
+                                <th>VENTA TOTAL</th>
+                                <th>SERIE DE COMPROBANTE QUE MODIFICA</th>
+                                <th>NUMERO DE COMPROBANTE QUE MODIFICA</th>
+                                <th>FECHA DE COMPROBANTE QUE MODIFICA</th>
+                                <th>ESTADO PAGO</th>
+                                <th>ESTADO COMPROBANTE</th>
+                                <th>VENDEDOR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _ReporteVM.Grilla().Data().length>0 -->
+                            <!--ko foreach:_ReporteVM.Grilla().Data()-->
+                            <tr data-bind="css:DADO_BAJA?'anulado':''">
+
+                                <td class="text-center" data-bind="text:FECHA_VENTA"></td>
+                                <td class="text-center" data-bind="text:ID_TIPO_VENTA_NOMBRE"></td>
+                                <td class="text-left" data-bind="text:CLIENTE_NOMBRE"></td>
+                                <td class="text-center" data-bind="text:SERIE_COMPROBANTE+'-'+NUMERO_COMPROBANTE"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_PAGADO)"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_PAGO_PENDIENTE)"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_VENTA)"></td>
+                                <td class="text-center" data-bind="text:SERIE_COMPROBANTE_MODIFICA"></td>
+                                <td class="text-center" data-bind="text:NUMERO_COMPROBANTE_MODIFICA"></td>
+                                <td class="text-center" data-bind="text:FECHA_COMPROBANTE_MODIFICA"></td>
+                                <td class="text-center" data-bind="text:ESTADO_PAGO_NOMBRE"></td>
+                                <td class="text-center" data-bind="text:ESTADO_NOMBRE"></td>
+                                <td class="text-left" data-bind="text:NOMBRES_EMPLEADO"></td>
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _ReporteVM.Grilla().Data().length==0 -->
+                            <tr>
+                                <td colspan="13">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="13">
+                                    <datagrid-pagination params='observableGrid:_ReporteVM.Grilla'></datagrid-pagination>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<script src="~/App_Js/Reportes/VentasRangoFecha.js"></script>
+
+@*@Scripts.Render("~/bundles/reporte/js-comision-vendedor")*@

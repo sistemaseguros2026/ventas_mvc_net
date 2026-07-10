@@ -1,0 +1,123 @@
+﻿@model VENTAS.Dominio.Entidades.usuario_login
+
+
+<li class="active">
+    <a href="@Url.Action("Index","App")" id="menuIndex">
+        <i class="menu-icon fa fa-home"></i>
+        <span class="menu-text"> Inicio </span>
+    </a>
+    <b class="arrow"></b>
+</li>
+@foreach (var nivel1 in Model.Menu.Where(x => x.NIVEL == 1))
+{
+
+    <li class="">
+        <a href="#" class="dropdown-toggle">
+            <i class="menu-icon fa @nivel1.ICONO"></i>
+            <span class="menu-text">
+                @nivel1.NOMBRE
+            </span>
+            <b class="arrow fa fa-angle-down"></b>
+        </a>
+        <b class="arrow"></b>
+        <ul class="submenu">
+            @foreach (var nivel2 in Model.Menu.Where(x => x.ID_MENU_PADRE == nivel1.ID_MENU))
+            {
+
+                <li class="">
+                    <a href="#" class="menu-redirect dropdown-toggle" aria-valuetext="@nivel2.URL">
+                        <i class="menu-icon fa fa-caret-right"></i>@nivel2.NOMBRE
+                    </a>
+                </li>
+
+            }
+        </ul>
+    </li>
+
+}
+
+<script>
+
+    CONF.PARAMETROS.USUARIO_LOGIN =@Html.Raw(Json.Encode(@Model.Usuario));
+    CONF.PARAMETROS.USUARIO_SUCURSALES =@Html.Raw(Json.Encode(@Model.Sucursales));
+
+    $("#usuarioHeader").html("usuario:<br/>" + CONF.PARAMETROS.USUARIO_LOGIN.USUARIO);
+
+    $("#spanNroSucursal").html(CONF.PARAMETROS.USUARIO_SUCURSALES.length);
+
+    $("a.menu-redirect").click(function (e) {
+        e.preventDefault();
+        CONF.PARAMETROS.MENU_OPCION_ACTUAL=$(this).attr("aria-valuetext");
+        AjaxRequestView({
+            url: CONF.PARAMETROS.MENU_OPCION_ACTUAL,
+            success: function (response) {
+                $("#bodyContent").html(response);
+            }
+        });
+    });
+
+
+    function MenuSucursalVM() {
+        var self = this;
+        self.usuario_sucursales = ko.observableArray([]);
+        self.usuario_sucursal_selected = ko.observable({});
+
+        if (CONF.PARAMETROS.USUARIO_SUCURSALES.length > 0) {
+            $.each(CONF.PARAMETROS.USUARIO_SUCURSALES, function (i, v) {
+                if (v.PRINCIPAL) {
+                    $("#spanNombreSucursal").html(v.RAZON_SOCIAL);
+                    self.usuario_sucursal_selected(v);
+                    CONF.PARAMETROS.USUARIO_SUCURSAL_SELECTED = v;
+                }
+                self.usuario_sucursales.push(v);
+            });
+        };
+
+        self.SucursalSelected = function (item,event) {
+
+            event.preventDefault();
+            self.usuario_sucursal_selected(item);
+            CONF.PARAMETROS.USUARIO_SUCURSAL_SELECTED = item;
+
+            //REGENERA EL MENU
+            //AjaxRequestView({
+            //    url: "Menu",
+            //    success: function (response) {
+            //        $("#menuList").html(response);
+            //    }
+            //});
+
+            if(CONF.PARAMETROS.MENU_OPCION_ACTUAL.toUpperCase()=="/APP/INDEX")
+            {
+                $("#menuIndex").click();
+            }else{
+                //CONTENIDO
+                AjaxRequestView({
+                    url: CONF.PARAMETROS.MENU_OPCION_ACTUAL,
+                    success: function (response) {
+                        $("#bodyContent").html(response);
+                    }
+                });
+            }
+
+        }
+    };
+    var _MenuSucursalVM = new MenuSucursalVM();
+    $(document).ready(function () {
+
+        if(!ko.dataFor(document.getElementById("menuUsuarioSucursal")))
+            ko.applyBindings(_MenuSucursalVM, document.getElementById("menuUsuarioSucursal"));
+    });
+
+
+    $("#btnCerrarSession").click(function() {
+        AjaxRedirectPost("/App/LogOff");
+    });
+
+    $("#btnCambiarContrasenia").click(function() {
+        $("#divCambiarContrasenia").modal("show");
+    });
+
+
+
+</script>

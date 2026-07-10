@@ -1,0 +1,188 @@
+﻿<div class="page-header">
+    <h1>Stock de Articulos</h1>
+</div>
+<div class="row" id="divStock">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="datagrid">
+                <table>
+                    <caption>
+                        <div class="row">
+                            <div class="col-xs-8">
+                                <div class="form-inline">
+                                    <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_StockVM.BuscarArticulos">
+                                        <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                    </button>
+                                    <input type="text" id="txtArticuloNombre" class="form-control input-large" placeholder="digite un algo a buscar" />
+                                    &emsp;&emsp;
+                                    <label><span class="red fa fa-battery-empty"></span> Sin stock</label>
+                                    <input type="checkbox" id="chkSinStock" class="ace ace-checkbox-2" data-bind="click:_StockVM.SinStockSelected">
+                                    <span class="lbl"></span>
+                                    &emsp;&emsp;
+                                    <label><span class="fa fa-battery-2" style="color:#d7ac6a"></span> Con stock mínimo</label>
+                                    <input type="checkbox" id="chkConStockMinimo" class="ace ace-checkbox-2" data-bind="click:_StockVM.StockMinimoSelected">
+                                    <span class="lbl"></span>
+                                    &emsp;&emsp;
+                                    <label><span class="fa fa-battery-2" style="color:green"></span> Con stock</label>
+                                    <input type="checkbox" id="chkConStock" class="ace ace-checkbox-2" data-bind="click:_StockVM.ConStockSelected">
+                                    <span class="lbl"></span>
+                                </div>
+
+                            </div>
+                            <div class="col-xs-4">
+
+                                <!--BOTONES-->
+                                <div class="dt-buttons btn-overlap btn-group pull-right">
+                                    <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_StockVM.Excel">
+                                        <i class="ace-icon fa fa-file-excel-o bigger-120" style="color:green"></i>
+                                    </button>
+
+                                </div>
+                                <!--BOTONES-->
+                            </div>
+                        </div>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>NOMBRE</th>
+                            <th>CODIGO</th>
+                            <th>DESCRIPCION</th>
+                            <th>STOCK</th>
+                            <th>STOCK MINIMO</th>
+                            <th>VENTA x MAYOR S/.</th>
+                            <th>VENTA x MENOR S/.</th>
+                            <th>VENTA x CRÉDITO S/.</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!--ko if: _StockVM.Articulos().Data().length>0 -->
+                        <!--ko foreach:_StockVM.Articulos().Data()-->
+                        <tr>
+                            <td>
+
+
+                                <div class="hidden-sm hidden-xs action-buttons">
+                                    <!--ko if: CONF.PARAMETROS.USUARIO_STOCK.includes(CONF.PARAMETROS.USUARIO_LOGIN.ID_USUARIO) -->
+                                    <a class="green" data-bind="click:_StockVM.Editar" title="Editar">
+                                        <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                    </a>
+                                    <!-- /ko -->
+                                    <a class="red" data-bind="click:_StockVM.kardex" title="Kardex">
+                                        <i class="ace-icon fa fa-align-left bigger-130"></i>
+                                    </a>
+                                </div>
+                                <div class="hidden-md hidden-lg">
+                                    <div class="inline pos-rel">
+                                        <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                            <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                        </button>
+
+                                        <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+                                            <!--ko if: CONF.PARAMETROS.USUARIO_STOCK.includes(CONF.PARAMETROS.USUARIO_LOGIN.ID_USUARIO) -->
+                                            <li>
+                                                <a class="green" data-bind="click:_StockVM.Editar" title="Editar">
+                                                    <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                </a>
+                                            </li>
+                                            <!-- /ko -->
+                                            <li>
+                                                <a class="red" data-bind="click:_StockVM.kardex" title="Kardex">
+                                                    <i class="ace-icon fa fa-align-left bigger-130"></i>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                             
+                            </td>
+                            <td class="text-left" data-bind="text:NOMBRE"></td>
+                            <td class="text-left" data-bind="text:CODIGO"></td>
+                            <td class="text-left" data-bind="text:DESCRIPCION"></td>
+                            <td class="text-right" data-bind="text:formatoMilesEntero(STOCK_TOTAL),style:{color:(STOCK_TOTAL==null||STOCK_TOTAL==0?'red':(STOCK_TOTAL<=STOCK_MINIMO?'#d7ac6a':''))}"></td>
+                            <td class="text-right" data-bind="text:formatoMilesEntero(STOCK_MINIMO)"></td>
+                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_DISTRIBUIDOR)"></td>
+                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_PUBLICO)"></td>
+                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_CREDITO)"></td>
+
+                        </tr>
+                        <!-- /ko -->
+                        <!-- /ko -->
+                        <!-- ko if:  _StockVM.Articulos().Data().length==0 -->
+                        <tr>
+                            <td colspan="9">No se encontraron registros</td>
+                        </tr>
+                        <!-- /ko -->
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="9">
+                                <datagrid-pagination params='observableGrid:_StockVM.Articulos'></datagrid-pagination>
+                            </td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+            </div>
+           
+        </div>
+    </div>
+
+    <!--MODAL-->
+    <div id="divArticuloModal">
+        <div class="row">
+            <form id="frmArticulo">
+                <div class="form-group">
+                    <div class="col-xs-6">
+                        <label>Articulo</label>
+                        <input type="text" class="form-control input-sm" data-bind="value:_StockVM.Articulo().NOMBRE" readonly />
+                    </div>
+                    <div class="col-xs-6">
+                        <label>Codigo</label>
+                        <input type="text" name="txtCodigo" class="form-control input-sm" data-bind="value:_StockVM.Articulo().CODIGO" readonly />
+                    </div>
+                </div>
+               
+                <div class="form-group">
+                    <div class="col-xs-12">
+                        <label>Descripción</label>
+                        <input type="text" class="form-control input-sm" data-bind="value:_StockVM.Articulo().DESCRIPCION" readonly />
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <div class="col-xs-6">
+                        <label>Stock</label>
+                        <input type="text" id="txtStockTotal" name="txtStockTotal" class="form-control input-sm" data-bind="value:_StockVM.Articulo().STOCK_TOTAL" maxlength="18"  />
+                    </div>
+                    <div class="col-xs-6">
+                        <label>Stock Mínimo</label>
+                        <input type="text" id="txtStockMinimo" name="txtStockMinimo" class="form-control input-sm" data-bind="value:_StockVM.Articulo().STOCK_MINIMO" maxlength="18"  />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-xs-6">
+                        <label>Venta x Mayor</label>
+                        <input type="text" id="txtPrecioDistribuidor" name="txtPrecioDistribuidor" class="form-control input-sm" data-bind="value:_StockVM.Articulo().PRECIO_VENTA_DISTRIBUIDOR" maxlength="18" />
+                    </div>
+                    <div class="col-xs-6">
+                        <label>Venta x Menor</label>
+                        <input type="text" id="txtPrecioVentaPublico" name="txtPrecioVentaPublico" class="form-control input-sm" data-bind="value:_StockVM.Articulo().PRECIO_VENTA_PUBLICO" maxlength="18"/>
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <div class="col-xs-6">
+                        <label>Venta a Crédito</label>
+                        <input type="text" id="txtPrecioCredito" name="txtPrecioCredito" class="form-control input-sm" data-bind="value:_StockVM.Articulo().PRECIO_VENTA_CREDITO" maxlength="18" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@Scripts.Render("~/bundles/almacen/js-stock")
+
+

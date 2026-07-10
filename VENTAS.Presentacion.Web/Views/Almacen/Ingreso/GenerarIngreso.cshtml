@@ -1,0 +1,39 @@
+﻿<div class="row">
+    <form id="frmRegistrarIngreso">
+        <div class="form-row">
+            <div class="col-sm-12">
+                <label>Fecha de Ingreso de almacén</label>
+                <div class='input-group date'>
+                    <input type="text" class="form-control" id="txtFechaIngreso" name="txtFechaIngreso"/>
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+                <label id="txtFechaIngreso-error" class="error help-block" for="txtFechaIngreso" style="display: none; color: #a94442"></label>
+            </div>
+        </div>
+    </form>
+</div>
+<script>
+    
+    $("#divRegistrarIngreso").ModalPopUp({
+        title: "Registrar Ingreso",
+        fnCreated: function () { ko.applyBindings(_ingresoVM, document.getElementById("divRegistrarIngreso")); },
+        fnOk: _ingresoVM.RecibirAceptar,
+        fnReady: function () {
+            $(".date").datetimepicker({
+                format: 'DD/MM/YYYY',
+                locale: 'es'
+
+            });
+            
+            $("#frmRegistrarIngreso").validate({
+                rules: {
+                    txtFechaIngreso: { required: true }
+                    
+                }
+            }).resetForm();
+
+        }
+    });
+</script>

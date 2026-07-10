@@ -1,0 +1,133 @@
+﻿<div class="row" id="divBandejaContent">
+    <div class="col-xs-12">
+        <div class="datagrid">
+            <table id="tblBandeja">
+                <caption>
+                    <div class="row">
+                        <div class="col-xs-10">
+                            <div class="form-inline">
+                                <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_notaCreditoVM.Buscar">
+                                    <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                </button>
+                                <input type="text" id="txtFiltro" class="form-control input-large" placeholder="Ingrese un dato a buscar" maxlength="16" style="max-width:120px" />
+
+                                <div class='input-group date'>
+                                    <input type="text" class="form-control" id="txtFechaFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width:100px" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-xs-2">
+
+                            <!--BOTONES-->
+                            <div class="dt-buttons btn-overlap btn-group pull-right">
+                                <button class="btn btn-success" title="Nuevo" data-bind="click:_notaCreditoVM.Nuevo">
+                                    <i class="ace-icon fa fa-plus bigger-120"></i>Nueva Nota de Crédito
+                                </button>
+                            </div>
+                            <!--BOTONES-->
+                        </div>
+                    </div>
+                </caption>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>FECHA EMISIÓN</th>
+                        <th>NOTA CREDITO</th>
+                        <th>MOTIVO</th>
+                        <th>VENTA</th>
+                        <th>SUNAT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!--ko if: _notaCreditoVM.Grilla().Data().length>0 -->
+                    <!--ko foreach:_notaCreditoVM.Grilla().Data()-->
+                    <tr>
+                        <td>
+                            <div class="hidden-sm hidden-xs action-buttons">
+                                @*<a class="green" data-bind="click:_notaCreditoVM.ObtenerNotaCredito" title="Obtener Guía">
+                                    <i class="ace-icon fa fa-search bigger-130"></i>
+                                </a>*@
+                                <a class="green" data-bind="click:_notaCreditoVM.Imprimir" title="Imprimir">
+                                    <i class="ace-icon fa fa-print bigger-130" style="color: #555555"></i>
+                                </a>
+
+                            </div>
+                            <div class="hidden-md hidden-lg">
+                                <div class="inline pos-rel">
+                                    <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                        <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                    </button>
+
+                                    <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+                                        @*<li>
+
+                                            <a class="green" data-bind="click:_notaCreditoVM.ObtenerNotaCredito" title="Obtener Guía">
+                                                <i class="ace-icon fa fa-search bigger-130"></i>
+                                            </a>
+
+                                        </li>*@
+
+                                        <li>
+                                            <a class="green" data-bind="click:_notaCreditoVM.Imprimir" title="Imprimir">
+                                                <i class="ace-icon fa fa-print bigger-130" style="color: #555555"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center" data-bind="text:FECHA_EMISION"></td>
+                        <td class="text-left" data-bind="text:SERIE_COMPROBANTE+'-'+NUMERO_COMPROBANTE"></td>
+                        <td class="text-left" data-bind="text:ID_TIPO_MOTIVO_SUSTENTO_DESC"></td>
+                        <td class="text-left" data-bind="text:SERIE_COMPROBANTE_VENTA+'-'+NUMERO_COMPROBANTE_VENTA"></td>
+                        @*<td class="text-center" data-bind="text:ESTADO_SUNAT_NOMBRE"></td>*@
+                        <td class="text-center" data-bind="css:(DADO_BAJA==1?'comprobante-dado-baja':'')">
+                            <span data-bind="text:(DADO_BAJA==1?'DADO DE BAJA':ESTADO_SUNAT_NOMBRE)"></span>
+                        </td>
+                    </tr>
+                    <!-- /ko -->
+                    <!-- /ko -->
+                    <!-- ko if:  _notaCreditoVM.Grilla().Data().length==0 -->
+                    <tr>
+                        <td colspan="7">No se encontraron registros</td>
+                    </tr>
+                    <!-- /ko -->
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="7">
+                            <datagrid-pagination params='observableGrid:_notaCreditoVM.Grilla'></datagrid-pagination>
+                        </td>
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+
+        ko.applyBindings(_notaCreditoVM, document.getElementById("divBandeja"));
+        //_notaCreditoVM.Buscar();
+        //$("#txtFechaFiltro").val(moment().format('DD/MM/YYYY'));
+
+        $(".date").datetimepicker({
+            format: 'DD/MM/YYYY',
+            locale: 'es'
+
+        });
+
+        $("#txtFiltro").on("keypress", function (e) {
+            var key = event.keyCode || event.which;
+            if (key == 13) {
+                _notaCreditoVM.Grilla().pageNumber(1);
+                _notaCreditoVM.Buscar();
+            }
+        });
+    });
+</script>

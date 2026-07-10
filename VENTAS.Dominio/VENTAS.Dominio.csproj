@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{74F10046-4314-40D2-9CD9-66BD900C048A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>VENTAS.Dominio</RootNamespace>
+    <AssemblyName>VENTAS.Dominio</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="EntidadesPersonalizadas\Almacen\articulo_kardex.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\articulo_registrar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\articulo_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\articulo_kardex_filter.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\guia_remision_cabecera.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\guia_remision.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\traslado_detalle_registrar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\traslado_filtro.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\traslado_registrar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\traslado_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\unidad_medida_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Almacen\categoria_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Caja\flujo_caja_dar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Caja\flujo_caja_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Caja\flujo_caja_ventas_credito.cs" />
+    <Compile Include="EntidadesPersonalizadas\Caja\flujo_caja_ventas_contado.cs" />
+    <Compile Include="EntidadesPersonalizadas\Caja\flujo_caja_amortizaciones.cs" />
+    <Compile Include="EntidadesPersonalizadas\Compras\ingreso_detalle_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Compras\ingreso_detalle_registrar .cs" />
+    <Compile Include="EntidadesPersonalizadas\Compras\ingreso_dar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Compras\ingreso_registrar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Compras\ingreso_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Compras\articulo_stock_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Mantenimiento\menuArbol.cs" />
+    <Compile Include="EntidadesPersonalizadas\Mantenimiento\persona_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Mantenimiento\usuario_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Mantenimiento\usuario_login.cs" />
+    <Compile Include="EntidadesPersonalizadas\Mantenimiento\usuario_sucursal_registrar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Mantenimiento\usuario_sucursal_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Mantenimiento\usuario_sucursal_autenticar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Reportes\venta_rango_fecha.cs" />
+    <Compile Include="EntidadesPersonalizadas\Reportes\comision_vendedor.cs" />
+    <Compile Include="EntidadesPersonalizadas\Reportes\vendedor_creditos.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\boleta_nota_credito_cabecera.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\boleta_nota_credito_detalle.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\boleta_nota_credito.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\empleado_sucursal_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\nota_credito_registrar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\nota_credito_detalle_registrar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\nota_credito_filtro.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\pedido_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\pedido_imprimir.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\pedido_imprimir_detalle.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\pedido_imprimir_cabecera.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\facturador_sunat.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\boleta_venta.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\boleta_detalle.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\pedido_detalle_registrar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\boleta_cabecera.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\venta_forma_pago_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\nota_credito_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\venta_listar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\pedido_registrar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\venta_registrar.cs" />
+    <Compile Include="EntidadesPersonalizadas\Ventas\cliente_registrar.cs" />
+    <Compile Include="EntidadesTransaccionales\DataTableRequest.cs" />
+    <Compile Include="EntidadesTransaccionales\DataTableResponse.cs" />
+    <Compile Include="Entidades\nota_credito.cs" />
+    <Compile Include="Entidades\nota_credito_detalle.cs" />
+    <Compile Include="Entidades\persona_domicilio.cs" />
+    <Compile Include="Entidades\traslado.cs" />
+    <Compile Include="Entidades\traslado_detalle.cs" />
+    <Compile Include="Entidades\bancos.cs" />
+    <Compile Include="Entidades\ubigeo.cs" />
+    <Compile Include="Entidades\articulo.cs" />
+    <Compile Include="Entidades\articulo_stock.cs" />
+    <Compile Include="Entidades\categoria.cs" />
+    <Compile Include="Entidades\cliente.cs" />
+    <Compile Include="Entidades\credito.cs" />
+    <Compile Include="Entidades\empleado_sucursal.cs" />
+    <Compile Include="Entidades\enumerado.cs" />
+    <Compile Include="Entidades\flujo_caja.cs" />
+    <Compile Include="Entidades\ingreso.cs" />
+    <Compile Include="Entidades\ingreso_detalle.cs" />
+    <Compile Include="Entidades\ingreso_salida_pedido_detalle.cs" />
+    <Compile Include="Entidades\log.cs" />
+    <Compile Include="Entidades\log_acceso.cs" />
+    <Compile Include="Entidades\menu.cs" />
+    <Compile Include="Entidades\parametro.cs" />
+    <Compile Include="Entidades\pedido.cs" />
+    <Compile Include="Entidades\pedido_detalle.cs" />
+    <Compile Include="Entidades\persona.cs" />
+    <Compile Include="Entidades\proveedor.cs" />
+    <Compile Include="Entidades\sucursal.cs" />
+    <Compile Include="Entidades\tipo_operacion.cs" />
+    <Compile Include="Entidades\unidad_medida.cs" />
+    <Compile Include="Entidades\usuario.cs" />
+    <Compile Include="Entidades\usuario_sucursal.cs" />
+    <Compile Include="Entidades\usuario_sucursal_menu.cs" />
+    <Compile Include="Entidades\venta.cs" />
+    <Compile Include="Entidades\venta_forma_pago.cs" />
+    <Compile Include="Enumerados\Usuario.cs" />
+    <Compile Include="Enumerados\Enumerado.cs" />
+    <Compile Include="Enumerados\NotaCredito.cs" />
+    <Compile Include="Enumerados\Ventas.cs" />
+    <Compile Include="Interfaces\Almacen\ITrasladoRepository.cs" />
+    <Compile Include="Interfaces\Almacen\IArticuloRepository.cs" />
+    <Compile Include="Interfaces\Almacen\ICategoriaRepository.cs" />
+    <Compile Include="Interfaces\Caja\ITipo_operacionRepository.cs" />
+    <Compile Include="Interfaces\ILogRepository.cs" />
+    <Compile Include="Interfaces\Reportes\IReporteRepository.cs" />
+    <Compile Include="Interfaces\Ventas\IClienteRepository.cs" />
+    <Compile Include="Interfaces\Ventas\ICreditoRepository.cs" />
+    <Compile Include="Interfaces\Mantenimiento\IEnumeradoRepository.cs" />
+    <Compile Include="Interfaces\Caja\IFlujo_cajaRepository.cs" />
+    <Compile Include="Interfaces\Compras\IIngresoRepository.cs" />
+    <Compile Include="Interfaces\Compras\IIngreso_detalleRepository.cs" />
+    <Compile Include="Interfaces\Mantenimiento\IMenuRepository.cs" />
+    <Compile Include="Interfaces\Ventas\IIngreso_salida_pedido_detalleRepository.cs" />
+    <Compile Include="Interfaces\Ventas\INota_creditoRepository.cs" />
+    <Compile Include="Interfaces\Ventas\IPedidoRepository.cs" />
+    <Compile Include="Interfaces\Ventas\IPedido_detalleRepository.cs" />
+    <Compile Include="Interfaces\Mantenimiento\IPersonaRepository.cs" />
+    <Compile Include="Interfaces\Compras\IProveedorRepository.cs" />
+    <Compile Include="Interfaces\Mantenimiento\ISucursalRepository.cs" />
+    <Compile Include="Interfaces\Almacen\IUnidad_medidaRepository.cs" />
+    <Compile Include="Interfaces\Mantenimiento\IUsuarioRepository.cs" />
+    <Compile Include="Interfaces\Ventas\IVentaRepository.cs" />
+    <Compile Include="Interfaces\Ventas\IVenta_forma_pagoRepository.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="EntidadesTransaccionales\PaginadoRequest.cs" />
+    <Compile Include="EntidadesTransaccionales\PaginadoResponse.cs" />
+    <Compile Include="EntidadesTransaccionales\ResultResponse.cs" />
+    <Compile Include="EntidadesTransaccionales\TransactionRequest.cs" />
+    <Compile Include="EntidadesTransaccionales\TransactionResponse.cs" />
+    <Compile Include="Sunat\SunatGenerarXmlRequest.cs" />
+    <Compile Include="Sunat\SunatGenerarXmlResponse.cs" />
+    <Compile Include="Sunat\SunatBandejaFacturador.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

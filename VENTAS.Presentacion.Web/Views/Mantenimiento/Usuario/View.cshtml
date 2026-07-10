@@ -1,0 +1,328 @@
+﻿<div class="page-header">
+    <h1>Usuarios</h1>
+</div>
+<div class="row" id="divUsuario">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12" id="divBusqueda">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblUsuario">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-4">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_UsuarioVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        <input type="text" id="txtUsuarioFiltro" class="form-control input-large" placeholder="Usuario" />
+                                    </div>
+
+                                </div>
+                                <div class="col-xs-2">
+
+                                </div>
+                                <div class="col-xs-2">
+
+                                </div>
+                                <div class="col-xs-4">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-success" title="Nuevo" data-bind="click:_UsuarioVM.Nuevo">
+                                            <i class="ace-icon fa fa-plus bigger-120"></i>
+                                        </button>
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_UsuarioVM.Excel">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color:green"></i>
+                                        </button>
+
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>USUARIO</th>
+                                <th>PERSONA</th>
+                                <th>ROL</th>
+                                <th>NRO. SUCURSALES</th>
+                                <th>ESTADO</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _UsuarioVM.Grilla().Data().length>0 -->
+                            <!--ko foreach:_UsuarioVM.Grilla().Data()-->
+                            <tr>
+                                <td>
+                                    <div class="hidden-sm hidden-xs btn-group">
+                                       
+                                        <button class="btn btn-xs btn-success" data-bind="click:_UsuarioVM.Editar" title="Editar">
+                                            <i class="ace-icon fa fa-pencil bigger-120"></i>
+                                        </button>
+
+                                        <button class="btn btn-xs btn-danger" data-bind="click:_UsuarioVM.Eliminar" title="Eliminar">
+                                            <i class="ace-icon fa fa-trash-o bigger-120"></i>
+                                        </button>
+
+                                    </div>
+                                    <div class="hidden-md hidden-lg">
+                                        <div class="inline pos-rel">
+                                            <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                            </button>
+
+                                            <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                                <li>
+                                                    <button class="btn btn-xs btn-success" data-bind="click:_UsuarioVM.Editar" title="Editar">
+                                                        <i class="ace-icon fa fa-pencil bigger-120"></i>
+                                                    </button>
+                                                </li>
+
+                                                <li>
+                                                    <button class="btn btn-xs btn-danger" data-bind="click:_UsuarioVM.Eliminar" title="Eliminar">
+                                                        <i class="ace-icon fa fa-trash-o bigger-120"></i>
+                                                    </button>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-left" data-bind="text:USUARIO"></td>
+                                <td class="text-left" data-bind="text:NOMBRE_COMPLETO"></td>
+                                <td class="text-left" data-bind="text:ID_ROL_NOMBRE"></td>
+                                <td class="text-center">
+                                    <!--ko if: NRO_SUCURSALES>0 -->
+                                    <span class="badge badge-success" data-bind="text:NRO_SUCURSALES"></span>
+                                    <!-- /ko -->
+                                </td>
+                                <td class="text-center" data-bind="text:ESTADO_NOMBRE"></td>
+
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _UsuarioVM.Grilla().Data().length==0 -->
+                            <tr>
+                                <td colspan="6">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="6">
+                                    <datagrid-pagination params='observableGrid:_UsuarioVM.Grilla'></datagrid-pagination>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!--MANTENIMIENTO-->
+    <div class="col-xs-12" id="divMantenimiento" style="display:none">
+
+        <div class="col-sm-6">
+            <div class="tabbable">
+                <ul class="nav nav-tabs" id="myTab">
+                    <li class="active">
+                        <a data-toggle="tab" href="#usuario">
+                            <i class="green ace-icon fa fa-user bigger-120"></i>
+                            Usuario
+                        </a>
+                    </li>
+
+                    <li>
+                        <a data-toggle="tab" href="#sucursales">
+                            <i class="green ace-icon fa fa-university bigger-120"></i>
+                            Sucursales
+                        </a>
+                    </li>
+
+                    <li>
+                        <a data-toggle="tab" href="#menu">
+                            <i class="green ace-icon fa fa-list bigger-120"></i>
+                            Opciones de Menu
+
+                        </a>
+
+                    </li>
+                    
+                    <li>
+                        <a data-toggle="tab" data-bind="click:_UsuarioVM.Cancelar">
+                            <i class="red ace-icon fa fa-arrow-left bigger-120"></i>
+                            Salir
+
+                        </a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <!--DATOS USUARIO-->
+                    <div id="usuario" class="tab-pane fade in active">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <form id="frmUsuario">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label>Usuario</label>
+                                                <input type="text" name="txtUsuario" class="form-control input-sm" data-bind="value:_UsuarioVM.Usuario().USUARIO,enable:_UsuarioVM.Usuario().ID_USUARIO()==''" maxlength="30" />
+                                            </div>
+                                            <div class="form-group" data-bind="visible:_UsuarioVM.Usuario().ID_USUARIO()==''">
+                                                <label>Contraseña</label>
+                                                <input type="password" name="txtContrasenia" class="form-control input-sm" data-bind="value:_UsuarioVM.Usuario().CONTRASENIA,enable:_UsuarioVM.Usuario().ID_USUARIO()==''" maxlength="20" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Rol</label>
+                                                <select name="ddlCargo"
+                                                        class="form-control"
+                                                        data-bind="options: _UsuarioVM.Roles, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO',optionsCaption: '--seleccione un rol--', value:_UsuarioVM.Usuario().ID_ROL"></select>
+
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Empleado</label>
+                                                <div class='input-group'>
+                                                    <select class="form-control" 
+                                                            name="ddlVendedor" 
+                                                            data-bind="options: _UsuarioVM.Empleados, optionsText: 'NOMBRES_COMPLETO', optionsValue: 'ID_PERSONA',value:_UsuarioVM.Usuario().ID_PERSONA,optionsCaption: '-- Seleccione un empleado --'"></select>
+                                                </div>
+                                                
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Activo</label>
+                                                <input type="checkbox" name="txtEstado" class="ace ace-checkbox-2" data-bind="checked:_UsuarioVM.Usuario().ESTADO()==1,click:_UsuarioVM.EstadoSelected" />
+                                                <span class="lbl"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <button class="btn btn-sm btn-success" title="Grabar" data-bind="click:_UsuarioVM.Guardar">
+                                    <i class="ace-icon fa fa-save bigger-120"></i> Guardar
+                                </button>
+                               
+
+                            </div>
+                        </div>
+                    </div>
+                    <!--SUCURSALES-->
+                    <div id="sucursales" class="tab-pane fade">
+                        
+                        <div class="form-group">
+                            <div class="datagrid">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>SUCURSAL</th>
+                                            <th>PRINCIPAL</th>
+                                            <th>ACTIVO</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!--ko if: _UsuarioVM.Sucursal().length>0 -->
+                                        <!--ko foreach:_UsuarioVM.Sucursal()-->
+                                        <tr>
+                                            <td class="text-left" data-bind="text:RAZON_SOCIAL"></td>
+                                            <td class="text-center">
+                                                <input type="checkbox" class="ace ace-checkbox-2" data-bind="checked:PRINCIPAL()&&ESTADO()==1,click:_UsuarioVM.SucursalPrincipalChecked,enable:ESTADO()==1" />
+                                                <span class="lbl"></span>
+                                            </td>
+                                            <td class="text-center">
+                                                <input type="checkbox" class="ace ace-checkbox-2" data-bind="checked:ESTADO()==1,click:_UsuarioVM.SucursalEstadoChecked" />
+                                                <span class="lbl"></span>
+                                            </td>
+                                        </tr>
+                                        <!-- /ko -->
+                                        <!-- /ko -->
+                                        <!-- ko if:  _UsuarioVM.Sucursal().length==0 -->
+                                        <tr>
+                                            <td colspan="3">No se encontraron registros</td>
+                                        </tr>
+                                        <!-- /ko -->
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="3"><div class="paginacion"></div></td>
+                                        </tr>
+                                    </tfoot>
+
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!--MENU-->
+                    <div id="menu" class="tab-pane fade">
+                        <!-- treeview-->
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="widget-box widget-color-blue2">
+                                    <div class="widget-header">
+                                        <div class="row">
+                                            <div class="col-sm-6">
+                                                <h4 class="widget-title lighter smaller">Elige las opciones de Menú</h4>
+                                            </div>
+                                            <div class="col-sm-6" style="text-align:right;margin-top:4px">
+                                                <select data-bind="options: _UsuarioVM.SucursalSelectedList, optionsText: 'RAZON_SOCIAL', optionsValue: 'ID_USUARIO_SUCURSAL', optionsCaption: '--seleccione una sucursal--',value:_UsuarioVM.SucursalSelected,event:{change:_UsuarioVM.SucursalListChange}"></select>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                    </div>
+
+                                    <div class="widget-body">
+                                        <div class="widget-main padding-8">
+                                            <ul id="treeMenu" class="tree tree-unselectable" role="tree">
+                                                <!--ko foreach:_UsuarioVM.Menu()-->
+                                                <li class="tree-branch" role="treeitem" aria-expanded="false">
+                                                    <div class="tree-branch-header">
+                                                        <span class="tree-branch-name">
+                                                            <i class="icon-folder ace-icon tree-plus"></i>
+                                                            <span class="tree-label" data-bind="text:NOMBRE"></span>
+                                                        </span>
+                                                    </div>
+                                                    <ul class="tree-branch-children hidden" role="group">
+                                                        <!--ko foreach:HIJOS()-->
+                                                        <li class="tree-item" role="treeitem" data-bind="css:{tree-selected:ESTADO()==1}">
+                                                            <span class="tree-item-name">
+                                                                <i class="icon-item ace-icon fa fa-times"></i>
+                                                                <span class="tree-label" data-bind="text:NOMBRE"></span>
+                                                            </span>
+                                                        </li>
+                                                        <!-- /ko -->
+                                                    </ul>
+                                                </li>
+                                                <!-- /ko -->
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+</div>
+@Scripts.Render("~/bundles/mantenimiento/js-usuario")
+
+

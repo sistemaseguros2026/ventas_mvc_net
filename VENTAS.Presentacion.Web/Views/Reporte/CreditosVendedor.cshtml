@@ -1,0 +1,113 @@
+﻿
+<div class="page-header">
+    <h1>Comisión de Vendedores</h1>
+</div>
+<div class="row" id="divReporte">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12" id="divBusqueda">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblBusqueda">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_ReporteVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        @*FECHA INIIO*@
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" id="txtFechaInicioFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width: 100px"/>
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        @*FECHA FIN*@
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" id="txtFechaFinFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width: 100px"/>
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                       
+                                        @*VENDEDOR*@
+                                        <select class="form-control" id="ddlVendedor"
+                                                data-bind="options: _ReporteVM.Vendedores, 
+                                                optionsText: 'NOMBRES_COMPLETO', 
+                                                optionsValue: 'ID_EMPLEADO_SUCURSAL',
+                                                
+                                                optionsCaption: 'Vendedor',
+                                                "></select>
+                                    </div>
+
+                                </div>
+                                <div class="col-xs-2">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_ReporteVM.ExcelTodo">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color:green"></i> Descargar Reporte
+                                        </button>
+                                       
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+                               
+                            </div>
+                        </caption>
+                        <thead>
+                        <tr>
+                            <th>VENDEDOR</th>
+                            <th>CLIENTE</th>
+                            <th>COMPROBANTE</th>
+                            <th>FECHA VENTA</th>
+                            <th>VENTA TOTAL</th>
+                            <th>NRO. DIAS CREDITO</th>
+                            <th>FECHA VENCIMIENTO</th>
+                            <th>DIAS VENCIDOS</th>
+                            <th>PAGO AMORTIZADO</th>
+                            <th>PAGO PENDIENTE</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _ReporteVM.Grilla().Data().length>0 -->
+                            <!--ko foreach:_ReporteVM.Grilla().Data()-->
+                            <tr>
+                                <td class="text-left" data-bind="text:NOMBRES_EMPLEADO"></td>
+                                <td class="text-left" data-bind="text:CLIENTE_NOMBRE"></td>
+                                <td class="text-center" data-bind="text:SERIE_COMPROBANTE+'-'+NUMERO_COMPROBANTE"></td>
+                                <td class="text-center" data-bind="text:FECHA_VENTA"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_VENTA)"></td>
+                                <td class="text-center" data-bind="text:DIAS_CREDITO"></td>
+                                <td class="text-center" data-bind="text:FECHA_PLAZO_CREDITO"></td>
+                                <td class="text-center" data-bind="text:DIAS_FUERA_CREDITO"></td>
+                                <td class="text-center" data-bind="text:formatoMilesDecimal(TOTAL_PAGADO)"></td>
+                                <td class="text-center" data-bind="text:formatoMilesDecimal(TOTAL_PAGO_PENDIENTE)"></td>
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _ReporteVM.Grilla().Data().length==0 -->
+                            <tr>
+                                <td colspan="10">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="10">
+                                    <datagrid-pagination params='observableGrid:_ReporteVM.Grilla'></datagrid-pagination>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+   
+</div>
+<script src="~/App_Js/Reportes/VentasCreditosVendedor.js"></script>
+

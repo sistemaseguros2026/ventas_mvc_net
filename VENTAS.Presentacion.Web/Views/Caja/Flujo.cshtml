@@ -1,0 +1,313 @@
+﻿<div class="page-header">
+    <h1>Flujo de Caja Diario</h1>
+</div>
+<div class="row" id="divFlujoCaja">
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblFlujoCaja">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-8">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_FlujoCajaVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        <input type="text" id="txtDescripcionFiltro" class="form-control input-large" placeholder="digite un algo a buscar" />
+                                        <select class="form-control" id="ddlTipoFlujoFiltro">
+                                            <option value="">--Tipo FLujo --</option>
+                                            <option value="1">Entrada a Caja</option>
+                                            <option value="2">Salida de Caja</option>
+                                        </select>
+                                        <select class="form-control" id="ddlTipoOperacionFiltro" style="max-width: 150px" data-bind="options: _FlujoCajaVM.TipoOperacionFiltro, optionsText: 'DESCRIPCION', optionsValue: 'ID_TIPO_OPERACION', optionsCaption: '--Tipo Operacion--'"></select>
+                                        <div class='input-group date' style="max-width: 130px">
+                                            <input type="text" class="form-control" id="txtFechaCajaFiltro" placeholder="dd/mm/yyyy" maxlength="10" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-xs-4">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-success" title="Nuevo" data-bind="click:_FlujoCajaVM.Nuevo">
+                                            <i class="ace-icon fa fa-plus bigger-120"></i>
+                                        </button>
+                                        <button class="btn btn-white btn-default" title="Descargar a Excel" data-bind="click:_FlujoCajaVM.Excel">
+                                            <i class="ace-icon fa fa-file-excel-o bigger-120" style="color: green"></i>
+                                        </button>
+
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                    <div class="datagrid-caja">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th class="titulo" colspan="4">FLUJO CAJA EFECTIVO</th>
+                                                </tr>
+                                                <tr>
+                                                    <th class="ingreso">VENTAS</th>
+                                                    <th class="ingreso">AMORTIZACIÓN</th>
+                                                    <th class="egreso">EGRESO</th>
+                                                    <th class="total">TOTAL EFECTIVO</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().VENTAS_CONTADO_EFECTIVO"></td>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().AMORTIZACION_CONTADO_EFECTIVO"></td>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().TOTAL_SALIDA"></td>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().TOTAL_EFECTIVO"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                    <div class="datagrid-caja">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th class="titulo" colspan="4">FLUJO CAJA GENERAL AL CONTADO (pagos en efectivo, depósitos y otros)</th>
+                                                </tr>
+                                                <tr>
+                                                    <th class="ingreso">VENTAS</th>
+                                                    <th class="ingreso">AMORTIZACIÓN</th>
+                                                    <th class="egreso">EGRESO</th>
+                                                    <th class="total">TOTAL CONTADO</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().TOTAL_VENTA_CONTADO"></td>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().TOTAL_AMORTIZACION"></td>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().TOTAL_SALIDA"></td>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().TOTAL_CONTADO"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                    <div class="datagrid-caja">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th class="titulo" colspan="3">VENTAS EN GENERAL</th>
+                                                </tr>
+                                                <tr>
+                                                    <th class="ingreso">VENTAS CONTADO</th>
+                                                    <th class="ingreso">VENTAS CRÉDITO</th>
+                                                    <th class="total">TOTAL VENTAS</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().VENTAS_CONTADO"></td>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().VENTAS_CREDITO"></td>
+                                                    <td data-bind="text:_FlujoCajaVM.FlujoCajaTotales().VENTAS_TOTAL"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </caption>
+                        <thead>
+                            @*<tr>
+                                    <th colspan="2" style="background-color: #ecf2f7"></th>
+                                    <th colspan="2" style="background-color:#ecf2f7;border-width:0px;">
+                                        <input type="text" class="form-control" disabled="disabled"
+                                               data-bind="value:_FlujoCajaVM.FlujoCajaTotales().TOTAL_ENTRADA_EFECTIVO"
+                                               style="background-color: #fcf8e3 !important;
+                                                      text-align: right;
+                                                      font-weight: bold;
+                                                      color: #3175b0 !important;
+                                                      font-size: 14px;
+                                                      border-color: #3175b0;
+                                                      max-width:200px;
+                                                      float:right">
+                                    </th>
+                                    <th style="background-color:#ecf2f7;border-width:0px;">
+                                        <input type="text" class="form-control" disabled="disabled"
+                                              data-bind="value:_FlujoCajaVM.FlujoCajaTotales().TOTAL"
+                                               style="background-color: #fcf8e3 !important;
+                                                      text-align: right;
+                                                      font-weight: bold;
+                                                      color: #7b9e6c !important;
+                                                      font-size: 14px;
+                                                      border-color: #7b9e6c;
+                                                      max-width:150px;
+                                                      float:right">
+                                    </th>
+                                    <th style="background-color:#ecf2f7;border-width:0px;">
+                                        <input type="text" class="form-control" disabled="disabled"
+                                               data-bind="value:_FlujoCajaVM.FlujoCajaTotales().TOTAL_ENTRADA"
+                                               style="background-color: #fcf8e3 !important;
+                                                      text-align: right;
+                                                      font-weight: bold;
+                                                      color: #3175b0 !important;
+                                                      font-size: 14px;
+                                                      border-color: #3175b0;
+                                                      max-width:130px;
+                                                      float:right">
+                                    </th>
+                                    <th style="background-color:#ecf2f7;border-width:0px;">
+
+                                        <input type="text" class="form-control" disabled="disabled"
+                                               data-bind="value:_FlujoCajaVM.FlujoCajaTotales().TOTAL_SALIDA"
+                                               style="background-color: #fcf8e3 !important;
+                                                      text-align: right;
+                                                      font-weight: bold;
+                                                      color: #ab4842 !important;
+                                                      font-size: 14px;
+                                                      border-color: #ab4842;
+                                                      max-width:130px;
+                                                      float:right">
+                                    </th>
+                                </tr>*@
+                            <tr>
+                                <th></th>
+                                <th>TIPO</th>
+                                <th>TIPO OPERACION</th>
+                                <th>FECHA</th>
+                                <th>DESCRIPCION</th>
+                                <th>MONTO INGRESO</th>
+                                <th>MONTO SALIDA</th>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <!--ko if: _FlujoCajaVM.Grilla().Data().length>0 -->
+                            <!--ko foreach:_FlujoCajaVM.Grilla().Data()-->
+                            <tr>
+                                <td>
+                                    <div class="hidden-sm hidden-xs action-buttons" data-bind="visible:VerBotones(ID_TIPO_OPERACION)">
+                                        <a class="green" data-bind="click:_FlujoCajaVM.Editar" title="Editar">
+                                            <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                        </a>
+
+                                        <a class="red" data-bind="click:_FlujoCajaVM.Eliminar" title="Eliminar">
+                                            <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                        </a>
+                                    </div>
+                                    <div class="hidden-md hidden-lg" data-bind="visible:VerBotones(ID_TIPO_OPERACION)">
+                                        <div class="inline pos-rel">
+                                            <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                            </button>
+
+                                            <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                                <li>
+
+                                                    <a class="green" data-bind="click:_FlujoCajaVM.Editar" title="Editar">
+                                                        <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                    </a>
+
+                                                </li>
+
+                                                <li>
+                                                    <a class="red" data-bind="click:_FlujoCajaVM.Eliminar" title="Eliminar">
+                                                        <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center" data-bind="text:ID_TIPO_FLUJO_DESC"></td>
+                                <td class="text-left" data-bind="text:ID_TIPO_OPERACION_DESC"></td>
+                                <td class="text-center" data-bind="text:FECHA_CAJA"></td>
+                                <td class="text-left" data-bind="text:DESCRIPCION"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(MONTO_ENTRADA)"></td>
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(MONTO_SALIDA)"></td>
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if:  _FlujoCajaVM.Grilla().Data().length==0 -->
+                            <tr>
+                                <td colspan="7">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="7">
+                                    <datagrid-pagination params='observableGrid:_FlujoCajaVM.Grilla'></datagrid-pagination>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!--MODAL-->
+    <div id="divFlujoCajaModal">
+        <div class="row">
+            <form id="frmFlujoCaja">
+                <div class="form-group">
+                    <div class="col-xs-6">
+                        <label>Tipo Flujo</label>
+                        <select class="form-control" id="ddlTipoFlujo" name="ddlTipoFlujo" data-bind="value:_FlujoCajaVM.FlujoCaja().ID_TIPO_FLUJO">
+                            <option value="1">Ingreso a Caja</option>
+                            <option value="2">Salida de Caja</option>
+                        </select>
+                    </div>
+                    <div class="col-xs-6">
+                        <label>Fecha</label>
+                        <div class='input-group date'>
+                            <input type="text" class="form-control" id="txtFechaCaja" name="txtFechaCaja" data-bind="value:_FlujoCajaVM.FlujoCaja().FECHA_CAJA" placeholder="dd/mm/yyyy" maxlength="10" />
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-xs-12">
+                        <label>Tipo Operación</label>
+                        <select class="form-control" id="ddlTipoOperacion" name="ddlTipoOperacion" data-bind="options: _FlujoCajaVM.TipoOperacion, optionsText: 'DESCRIPCION', optionsValue: 'ID_TIPO_OPERACION', optionsCaption: '--Seleccione--',value:_FlujoCajaVM.FlujoCaja().ID_TIPO_OPERACION"></select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <div class="col-xs-12">
+                        <label>Descripción</label>
+                        <input type="text" class="form-control input-sm" name="txtDescripcion" data-bind="value:_FlujoCajaVM.FlujoCaja().DESCRIPCION" maxlength="250" />
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <div class="col-xs-6">
+                        <label>Monto S/.</label>
+                        <input type="text" class="form-control input-sm" id="txtMontoEntrada" name="txtMontoEntrada" data-bind="value:_FlujoCajaVM.FlujoCaja().MONTO_ENTRADA,visible:_FlujoCajaVM.FlujoCaja().ID_TIPO_FLUJO()==1" maxlength="18" />
+                        <input type="text" class="form-control input-sm" id="txtMontoSalida" name="txtMontoSalida" data-bind="value:_FlujoCajaVM.FlujoCaja().MONTO_SALIDA,visible:_FlujoCajaVM.FlujoCaja().ID_TIPO_FLUJO()==2" maxlength="18" />
+                    </div>
+                </div>
+            </form>
+        </div>
+
+
+    </div>
+
+</div>
+@Scripts.Render("~/bundles/caja/js-flujoCaja")

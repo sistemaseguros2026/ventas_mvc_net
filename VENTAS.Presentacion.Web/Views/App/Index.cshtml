@@ -1,0 +1,244 @@
+﻿@using VENTAS.Presentacion.Web.Helper
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var menus = HelperSession.UsuarioLogin.Menu.Select(x => x.ID_MENU).ToList();
+}
+@*<link href="~/Content/sbAdmin/sb-admin-2.css" rel="stylesheet" />*@
+<div class="row">
+    <div class="col-xs-12">
+        <div class="row">
+            <!--VENTAS-->
+            <!--<div class="col-lg-3 col-md-6">-->
+            @if (menus.Contains("000401"))
+            {
+                <!--<div class="panel panel-green" style="border-color: #5cb85c;">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <i class="fa fa-cart-plus fa-5x"></i>
+                    </div>
+                    <div class="col-xs-9 text-right">
+                        <div class="huge">Ventas</div>
+                    </div>
+                </div>
+            </div>
+            <a href="#" aria-valuetext="/Ventas/Venta/Venta" class="acceso-directo">
+                <div class="panel-footer">
+                    <span class="pull-left">Ir a ventas</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>-->
+                <div class="col-sm-6 col-md-4">
+                    <div class="modern-card green">
+                        <div class="modern-card-icon">
+                            <i class="fa fa-cart-plus"></i>
+                        </div>
+                        <h3>Ventas</h3>
+                        <p>Ir a ventas</p>
+                        <a href="#" aria-valuetext="/Ventas/Venta/Venta" class="modern-card-link acceso-directo">
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            }
+            <!--</div>-->
+            <!--STOCK-->
+            <!--<div class="col-lg-3 col-md-6">-->
+            <div class="col-sm-6 col-md-4">
+                @if (menus.Contains("000204"))
+                {
+                    <!--<div class="panel panel-primary">
+                <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <i class="fa fa-object-group fa-5x"></i>
+                        </div>
+                        <div class="col-xs-9 text-right">
+                            <div class="huge">Stock</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" aria-valuetext="/Almacen/Articulo/Stock" class="acceso-directo">
+                    <div class="panel-footer">
+                        <span class="pull-left">Ir a stock de articulos</span>
+                        <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                        <div class="clearfix"></div>
+                    </div>
+                </a>
+            </div>-->
+                    <div class="modern-card blue">
+                        <div class="modern-card-icon">
+                            <i class="fa fa-object-group"></i>
+                        </div>
+                        <h3>Stock</h3>
+                        <p>Ir a stock de artículos</p>
+                        <a href="#" aria-valuetext="/Almacen/Articulo/Stock" class="modern-card-link acceso-directo">
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                }
+            </div>
+            <!--COMPRAS-->
+            <!--<div class="col-lg-3 col-md-6">-->
+            <div class="col-sm-6 col-md-4">
+                @if (menus.Contains("000301"))
+                {
+                    <!--<div class="panel panel-yellow">
+                <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <i class="fa fa-money fa-5x"></i>
+                        </div>
+                        <div class="col-xs-9 text-right">
+                            <div class="huge">Compras</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" aria-valuetext="/Compras/Ingreso/Index" class="acceso-directo">
+                    <div class="panel-footer">
+                        <span class="pull-left">Ir a ingreso de compras</span>
+                        <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                        <div class="clearfix"></div>
+                    </div>
+                </a>
+            </div>-->
+                    <div class="modern-card orange">
+                        <div class="modern-card-icon">
+                            <i class="fa fa-money"></i>
+                        </div>
+                        <h3>Compras</h3>
+                        <p>Ir a ingreso de compras</p>
+                        <a href="#" aria-valuetext="/Compras/Ingreso/Index" class="modern-card-link acceso-directo">
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                }
+            </div>
+            <!--CAJA-->
+            <!--<div class="col-lg-3 col-md-6">-->
+            <div class="col-sm-6 col-md-4">
+                @if (menus.Contains("000501"))
+                {
+                    <!--<div class="panel panel-success">
+                <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <i class="fa fa-calculator fa-5x"></i>
+                        </div>
+                        <div class="col-xs-9 text-right">
+                            <div class="huge">Caja</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" aria-valuetext="/Caja/Flujo/Index" class="acceso-directo">
+                    <div class="panel-footer">
+                        <span class="pull-left">Ir a flujo de caja</span>
+                        <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                        <div class="clearfix"></div>
+                    </div>
+                </a>
+            </div>-->
+                    <div class="modern-card green">
+                        <div class="modern-card-icon">
+                            <i class="fa fa-calculator"></i>
+                        </div>
+                        <h3>Caja</h3>
+                        <p>Ir a flujo de caja</p>
+                        <a href="#" aria-valuetext="/Caja/Flujo/Index" class="modern-card-link acceso-directo">
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                }
+            </div>
+            <!--SALIDA-->
+            <!--<div class="col-lg-3 col-md-6">-->
+            <div class="col-sm-6 col-md-4">
+                @if (menus.Contains("000206"))
+                {
+                    <!--<div class="panel panel-salida">
+                <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <i class="fa fa-sign-out fa-5x"></i>
+                        </div>
+                        <div class="col-xs-9 text-right">
+                            <div class="huge">Salida</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" aria-valuetext="/Almacen/Salida/Salida" class="acceso-directo">
+                    <div class="panel-footer">
+                        <span class="pull-left">Ir a salida de almacén</span>
+                        <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                        <div class="clearfix"></div>
+                    </div>
+                </a>
+            </div>-->
+                    <div class="modern-card yellow">
+                        <div class="modern-card-icon">
+                            <i class="fa fa-sign-out"></i>
+                        </div>
+                        <h3>Salida</h3>
+                        <p>Ir a salida de almacén</p>
+                        <a href="#" aria-valuetext="/Almacen/Salida/Salida" class="modern-card-link acceso-directo">
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                }
+            </div>
+            <!--INGRESP-->
+            <!--<div class="col-lg-3 col-md-6">-->
+            <div class="col-sm-6 col-md-4">
+                @if (menus.Contains("000205"))
+                {
+                    <!--<div class="panel panel-success">
+                <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <i class="fa fa-sign-in fa-5x"></i>
+                        </div>
+                        <div class="col-xs-9 text-right">
+                            <div class="huge">Ingreso</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" aria-valuetext="/Almacen/Ingreso/Ingreso" class="acceso-directo">
+                    <div class="panel-footer">
+                        <span class="pull-left">Ir a ingreso a almacén</span>
+                        <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                        <div class="clearfix"></div>
+                    </div>
+                </a>
+            </div>-->
+                    <div class="modern-card green">
+                        <div class="modern-card-icon">
+                            <i class="fa fa-sign-in"></i>
+                        </div>
+                        <h3>Ingreso</h3>
+                        <p>Ir a ingreso a almacén</p>
+                        <a href="#" aria-valuetext="/Almacen/Ingreso/Ingreso" class="modern-card-link acceso-directo">
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+        
+    </div>
+
+</div>
+<script>
+
+    $("a.acceso-directo").click(function (e) {
+        e.preventDefault();
+        CONF.PARAMETROS.MENU_OPCION_ACTUAL = $(this).attr("aria-valuetext");
+        AjaxRequestView({
+            url: CONF.PARAMETROS.MENU_OPCION_ACTUAL,
+            success: function (response) {
+                $("#bodyContent").html(response);
+            }
+        });
+    });
+</script>

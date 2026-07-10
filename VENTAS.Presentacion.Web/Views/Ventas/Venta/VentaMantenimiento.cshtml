@@ -1,0 +1,373 @@
+﻿<div class="row">
+    <div class="col-sm-6">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="widget-box">
+                    <div class="widget-header widget-header-small">
+                        <div class="widget-title smaller">
+                            <div class="form-horizontal">
+                                <span>Datos de Venta</span>
+                                <div style="position: relative; float: right;right: 1px">
+                                    <a class="btn btn-success btn-minier" title="Nueva Venta" data-bind="click:_VentaVM.LimpiarDatos">
+                                        <i class="ace-icon fa fa-cart-plus bigger-180"></i>
+                                    </a>
+                                </div>
+                                <div class="nav-search minimized" style="position: relative; float: right; right: 10px;top:2px">
+                                    <form class="form-search">
+                                        <span class="input-icon">
+                                            <input type="text" id="txtPedidoBuscar" autocomplete="off" class="input-small nav-search-input" placeholder="Buscar por N° Pedido ...">
+                                            <i class="ace-icon fa fa-search nav-search-icon"></i>
+                                        </span>
+                                    </form>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+                    <div class="widget-body">
+                        <div class="widget-main">
+                            <form id="frmVenta">
+                                <!--1RA FILA-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>N° Pedido de Venta</label>
+                                        <input type="text" class="form-control" data-bind="value:_VentaVM.Pedido().NUMERO_PEDIDO" disabled="disabled" placeholder="autogenerado" />
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Fecha</label>
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" disabled />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        @*<label id="txtFechaVenta-error" class="error help-block" for="txtFechaVenta" style="display: none; color: #a94442"></label>*@
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Tipo de Venta</label>
+                                        <select class="form-control" name="ddlTipoVenta"
+                                                data-bind="options: _VentaVM.TipoVenta,
+                                                                   optionsText: 'TEXTO_ENUMERADO',
+                                                                   optionsValue: 'VALOR_ENUMERADO',
+                                                                   value:_VentaVM.Pedido().ID_TIPO_VENTA,
+                                                                   event:{change:_VentaVM.TipoVentaChange}"></select>
+                                    </div>
+                                </div>
+
+                                <hr style="border-top-color: #7aa1b4;" />
+                                <!--3RA FILA-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>Sub Total:</label>
+                                        <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_VentaVM.SubTotal())" style="background-color: #fcf8e3 !important; text-align: right; font-weight: bold;color:#ab4842 !important; font-size: 18px;border-color:#ab4842" />
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label data-bind="text:'IGV '+CONF.PARAMETROS.USUARIO_SUCURSAL_SELECTED.IMPUESTO+'%'"></label>
+                                        <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_VentaVM.Impuesto())" style="background-color: #fcf8e3 !important; text-align: right; font-weight: bold;color:#ab4842 !important;font-size: 18px;border-color:#ab4842" />
+                                    </div>
+                                    @*<div class="col-sm-3">
+                                            <label>Descuento S/.</label>
+                                            <input type="text" class="form-control" disabled="disabled" data-bind="value:_VentaVM.Descuento" style="background-color: #f2dede !important; text-align: right; font-weight: bold;color:#a94442 !important;font-size: 18px;border-color:#a94442" />
+                                        </div>*@
+                                    <div class="col-sm-4">
+                                        <label>Total Pagar S/.</label>
+                                        <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_VentaVM.TotalPagar())" style="background-color: #edf3ea !important; text-align: right; font-weight: bold;color:#7b9e6c !important; font-size: 20px;border-color: #87b87f" />
+                                    </div>
+                                </div>
+
+                                <hr style="border-top-color: #7aa1b4;" />
+                                <!--5TA FILA-->
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <button class="btn btn-sm btn-success" title="Generar Venta" data-bind="click:_VentaVM.GenerarVenta,visible:_VentaVM.MODO_EDICION">
+                                            <i class="ace-icon fa fa-save bigger-120"></i> Generar Venta
+                                        </button>
+                                        <button class="btn btn-sm btn-yellow" title="Registrar Pedido" data-bind="click:_VentaVM.RegistrarPedido,visible:_VentaVM.MODO_EDICION">
+                                            <i class="ace-icon fa fa-shopping-bag bigger-120"></i> Registrar Pedido
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" title="Salir" data-bind="click:_VentaVM.Cancelar">
+                                            <i class="ace-icon fa fa-window-close-o bigger-120"></i> Salir
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-sm-6">
+        <!--AGREGAR ARTICULOS -->
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="widget-box">
+                    <div class="widget-header widget-header-small">
+                        <div class="widget-title smaller">Articulos</div>
+                    </div>
+                    <div class="widget-body">
+                        <div class="widget-main">
+                            <div class="datagrid">
+                                <table>
+                                    <caption>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="form-inline">
+                                                    <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_VentaVM.BuscarArticulos">
+                                                        <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                                    </button>
+                                                    <input type="text" id="txtArticuloNombre" class="form-control input-large" placeholder="digite un algo a buscar" />
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </caption>
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>NOMBRE</th>
+                                            <th>CODIGO</th>
+                                            @*<th>DESCRIPCION</th>*@
+                                            <th>STOCK</th>
+                                            <th>VENTA x MAYOR S/.</th>
+                                            <th>VENTA x MENOR S/.</th>
+                                            <th>VENTA a CREDITO S/.</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!--ko if: _VentaVM.ArticulosBusqueda().Data().length>0 -->
+                                        <!--ko foreach:_VentaVM.ArticulosBusqueda().Data()-->
+                                        <tr>
+                                            <td style="width: 80px">
+                                                <div class="hidden-sm hidden-xs action-buttons">
+                                                    <!--ko if: STOCK_TOTAL>0 -->
+                                                    <button class="btn btn-xs btn-success" data-bind="click:_VentaVM.AgregarArticulo" title="Agregar Articulo">
+                                                        <i class="ace-icon fa fa-plus bigger-120"></i>
+                                                    </button>
+                                                    <button class="btn btn-xs btn-danger" data-bind="click:_VentaVM.AgregarObsequio" title="Agregar Obsequio">
+                                                        <i class="ace-icon fa fa-gift bigger-120"></i>
+                                                    </button>
+                                                    @*<a class="green" data-bind="click:_VentaVM.AgregarArticulo" title="Agregar Articulo">
+                                                            <i class="ace-icon fa fa-plus bigger-130"></i>
+                                                        </a>
+                                                        <a class="red" data-bind="click:_VentaVM.AgregarObsequio" title="Agregar Obsequio">
+                                                            <i class="ace-icon fa fa-gift bigger-130"></i>
+                                                        </a>*@
+                                                    <!-- /ko -->
+                                                    <!--ko if: STOCK_TOTAL<=0 -->
+                                                    <a class="red" title="Articulo no disponible">
+                                                        <i class="ace-icon fa fa-ban bigger-130"></i>
+                                                    </a>
+                                                    <!-- /ko -->
+                                                </div>
+                                                <div class="hidden-md hidden-lg">
+                                                    <div class="inline pos-rel">
+                                                        <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                            <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                                        </button>
+
+                                                        <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+                                                            <!--ko if: STOCK_TOTAL>0 -->
+                                                            <li>
+                                                                <button class="btn btn-xs btn-success" data-bind="click:_VentaVM.AgregarArticulo" title="Agregar Articulo">
+                                                                    <i class="ace-icon fa fa-plus bigger-120"></i>
+                                                                </button>
+
+                                                            </li>
+                                                            <li>
+                                                                <button class="btn btn-xs btn-danger" data-bind="click:_VentaVM.AgregarObsequio" title="Agregar Obsequio">
+                                                                    <i class="ace-icon fa fa-gift bigger-120"></i>
+                                                                </button>
+                                                            </li>
+                                                            <!-- /ko -->
+                                                            <!--ko if: STOCK_TOTAL<=0 -->
+                                                            <li>
+                                                                <a class="red" title="Articulo no disponible">
+                                                                    <i class="ace-icon fa fa-ban bigger-130"></i>
+                                                                </a>
+                                                            </li>
+                                                            <!-- /ko -->
+                                                        </ul>
+                                                    </div>
+                                                </div>
+
+                                            </td>
+                                            <td class="text-left" data-bind="text:NOMBRE"></td>
+                                            <td class="text-left" data-bind="text:CODIGO"></td>
+                                            @*<td class="text-left" data-bind="text:DESCRIPCION"></td>*@
+                                            <td class="text-right" data-bind="text:formatoMilesEntero(STOCK_TOTAL)" style="font-size: 16px;font-weight: bold"></td>
+                                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_DISTRIBUIDOR)" style="color: red; font-size: 16px;font-weight: bold"></td>
+                                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_PUBLICO)" style="color: #7b9e6c; font-size: 16px;font-weight: bold"></td>
+                                            <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_CREDITO)" style="color: #7b9e6c; font-size: 16px;font-weight: bold"></td>
+
+                                        </tr>
+                                        <!-- /ko -->
+                                        <!-- /ko -->
+                                        <!-- ko if:  _VentaVM.ArticulosBusqueda().Data().length==0 -->
+                                        <tr>
+                                            <td colspan="7">No se encontraron registros</td>
+                                        </tr>
+                                        <!-- /ko -->
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="7">
+                                                <datagrid-pagination params='observableGrid:_VentaVM.ArticulosBusqueda'></datagrid-pagination>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="space"></div>
+<div class="row">
+    <div class="col-xs-12">
+        <!--ARTICULOS AGREGADOS-->
+        <div class="datagrid">
+            <table id="tblArticulosAgregados">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>CODIGO</th>
+                        <th>ARTICULO</th>
+                        <th>DETALLE</th>
+                        <th>CANTIDAD</th>
+                        <th>PRECIO UNITARIO S/.</th>
+                        @*<th>DESCUENTO TOTAL S/.</th>*@
+                        <th>TOTAL S/.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!--ko if: _VentaVM.PedidoDetalle().length>0 -->
+                    <!--ko foreach:_VentaVM.PedidoDetalle()-->
+                    <tr>
+                        <td style="width: 62px">
+                            <div class="hidden-sm hidden-xs action-buttons">
+                                <!--ko if: CODIGO_TRIBUTO_IGV==CONF.CONSTANTE.CODIGO_TRIBUTO_IGV.GRATUITO-->
+                                <span class="blue fa fa-gift" title="obsequio"></span>
+                                <!--/ko-->
+                                @*<a class="red" data-bind="click:_VentaVM.EliminarArticulo" title="Eliminar">
+                                        <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                    </a>*@
+                                <button class="btn btn-xs btn-danger" data-bind="click:_VentaVM.EliminarArticulo" title="Eliminar">
+                                    <i class="ace-icon fa fa-trash bigger-120"></i>
+                                </button>
+                            </div>
+                            <div class="hidden-md hidden-lg">
+                                <div class="inline pos-rel">
+                                    <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                        <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                    </button>
+
+                                    <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                        <li>
+                                            <!--ko if: CODIGO_TRIBUTO_IGV==CONF.CONSTANTE.CODIGO_TRIBUTO_IGV.GRATUITO-->
+                                            <span class="blue fa fa-gift" title="obsequio"></span>
+                                            <!--/ko-->
+                                            <button class="btn btn-xs btn-danger" data-bind="click:_VentaVM.EliminarArticulo" title="Eliminar">
+                                                <i class="ace-icon fa fa-trash bigger-120"></i>
+                                            </button>
+
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center" data-bind="text:CODIGO"></td>
+                        <td class="text-left" data-bind="text:NOMBRE" style="width:20% !important"></td>
+                        <td class="text-left" style="width:50% !important">
+                            <div>
+                                <input type="text" class="form-control input-sm" name="DETALLE" style="text-align: left" data-bind="value: DETALLE" maxlength="300" />
+                            </div>
+
+                        </td>
+                        <td class="text-right">
+                            <div>
+                                <input type="text" class="form-control input-sm" name="CANTIDAD" style="text-align: right" data-bind="value: CANTIDAD" maxlength="10" />
+                            </div>
+
+                        </td>
+
+                        <td class="text-right">
+                            <div>
+                                <!--ko if: (CONF.PARAMETROS.USUARIO_LOGIN.ID_ROL!=CONF.CONSTANTE.ID_ROL.VENDEDOR && CONF.PARAMETROS.USUARIO_LOGIN.ID_ROL!=CONF.CONSTANTE.ID_ROL.JEFE_VENTAS)-->
+                                <!--ko if: CODIGO_TRIBUTO_IGV!=CONF.CONSTANTE.CODIGO_TRIBUTO_IGV.GRATUITO-->
+                                <input type="text" class="form-control input-sm" name="PRECIO_VENTA" style="text-align: right" data-bind="value: PRECIO_VENTA" maxlength="18" />
+                                <!--/ko-->
+                                <!--ko if: CODIGO_TRIBUTO_IGV==CONF.CONSTANTE.CODIGO_TRIBUTO_IGV.GRATUITO-->
+                                <span data-bind="text: PRECIO_VENTA" style="font-size:14px"></span>
+                                <!--/ko-->
+                                <!--/ko-->
+
+                                <!--ko if: (CONF.PARAMETROS.USUARIO_LOGIN.ID_ROL==CONF.CONSTANTE.ID_ROL.VENDEDOR || CONF.PARAMETROS.USUARIO_LOGIN.ID_ROL==CONF.CONSTANTE.ID_ROL.JEFE_VENTAS)-->
+                                <span data-bind="text: PRECIO_VENTA" style="font-size: 14px"></span>
+                                <!--/ko-->
+                            </div>
+
+                        </td>
+
+
+
+                        <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_PRECIO_VENTA())" style="font-size:14px;color:#ff004b"></td>
+
+                    </tr>
+                    <!-- /ko -->
+                    <!-- /ko -->
+                    <!-- ko if: _VentaVM.PedidoDetalle().length==0 -->
+                    <tr>
+                        <td colspan="8">No se encontraron registros</td>
+                    </tr>
+                    <!-- /ko -->
+                </tbody>
+                <tfoot class="paginacion2">
+                    <tr>
+                        <td colspan="8">
+                            <div>
+                                <span data-bind="text:_VentaVM.PedidoDetalle().length+' articulos'"></span>
+                            </div>
+                        </td>
+
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+<script>
+    $(document).ready(function () {
+        //ko.cleanNode(document.getElementById("divVentaMantenimiento"));
+        ko.applyBindings(_VentaVM, document.getElementById("divVentaMantenimiento"));
+
+        $(".date").datetimepicker({
+            format: 'DD/MM/YYYY',
+            locale: 'es'
+
+        });
+
+        $("#txtArticuloNombre").on("keypress", function (event) {
+            var key = event.keyCode || event.which;
+            if (key == 13) {
+                _VentaVM.BuscarArticulos();
+            }
+        });
+    });
+</script>

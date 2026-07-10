@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="es-pe">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta charset="utf-8" />
+    <meta name="description" content="overview &amp; stats" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+
+    <title>Sistemas de Venta</title>
+    <link rel="icon" type="image/png" href="@Url.Content("~/Images/favicon.ico")"/>
+
+    @Styles.Render("~/Content/css-layout")
+    @Styles.Render("~/Content/css-jquery-ui")
+    <link href="~/Content/ace-rtl.min.css" rel="stylesheet" />
+    <link href="~/Content/ace.min.css" rel="stylesheet" />
+
+    @Scripts.Render("~/bundles/js-jquery")
+
+    <script src="~/Scripts/ace-elements.min.js"></script>
+    <script src="~/Scripts/ace-extra.min.js"></script>
+    <script src="~/Scripts/ace.min.js"></script>
+    @*<script src="~/Scripts/knockout-3.4.2.js"></script>
+        <script src="~/Scripts/knockout.mapping-latest.js"></script>*@
+    @Scripts.Render("~/bundles/js-knockout")
+    @*<script src="~/App_Js/HelperModal.js"></script>
+        <script src="~/App_Js/FileManager.js"></script>
+        <script src="~/App_Js/HelperKnockout.js"></script>*@
+    @Scripts.Render("~/bundles/js-layout-helper")
+    @Scripts.Render("~/bundles/js-layout")
+    <script>
+
+        CONF.PARAMETROS.APPLICATION_PATH = "@(Request.ApplicationPath == "/" ? "" : Request.ApplicationPath)";
+        CONF.PARAMETROS.ENCRIPTACION = @(System.Web.Configuration.WebConfigurationManager.AppSettings["WebAplication.Encrypt"] == "true" ? 1 : 0);
+        CONF.PARAMETROS.ENCRIPTACION_KEY = "@System.Web.Configuration.WebConfigurationManager.AppSettings["WebAplication.Encrypt.Key"]";
+        CONF.PARAMETROS.FACTURADOR_SUNAT_PATH = "@System.Web.Configuration.WebConfigurationManager.AppSettings["Sunat.Host"]";
+        var divProgressOverlay = document.getElementById("progressOverlay");
+        var divProgressMessage = document.getElementById("progressMessage");
+        $(function() {
+            if (divProgressOverlay == null) {
+                divProgressOverlay = document.createElement("div");
+                divProgressOverlay.id = "progressOverlay";
+                divProgressOverlay.className = "progressOverlay";
+                document.body.appendChild(divProgressOverlay);
+
+                divProgressMessage = document.createElement("div");
+                divProgressMessage.id = "progressMessage";
+                divProgressMessage.innerHTML = "Procesando...";
+                divProgressMessage.className = "progressMessage";
+                document.body.appendChild(divProgressMessage);
+            }
+
+            //Bloquear("Cargando...");
+            var options = {
+                SessionOut: { StatusCode: 590, RedirectUrl: '/App/LogOut' }
+            };
+            AjaxGlobalHandler.Initiate(options);
+
+        });
+
+        function Bloquear(message, classIcon) {
+
+            if (divProgressOverlay != null) {
+                if (divProgressOverlay.style.display == "none" || divProgressOverlay.style.display == undefined || divProgressOverlay.style.display == "") {
+
+                    divProgressOverlay.style.display = "block";
+                    divProgressMessage.style.display = "block";
+
+                    var messageHtml = message == undefined || message == null ? "Procesando..." : message;
+                    if (classIcon != null && classIcon != "") {
+                        divProgressMessage.innerHTML = "<span class='" + classIcon + "'></span>&nbsp;&nbsp;" + messageHtml;
+                    } else {
+                        divProgressMessage.innerHTML = messageHtml;
+                    }
+                    var pTop = (document.body.offsetHeight / 2 - divProgressMessage.offsetHeight / 2);
+                    var pLeft = (document.body.offsetWidth / 2 - divProgressMessage.offsetWidth / 2);
+                    var pTopPecent = ((pTop * 100) / document.body.offsetHeight);
+                    var pLeftPecent = ((pLeft * 100) / document.body.offsetWidth);
+
+                    divProgressMessage.style.top = pTopPecent + "%";
+                    divProgressMessage.style.left = pLeftPecent + "%";
+                }
+            }
+        }
+
+
+    </script>
+</head>
+<body class="no-skin">
+    <!--HEADER-->
+    <div id="navbar" class="navbar navbar-default          ace-save-state" style="background-color:#fff112">
+        <div class="navbar-container ace-save-state" id="navbar-container">
+            <button type="button" class="navbar-toggle menu-toggler pull-left" id="menu-toggler" data-target="#sidebar">
+                <span class="sr-only">Toggle sidebar</span>
+
+                <span class="icon-bar"></span>
+
+                <span class="icon-bar"></span>
+
+                <span class="icon-bar"></span>
+            </button>
+
+            <div class="navbar-header pull-left">
+                <a href="index.html" class="navbar-brand" >
+                    <small style="color:#054090">
+                        <i class="fa fa-bar-chart"></i>
+                        Sistemas de Ventas - Viliang Mart S.A.C.
+                    </small>
+                </a>
+            </div>
+
+            <div class="navbar-buttons navbar-header pull-right" role="navigation">
+                <ul class="nav ace-nav">
+                    <!--SUCURSALES-->
+                    <li class="grey dropdown-modal open" id="menuUsuarioSucursal">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#" aria-expanded="true">
+                            <i class="ace-icon fa fa-tasks"></i><span id="spanNombreSucursal" data-bind="text:_MenuSucursalVM.usuario_sucursal_selected().RAZON_SOCIAL"></span>
+                            <span class="badge badge-grey" id="spanNroSucursal"></span>
+                        </a>
+                        <ul class="dropdown-menu-right dropdown-navbar dropdown-menu dropdown-caret dropdown-close">
+                            <li class="dropdown-header">
+                                Sucursales del Usuario
+                            </li>
+
+
+                            <li class="dropdown-content ace-scroll" style="position: relative;">
+                                <div class="scroll-track" style="display: none;"><div class="scroll-bar"></div></div><div class="scroll-content">
+                                    <ul class="dropdown-menu dropdown-navbar" id="mnuSucursales">
+                                        <!--ko if: _MenuSucursalVM.usuario_sucursales().length>0 -->
+                                        <!--ko foreach:_MenuSucursalVM.usuario_sucursales()-->
+                                        <li>
+                                            <a href="#" data-bind="click:_MenuSucursalVM.SucursalSelected">
+                                                <div class="clearfix">
+                                                    <span class="pull-left sucursal-name" data-bind="text:RAZON_SOCIAL"></span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <!-- /ko -->
+                                        <!-- /ko -->
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <!--USUARIO-->
+                    <li class="light-blue dropdown-modal">
+                        <a data-toggle="dropdown" href="#" class="dropdown-toggle">
+                            <span class="user-info">
+                                <small id="usuarioHeader" style="font-size:18px;"></small>
+                            </span>
+                            <i class="ace-icon fa fa-caret-down"></i>
+                        </a>
+                        <ul class="user-menu dropdown-menu-right dropdown-menu dropdown-yellow dropdown-caret dropdown-close">
+                            <li>
+                                <a href="#" id="btnCambiarContrasenia">
+                                    <i class="ace-icon fa fa-shield"></i>
+                                    Cambiar Contraseña
+                                </a>
+                            </li>
+
+                            <!--<li>
+                                <a href="profile.html">
+                                    <i class="ace-icon fa fa-user"></i>
+                                    Datos de Usua
+                                </a>
+                            </li>-->
+
+                            <li class="divider"></li>
+
+                            <li>
+                                <a href="#" id="btnCerrarSession">
+                                    <i class="ace-icon fa fa-sign-out"></i>
+                                    Salir
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!--HEADER-->
+    <div class="main-container ace-save-state" id="main-container">
+        <script type="text/javascript">
+            try{ace.settings.loadState('main-container')}catch(e){}
+        </script>
+        <!--MENU-->
+        <div id="sidebar" class="sidebar responsive ace-save-state">
+            <script type="text/javascript">
+                try{ace.settings.loadState('sidebar')}catch(e){}
+            </script>
+            <!--DESPLEGAR MENU-->
+            <div class="sidebar-toggle sidebar-collapse" id="sidebar-collapse">
+                <i id="sidebar-toggle-icon"
+                   class="ace-icon fa fa-angle-double-left ace-save-state"
+                   data-icon1="ace-icon fa fa-angle-double-left" 
+                   data-icon2="ace-icon fa fa-angle-double-right"></i>
+            </div>
+            <!--DESPLEGAR MENU-->
+            <!--LISTA MENU-->
+            <ul class="nav nav-list" id="menuList">
+                @Html.Action("Menu", "App")
+            </ul>
+            <!--LISTA MENU-->
+
+        </div>
+        <!--MENU-->
+        <!--CONTENIDO BODY-->
+        <div class="main-content">
+            <div class="main-content-inner">
+                <!-- BREADCRUMB -->
+                <div class="breadcrumbs ace-save-state" id="breadcrumbs">
+                    <div class="col-lg-3 col-md-6">
+                        <ul class="breadcrumb">
+                            <li>
+                                <i class="ace-icon fa fa-home home-icon"></i>
+                                <a href="#">Home</a>
+                            </li>
+                            <li class="active">Dashboard</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-9 col-md-6">
+                        @Html.Action("HeaderButton", "App")
+                    </div>
+                   
+
+                </div>
+                <!-- BREADCRUMB -->
+                <div class="page-content" id="bodyContent">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+        <!--CONTENIDO BODY-->
+        <!--FOOTER-->
+        <div class="footer">
+            <div class="footer-inner">
+                <div class="footer-content">
+                    <span class="bigger-120">
+                        <span class="blue bolder">Sistemas Ventas</span>
+                        &copy; 2026
+                    </span>
+                </div>
+            </div>
+        </div>
+        <!--FOOTER-->
+        <a href="#" id="btn-scroll-up" class="btn-scroll-up btn btn-sm btn-inverse">
+            <i class="ace-icon fa fa-angle-double-up icon-only bigger-110"></i>
+        </a>
+    </div>
+
+    <div>
+        @Html.Partial("_MessageAlert")
+        @Html.Partial("_MessageConfirm")
+        @Html.Partial("_ReportPanel")
+        @{
+            Html.RenderPartial("_CambiarContrasenia");
+            Html.RenderPartial("_LoginAgain");
+        }
+    </div>
+</body>
+</html>

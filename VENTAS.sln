@@ -1,0 +1,124 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VENTAS.Presentacion.Web", "VENTAS.Presentacion.Web\VENTAS.Presentacion.Web.csproj", "{35EA917A-7F6F-4A65-A997-9B5AE4C186A1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01.Presentacion", "01.Presentacion", "{66649105-5B32-42A7-9E2C-12A854728A53}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "02.Servicios", "02.Servicios", "{A1A64D9B-3C8C-4825-B9FA-E42131EDBA59}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "03.Infraestructura", "03.Infraestructura", "{2E33BCE9-F7D6-4CDC-8EDC-59AA6F77703F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04.Dominio", "04.Dominio", "{F32CBEBE-2841-4125-B16A-1505FA7FACDB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VENTAS.Dominio", "VENTAS.Dominio\VENTAS.Dominio.csproj", "{74F10046-4314-40D2-9CD9-66BD900C048A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VENTAS.Infraestructura", "VENTAS.Infraestructura\VENTAS.Infraestructura.csproj", "{D4300ED3-CDAE-430E-ADA1-F6830D12828D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VENTAS.Servicio", "VENTAS.Servicio\VENTAS.Servicio.csproj", "{85155C6A-0189-4D27-8F0A-5554DAAD4203}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VENTAS.Infraestructura.Certificado", "VENTAS.Infraestructura.Certificado\VENTAS.Infraestructura.Certificado.csproj", "{407F773F-5B1A-4042-8103-3D57D36780DE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "05.Test", "05.Test", "{78FD41E7-5A44-49E9-97B4-023ABAE4B1ED}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VENTAS.Test.Console", "VENTAS.Test.Console\VENTAS.Test.Console.csproj", "{5B28CC0D-0FD0-4EB8-BA0E-AD5BAD916123}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VENTAS.Infraestructura.CertificadoService", "VENTAS.Infraestructura.CertificadoService\VENTAS.Infraestructura.CertificadoService.csproj", "{4394FBDF-D33C-4AC4-BA40-380E4419B728}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "06.Utilitarios", "06.Utilitarios", "{75048300-8FD1-466E-AC54-7E4EB3416A12}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ventas.Utilitarios.CleanArchivosPlanos", "Ventas.Utilitarios.CleanArchivosPlanos\Ventas.Utilitarios.CleanArchivosPlanos.csproj", "{598F10FD-431E-41BF-B2AF-066D9198CADA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{35EA917A-7F6F-4A65-A997-9B5AE4C186A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{35EA917A-7F6F-4A65-A997-9B5AE4C186A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{35EA917A-7F6F-4A65-A997-9B5AE4C186A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{35EA917A-7F6F-4A65-A997-9B5AE4C186A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{74F10046-4314-40D2-9CD9-66BD900C048A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74F10046-4314-40D2-9CD9-66BD900C048A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74F10046-4314-40D2-9CD9-66BD900C048A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74F10046-4314-40D2-9CD9-66BD900C048A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D4300ED3-CDAE-430E-ADA1-F6830D12828D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4300ED3-CDAE-430E-ADA1-F6830D12828D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D4300ED3-CDAE-430E-ADA1-F6830D12828D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D4300ED3-CDAE-430E-ADA1-F6830D12828D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{85155C6A-0189-4D27-8F0A-5554DAAD4203}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{85155C6A-0189-4D27-8F0A-5554DAAD4203}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{85155C6A-0189-4D27-8F0A-5554DAAD4203}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{85155C6A-0189-4D27-8F0A-5554DAAD4203}.Release|Any CPU.Build.0 = Release|Any CPU
+		{407F773F-5B1A-4042-8103-3D57D36780DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{407F773F-5B1A-4042-8103-3D57D36780DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{407F773F-5B1A-4042-8103-3D57D36780DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{407F773F-5B1A-4042-8103-3D57D36780DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B28CC0D-0FD0-4EB8-BA0E-AD5BAD916123}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B28CC0D-0FD0-4EB8-BA0E-AD5BAD916123}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B28CC0D-0FD0-4EB8-BA0E-AD5BAD916123}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B28CC0D-0FD0-4EB8-BA0E-AD5BAD916123}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4394FBDF-D33C-4AC4-BA40-380E4419B728}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4394FBDF-D33C-4AC4-BA40-380E4419B728}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4394FBDF-D33C-4AC4-BA40-380E4419B728}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4394FBDF-D33C-4AC4-BA40-380E4419B728}.Release|Any CPU.Build.0 = Release|Any CPU
+		{598F10FD-431E-41BF-B2AF-066D9198CADA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{598F10FD-431E-41BF-B2AF-066D9198CADA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{598F10FD-431E-41BF-B2AF-066D9198CADA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{598F10FD-431E-41BF-B2AF-066D9198CADA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{35EA917A-7F6F-4A65-A997-9B5AE4C186A1} = {66649105-5B32-42A7-9E2C-12A854728A53}
+		{74F10046-4314-40D2-9CD9-66BD900C048A} = {F32CBEBE-2841-4125-B16A-1505FA7FACDB}
+		{D4300ED3-CDAE-430E-ADA1-F6830D12828D} = {2E33BCE9-F7D6-4CDC-8EDC-59AA6F77703F}
+		{85155C6A-0189-4D27-8F0A-5554DAAD4203} = {A1A64D9B-3C8C-4825-B9FA-E42131EDBA59}
+		{407F773F-5B1A-4042-8103-3D57D36780DE} = {2E33BCE9-F7D6-4CDC-8EDC-59AA6F77703F}
+		{5B28CC0D-0FD0-4EB8-BA0E-AD5BAD916123} = {78FD41E7-5A44-49E9-97B4-023ABAE4B1ED}
+		{4394FBDF-D33C-4AC4-BA40-380E4419B728} = {2E33BCE9-F7D6-4CDC-8EDC-59AA6F77703F}
+		{598F10FD-431E-41BF-B2AF-066D9198CADA} = {75048300-8FD1-466E-AC54-7E4EB3416A12}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 9
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://almir616.visualstudio.com/
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = VENTAS.Dominio\\VENTAS.Dominio.csproj
+		SccProjectTopLevelParentUniqueName1 = VENTAS.sln
+		SccProjectName1 = VENTAS.Dominio
+		SccLocalPath1 = VENTAS.Dominio
+		SccProjectUniqueName2 = VENTAS.Infraestructura\\VENTAS.Infraestructura.csproj
+		SccProjectTopLevelParentUniqueName2 = VENTAS.sln
+		SccProjectName2 = VENTAS.Infraestructura
+		SccLocalPath2 = VENTAS.Infraestructura
+		SccProjectUniqueName3 = VENTAS.Servicio\\VENTAS.Servicio.csproj
+		SccProjectTopLevelParentUniqueName3 = VENTAS.sln
+		SccProjectName3 = VENTAS.Servicio
+		SccLocalPath3 = VENTAS.Servicio
+		SccProjectUniqueName4 = VENTAS.Presentacion.Web\\VENTAS.Presentacion.Web.csproj
+		SccProjectTopLevelParentUniqueName4 = VENTAS.sln
+		SccProjectName4 = VENTAS.Presentacion.Web
+		SccLocalPath4 = VENTAS.Presentacion.Web
+		SccProjectUniqueName5 = VENTAS.Infraestructura.Certificado\\VENTAS.Infraestructura.Certificado.csproj
+		SccProjectTopLevelParentUniqueName5 = VENTAS.sln
+		SccProjectName5 = VENTAS.Infraestructura.Certificado
+		SccLocalPath5 = VENTAS.Infraestructura.Certificado
+		SccProjectUniqueName6 = VENTAS.Test.Console\\VENTAS.Test.Console.csproj
+		SccProjectTopLevelParentUniqueName6 = VENTAS.sln
+		SccProjectName6 = VENTAS.Test.Console
+		SccLocalPath6 = VENTAS.Test.Console
+		SccProjectUniqueName7 = VENTAS.Infraestructura.CertificadoService\\VENTAS.Infraestructura.CertificadoService.csproj
+		SccProjectTopLevelParentUniqueName7 = VENTAS.sln
+		SccProjectName7 = VENTAS.Infraestructura.CertificadoService
+		SccLocalPath7 = VENTAS.Infraestructura.CertificadoService
+		SccProjectUniqueName8 = Ventas.Utilitarios.CleanArchivosPlanos\\Ventas.Utilitarios.CleanArchivosPlanos.csproj
+		SccProjectTopLevelParentUniqueName8 = VENTAS.sln
+		SccProjectName8 = Ventas.Utilitarios.CleanArchivosPlanos
+		SccLocalPath8 = Ventas.Utilitarios.CleanArchivosPlanos
+	EndGlobalSection
+EndGlobal

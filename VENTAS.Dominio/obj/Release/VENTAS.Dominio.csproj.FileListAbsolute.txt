@@ -1,0 +1,5 @@
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\bin\Release\VENTAS.Dominio.dll
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\bin\Release\VENTAS.Dominio.pdb
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\obj\Release\VENTAS.Dominio.dll
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\obj\Release\VENTAS.Dominio.pdb
+D:\TFS\VILIANGMART\CODIGO\V1.1\VENTAS.Dominio\obj\Release\VENTAS.Dominio.csprojResolveAssemblyReference.cache

@@ -1,0 +1,725 @@
+﻿<div class="page-header">
+    <h1>Pedidos</h1>
+</div>
+<div class="row" id="divPedido">
+    <!--BUSQUEDA-->
+    <div class="col-xs-12" id="divPedidoBusqueda">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="datagrid">
+                    <table id="tblPedido">
+                        <caption>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <div class="form-inline">
+                                        <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_PedidoVM.Buscar">
+                                            <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                        </button>
+                                        <input type="text" id="txtNroPedidoFiltro" class="form-control input-large" placeholder="N° Pedido" maxlength="16" style="max-width:120px" />
+                                        <div class='input-group date'>
+                                            <input type="text" class="form-control" id="txtFechaPedidoFiltro" placeholder="dd/mm/yyyy" maxlength="10" style="max-width:100px" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-xs-2">
+
+                                    <!--BOTONES-->
+                                    <div class="dt-buttons btn-overlap btn-group pull-right">
+                                        <button class="btn btn-success" title="Nuevo" data-bind="click:_PedidoVM.Nuevo">
+                                            <i class="ace-icon fa fa-plus bigger-120"></i>Nuevo Pedido
+                                        </button>
+                                    </div>
+                                    <!--BOTONES-->
+                                </div>
+                            </div>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>N° DOC. CLIENTE</th>
+                                <th>CLIENTE</th>
+                                <th>N° PEDIDO</th>
+                                <th>FECHA</th>
+                                <th>TOTAL S/.</th>
+                                <th>TIPO COMPROBANTE</th>
+                                <th>COMPROBANTE</th>
+                                <th>VENDEDOR</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>                            
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="9">
+                                    <datagrid-pagination params='observableGrid:_PedidoVM.Grilla'></datagrid-pagination>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!--MANTENIMIENTO-->
+    <div class="col-xs-12" id="divPedidoMantenimiento" style="display:none">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="widget-box">
+                            <div class="widget-header widget-header-small">
+                                <div class="widget-title smaller">
+                                    <div class="form-horizontal">
+                                        <span>Datos del Pedido</span>
+                                        <div style="position: relative; float: right;right: 1px">
+                                            <a class="btn btn-success btn-minier" title="Nueva Venta" data-bind="click:_PedidoVM.LimpiarDatos">
+                                                <i class="ace-icon fa fa-cart-plus bigger-180"></i>
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="widget-body">
+                                <div class="widget-main">
+                                    <form id="frmPedido">
+                                        <!--1RA FILA-->
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label>N° Pedido de Venta</label>
+                                                <input type="text" class="form-control" data-bind="value:_PedidoVM.Pedido().NUMERO_PEDIDO" disabled="disabled" placeholder="autogenerado" />
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label>Fecha</label>
+                                                <div class='input-group date'>
+                                                    <input type="text" class="form-control" data-bind="value:_PedidoVM.Pedido().FECHA_PEDIDO" id="txtFechaPedido" name="txtFechaPedido" disabled />
+                                                    <span class="input-group-addon">
+                                                        <span class="glyphicon glyphicon-calendar"></span>
+                                                    </span>
+                                                </div>
+                                                <label id="txtFechaPedido-error" class="error help-block" for="txtFechaPedido" style="display: none; color: #a94442"></label>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label>Tipo de Venta</label>
+                                                <select class="form-control" name="ddlTipoVenta"
+                                                        data-bind="options: _PedidoVM.TipoVenta,
+                                                                   optionsText: 'TEXTO_ENUMERADO',
+                                                                   optionsValue: 'VALOR_ENUMERADO',
+                                                                   value:_PedidoVM.Pedido().ID_TIPO_VENTA,
+                                                                   event:{change:_PedidoVM.TipoVentaChange}"></select>
+                                            </div>
+                                        </div>
+
+                                        <hr style="border-top-color: #7aa1b4;" />
+                                        <!--3RA FILA-->
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label>Sub Total:</label>
+                                                <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_PedidoVM.SubTotal())" style="background-color: #fcf8e3 !important; text-align: right; font-weight: bold;color:#ab4842 !important; font-size: 18px;border-color:#ab4842" />
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label data-bind="text:'IGV '+CONF.PARAMETROS.USUARIO_SUCURSAL_SELECTED.IMPUESTO+'%'"></label>
+                                                <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_PedidoVM.Impuesto())" style="background-color: #fcf8e3 !important; text-align: right; font-weight: bold;color:#ab4842 !important;font-size: 18px;border-color:#ab4842" />
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label>Total Pagar S/.</label>
+                                                <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_PedidoVM.TotalPagar())" style="background-color: #edf3ea !important; text-align: right; font-weight: bold;color:#7b9e6c !important; font-size: 20px;border-color: #87b87f" />
+                                            </div>
+                                        </div>
+
+                                        <hr style="border-top-color: #7aa1b4;" />
+                                        <!--5TA FILA-->
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <button class="btn btn-sm btn-yellow" title="Registrar Pedido" data-bind="click:_PedidoVM.RegistrarPedido,visible:_PedidoVM.Pedido().ID_VENTA()==''">
+                                                    <i class="ace-icon fa fa-shopping-bag bigger-120"></i> Registrar Pedido
+                                                </button>
+
+                                                <button class="btn btn-sm btn-danger" title="Salir" data-bind="click:_PedidoVM.Cancelar">
+                                                    <i class="ace-icon fa fa-window-close-o bigger-120"></i> Salir
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-sm-6">
+                <!--AGREGAR ARTICULOS -->
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="widget-box">
+                            <div class="widget-header widget-header-small">
+                                <div class="widget-title smaller">Articulos</div>
+                            </div>
+                            <div class="widget-body">
+                                <div class="widget-main">
+                                    <div class="datagrid">
+                                        <table>
+                                            <caption>
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <div class="form-inline">
+                                                            <button class="btn btn-sm btn-success" title="Buscar" data-bind="click:_PedidoVM.BuscarArticulos">
+                                                                <i class="ace-icon fa fa-search bigger-120"></i> Buscar
+                                                            </button>
+                                                            <input type="text" id="txtArticuloNombre" class="form-control input-large" placeholder="digite un algo a buscar" />
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </caption>
+                                            <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>NOMBRE</th>
+                                                    <th>CODIGO</th>
+                                                    @*<th>DESCRIPCION</th>*@
+                                                    <th>STOCK</th>
+                                                    <th>VENTA x MAYOR S/.</th>
+                                                    <th>VENTA x MENOR S/.</th>
+                                                    <th>VENTA a CREDITO S/.</th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!--ko if: _PedidoVM.ArticulosBusqueda().Data().length>0 -->
+                                                <!--ko foreach:_PedidoVM.ArticulosBusqueda().Data()-->
+                                                <tr>
+                                                    <td style="width: 50px">
+                                                        <div class="hidden-sm hidden-xs action-buttons">
+                                                            <!--ko if: STOCK_TOTAL>0 -->
+                                                            <a class="green" data-bind="click:_PedidoVM.AgregarArticulo" title="Agregar Articulo">
+                                                                <i class="ace-icon fa fa-plus bigger-130"></i>
+                                                            </a>
+                                                            <a class="red" data-bind="click:_PedidoVM.AgregarObsequio" title="Agregar Obsequio">
+                                                                <i class="ace-icon fa fa-gift bigger-130"></i>
+                                                            </a>
+                                                            <!-- /ko -->
+                                                            <!--ko if: STOCK_TOTAL<=0 -->
+                                                            <a class="red" title="Articulo no disponible">
+                                                                <i class="ace-icon fa fa-ban bigger-130"></i>
+                                                            </a>
+                                                            <!-- /ko -->
+                                                        </div>
+                                                        <div class="hidden-md hidden-lg">
+                                                            <div class="inline pos-rel">
+                                                                <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                                    <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                                                </button>
+
+                                                                <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+                                                                    <!--ko if: STOCK_TOTAL>0 -->
+                                                                    <li>
+
+                                                                        <a class="green" data-bind="click:_PedidoVM.AgregarArticulo" title="Agregar Articulo">
+                                                                            <i class="ace-icon fa fa-plus bigger-130"></i>
+                                                                        </a>
+
+                                                                    </li>
+                                                                    <li>
+
+                                                                        <a class="red" data-bind="click:_PedidoVM.AgregarObsequio" title="Agregar Obsequio">
+                                                                            <i class="ace-icon fa fa-gift bigger-130"></i>
+                                                                        </a>
+
+                                                                    </li>
+                                                                    <!-- /ko -->
+                                                                    <!--ko if: STOCK_TOTAL<=0 -->
+                                                                    <li>
+                                                                        <a class="red" title="Articulo no disponible">
+                                                                            <i class="ace-icon fa fa-ban bigger-130"></i>
+                                                                        </a>
+                                                                    </li>
+                                                                    <!-- /ko -->
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+
+                                                    </td>
+                                                    <td class="text-left" data-bind="text:NOMBRE"></td>
+                                                    <td class="text-left" data-bind="text:CODIGO"></td>
+                                                    @*<td class="text-left" data-bind="text:DESCRIPCION"></td>*@
+                                                    <td class="text-right" data-bind="text:formatoMilesEntero(STOCK_TOTAL)" style="font-size: 16px;font-weight: bold"></td>
+                                                    <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_DISTRIBUIDOR)" style="color: red; font-size: 16px;font-weight: bold"></td>
+                                                    <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_PUBLICO)" style="color: #7b9e6c; font-size: 16px;font-weight: bold"></td>
+                                                    <td class="text-right" data-bind="text:formatoMilesDecimal(PRECIO_VENTA_CREDITO)" style="color: #7b9e6c; font-size: 16px;font-weight: bold"></td>
+
+                                                </tr>
+                                                <!-- /ko -->
+                                                <!-- /ko -->
+                                                <!-- ko if:  _PedidoVM.ArticulosBusqueda().Data().length==0 -->
+                                                <tr>
+                                                    <td colspan="7">No se encontraron registros</td>
+                                                </tr>
+                                                <!-- /ko -->
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="7">
+                                                        <datagrid-pagination params='observableGrid:_PedidoVM.ArticulosBusqueda'></datagrid-pagination>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="space"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <!--ARTICULOS AGREGADOS-->
+                <div class="datagrid">
+                    <table id="tblArticulosAgregados">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>CODIGO</th>
+                                <th>ARTICULO</th>
+                                <th>DETALLE</th>
+                                <th>CANTIDAD</th>
+                                <th>PRECIO UNITARIO S/.</th>
+
+                                <th>TOTAL S/.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--ko if: _PedidoVM.PedidoDetalle().length>0 -->
+                            <!--ko foreach:_PedidoVM.PedidoDetalle()-->
+                            <tr>
+                                <td style="width: 62px">
+                                    <div class="hidden-sm hidden-xs action-buttons">
+                                        <!--ko if: CODIGO_TRIBUTO_IGV==CONF.CONSTANTE.CODIGO_TRIBUTO_IGV.GRATUITO-->
+                                        <span class="blue fa fa-gift" title="obsequio"></span>
+                                        <!--/ko-->
+                                        <a class="red" data-bind="click:_PedidoVM.EliminarArticulo" title="Eliminar">
+                                            <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                        </a>
+                                    </div>
+                                    <div class="hidden-md hidden-lg">
+                                        <div class="inline pos-rel">
+                                            <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                            </button>
+
+                                            <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                                <li>
+                                                    <!--ko if: CODIGO_TRIBUTO_IGV==CONF.CONSTANTE.CODIGO_TRIBUTO_IGV.GRATUITO-->
+                                                    <span class="blue fa fa-gift" title="obsequio"></span>
+                                                    <!--/ko-->
+                                                    <a class="red" data-bind="click:_PedidoVM.EliminarArticulo" title="Eliminar">
+                                                        <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                    </a>
+
+                                                </li>
+
+
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center" data-bind="text:CODIGO"></td>
+                                <td class="text-left" data-bind="text:NOMBRE" style="width:20% !important"></td>
+                                <td class="text-left" style="width:50% !important">
+                                    <div>
+                                        <input type="text" class="form-control input-sm" name="DETALLE" style="text-align: left" data-bind="value: DETALLE" maxlength="300" />
+                                    </div>
+
+                                </td>
+                                <td class="text-right">
+                                    <div>
+                                        <input type="text" class="form-control input-sm" name="CANTIDAD" style="text-align: right" data-bind="value: CANTIDAD" maxlength="10" />
+                                    </div>
+
+                                </td>
+
+                                <td class="text-right">
+                                    <div>
+                                        <!--ko if: (CONF.PARAMETROS.USUARIO_LOGIN.ID_ROL!=CONF.CONSTANTE.ID_ROL.VENDEDOR && CONF.PARAMETROS.USUARIO_LOGIN.ID_ROL!=CONF.CONSTANTE.ID_ROL.JEFE_VENTAS)-->
+                                        <!--ko if: CODIGO_TRIBUTO_IGV!=CONF.CONSTANTE.CODIGO_TRIBUTO_IGV.GRATUITO-->
+                                        <input type="text" class="form-control input-sm" name="PRECIO_VENTA" style="text-align: right" data-bind="value: PRECIO_VENTA" maxlength="18" />
+                                        <!--/ko-->
+                                        <!--ko if: CODIGO_TRIBUTO_IGV==CONF.CONSTANTE.CODIGO_TRIBUTO_IGV.GRATUITO-->
+                                        <span data-bind="text: PRECIO_VENTA" style="font-size: 14px"></span>
+                                        <!--/ko-->
+                                        <!--/ko-->
+                                        <!--ko if: (CONF.PARAMETROS.USUARIO_LOGIN.ID_ROL==CONF.CONSTANTE.ID_ROL.VENDEDOR || CONF.PARAMETROS.USUARIO_LOGIN.ID_ROL==CONF.CONSTANTE.ID_ROL.JEFE_VENTAS)-->
+                                        <span data-bind="text: PRECIO_VENTA" style="font-size: 14px"></span>
+                                        <!--/ko-->
+                                    </div>
+
+                                </td>
+
+                                <td class="text-right" data-bind="text:formatoMilesDecimal(TOTAL_PRECIO_VENTA())"></td>
+
+                            </tr>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko if: _PedidoVM.PedidoDetalle().length==0 -->
+                            <tr>
+                                <td colspan="8">No se encontraron registros</td>
+                            </tr>
+                            <!-- /ko -->
+                        </tbody>
+                        <tfoot class="paginacion2">
+                            <tr>
+                                <td colspan="8">
+                                    <div>
+                                        <span data-bind="text:_PedidoVM.PedidoDetalle().length+' articulos'"></span>
+                                    </div>
+                                </td>
+
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <!--REGISTRAR PEDIDO-->
+    <div id="divRegistrarPedido">
+        <div class="row">
+            <form id="frmRegistrarPedido">
+                <!--DATOS PEDIDO-->
+                <div class="form-row">
+                    @*<div class="col-sm-4">
+                            <label>Tipo de Venta</label>
+                            <select class="form-control" name="ddlTipoVenta" data-bind="options: _PedidoVM.TipoVenta, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO',value:_PedidoVM.Pedido().ID_TIPO_VENTA"></select>
+                        </div>*@
+                    <div class="col-sm-4">
+                        <label>Tipo Comprobante</label>
+                        <select class="form-control" name="ddlComprobanteVenta" data-bind="options: _PedidoVM.Comprobantes, optionsText: 'TEXTO_ENUMERADO', optionsValue: 'VALOR_ENUMERADO', value:_PedidoVM.Pedido().ID_TIPO_COMPROBANTE_VENTA"></select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Total Pedido S/.</label>
+                        <input type="text" class="form-control" disabled="disabled" data-bind="value:formatoMilesDecimal(_PedidoVM.TotalPagar())" style="background-color: #edf3ea !important; text-align: right; font-weight: bold; color: #7b9e6c !important; font-size: 26px; border-color: #87b87f">
+                    </div>
+
+                    <div class="col-sm-4" data-bind="visible:_PedidoVM.Pedido().ID_TIPO_VENTA()==CONF.CONSTANTE.ID_TIPO_VENTA.CREDITO">
+                        <label>Días de Crédito</label>
+                        <select class="form-control" name="ddlDiasCredito"
+                                data-bind="options: _PedidoVM.ListaDiasCredito,
+                                optionsText: 'TEXTO_ENUMERADO',
+                                optionsValue: 'VALOR_ENUMERADO',
+                                optionsCaption:'--Seleccione--',
+                                value:_PedidoVM.Pedido().DIAS_CREDITO"></select>
+                    </div>
+                </div>
+                <hr style="border-top-color: #7aa1b4;" />
+                <!--VENDEDOR-->
+                <div class="form-row" data-bind="visible:CONF.PARAMETROS.USUARIO_LOGIN.ID_ROL!='3'">
+                    <div class="col-sm-12">
+                        <label>Vendedor</label>
+                        <select class="form-control" name="ddlVendedor" data-bind="options: _PedidoVM.Vendedores, optionsText: 'NOMBRES_COMPLETO', optionsValue: 'ID_EMPLEADO_SUCURSAL',value:_PedidoVM.Pedido().ID_EMPLEADO_SUCURSAL,optionsCaption: '-- Seleccione un Vendedor --'"></select>
+                    </div>
+                </div>
+
+                <hr style="border-top-color: #7aa1b4;" />
+                <!--CLIENTE-->
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <label>Cliente</label>
+                        <div class='input-group'>
+                            <input type="text" class="form-control" id="txtClienteAutoComplete" data-bind="value:_PedidoVM.Pedido().CLIENTE_NOMBRE" placeholder="Escriba el nombre o número de documento del cliente" />
+                            <span class="input-group-addon btn-info" style="cursor: pointer; color: #ffffff" title="Agregar Nuevo Cliente">
+                                <span class="ace-icon fa fa-search"></span>
+                            </span>
+                        </div>
+                        <label id="txtClienteAutoComplete-error" class="error help-block" for="txtClienteAutoComplete" style="display: none; color: #a94442"></label>
+                        <label id="txtClienteAutoComplete-detalle"></label>
+                    </div>
+                </div>
+
+                <!--UBIGEO-->
+                <div class="form-row">
+                    <div class="col-sm-4">
+                        <label>Departamento</label>
+                        <select class="form-control" name="ddlDepartamentoVenta" data-bind="options: _PedidoVM.Departamentos, optionsText: 'DEPARTAMENTO', optionsValue: 'UBIGEO',value:_PedidoVM.Pedido().DEPARTAMENTO,optionsCaption: '-- Seleccione un Deparatmento --',event:{change:_PedidoVM.DepartamentosChange}"></select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Provincia</label>
+                        <select class="form-control" name="ddlProvinciaVenta" data-bind="options: _PedidoVM.Provincias, optionsText: 'PROVINCIA', optionsValue: 'UBIGEO',value:_PedidoVM.Pedido().PROVINCIA,optionsCaption: '-- Seleccione una Provincia --',event:{change:_PedidoVM.ProvinciasChange}"></select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Distrito</label>
+                        <select class="form-control" name="ddlDistritoVenta" data-bind="options: _PedidoVM.Distritos, optionsText: 'DISTRITO', optionsValue: 'UBIGEO',value:_PedidoVM.Pedido().UBIGEO,optionsCaption: '-- Seleccione un Distrito --'"></select>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!--CLIENTE-->
+    <div id="divClienteModal">
+        <div class="row">
+            <form id="frmCliente">
+                <div class="form-row">
+
+                    <div class="col-sm-4">
+                        <label>Tipo Documento</label>
+                        <select class="form-control"
+                                data-bind="options: _PedidoVM.TipoDocumento,
+                                            optionsText: 'TEXTO_ENUMERADO',
+                                            optionsValue: 'VALOR_ENUMERADO',
+                                            value:_PedidoVM.Cliente().ID_TIPO_DOCUMENTO,
+                                            event:{change:_PedidoVM.TipoDocumentoChange},
+                                            enable:(_PedidoVM.Cliente().ID_PERSONA()=='' || (_PedidoVM.Cliente().ID_PERSONA()!='' && _PedidoVM.Cliente().VALIDADO_RENIEC()==false) || _PedidoVM.Cliente().ID_TIPO_DOCUMENTO()==CONF.CONSTANTE.TIPO_DOCUMENTO.RUC)"></select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>N° Documento</label>
+                        <div class="input-group">
+                            <input type="text" id="txtNroDocumento" name="txtNroDocumento" class="form-control input-sm"
+                                   data-bind="value:_PedidoVM.Cliente().NUMERO_DOCUMENTO,
+                                              enable:((_PedidoVM.Cliente().ID_PERSONA()=='' && _PedidoVM.Cliente().VALIDADO_RENIEC()==false) || _PedidoVM.Cliente().ID_TIPO_DOCUMENTO()==CONF.CONSTANTE.TIPO_DOCUMENTO.RUC)"
+                                   maxlength="18" />
+                            <span class="input-group-btn" data-bind="visible:(_PedidoVM.Cliente().ID_TIPO_DOCUMENTO()==CONF.CONSTANTE.TIPO_DOCUMENTO.DNI && (_PedidoVM.Cliente().ID_PERSONA()=='' || _PedidoVM.Cliente().VALIDADO_RENIEC()==false))">
+                                <button class="btn btn-xs btn-info" type="button"
+                                        data-bind="visible:_PedidoVM.Cliente().VALIDADO_RENIEC()==false,click:_PedidoVM.BuscarPersona">
+                                    <span class="fa fa-search"></span>
+                                </button>
+                                <button class="btn btn-xs btn-danger" type="button"
+                                        data-bind="visible:_PedidoVM.Cliente().VALIDADO_RENIEC()==true,click:_PedidoVM.LimpiarPersona">
+                                    <span class="fa fa-trash"></span>
+                                </button>
+                            </span>
+                        </div>
+                        <label id="txtNroDocumento-error" class="error help-block" for="txtNroDocumento" style="display: none"></label>
+                    </div>
+
+                </div>
+                <div class="form-row personaNatural">
+                    <div class="col-sm-4">
+                        <label>Nombres</label>
+                        <input type="text" name="txtNombre" class="form-control input-sm"
+                               data-bind="value:_PedidoVM.Cliente().NOMBRES,enable:_PedidoVM.Cliente().VALIDADO_RENIEC()==false"
+                               maxlength="100" disabled="disabled" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Apellido Paterno</label>
+                        <input type="text" name="txtApellidoPaterno" class="form-control input-sm"
+                               data-bind="value:_PedidoVM.Cliente().APELLIDO_PATERNO,enable:_PedidoVM.Cliente().VALIDADO_RENIEC()==false"
+                               maxlength="100" disabled="disabled" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Apellido Materno</label>
+                        <input type="text" name="txtApellidoMaterno" class="form-control input-sm"
+                               data-bind="value:_PedidoVM.Cliente().APELLIDO_MATERNO,enable:_PedidoVM.Cliente().VALIDADO_RENIEC()==false"
+                               maxlength="100" disabled="disabled" />
+                    </div>
+
+                </div>
+                <div class="form-row personaJuridica" style="display: none">
+                    <div class="col-sm-12">
+                        <label>Razon Social</label>
+                        <input type="text" name="txtNombre" class="form-control input-sm" data-bind="value:_PedidoVM.Cliente().NOMBRES" maxlength="100" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <label>Email</label>
+                        <input type="text" name="txtCorreo" class="form-control input-sm" data-bind="value:_PedidoVM.Cliente().EMAIL" maxlength="50" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-sm-6">
+                        <label>Teléfono</label>
+                        <input type="text" name="txtTelefono" class="form-control input-sm" data-bind="value:_PedidoVM.Cliente().TELEFONO" maxlength="15" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label>Celular</label>
+                        <input type="text" name="txtCelular" class="form-control input-sm" data-bind="value:_PedidoVM.Cliente().CELULAR" maxlength="9" />
+                    </div>
+                </div>
+
+                <div class="space"></div>
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <label>Direcciones</label>
+
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <div class="datagrid">
+
+                            <table>
+                                <caption>
+                                    <div class="row">
+                                        <div class="col-xs-8">
+                                        </div>
+
+                                        <div class="col-xs-4">
+
+                                            <!--BOTONES-->
+                                            <div class="dt-buttons btn-overlap btn-group pull-right">
+                                                <button class="btn btn-sm btn-success"
+                                                        title="Agregar dirección"
+                                                        type="button"
+                                                        data-bind="click:_PedidoVM.NuevoDireccion">
+                                                    <i class="ace-icon fa fa-plus bigger-120"></i>
+                                                </button>
+                                            </div>
+                                            <!--BOTONES-->
+                                        </div>
+
+                                    </div>
+                                </caption>
+                                <thead>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Acción</th>
+                                        <th>Dirección</th>
+                                        <th>Ubicación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!--ko if: _PedidoVM.GrillaDireccion().length>0 -->
+                                    <!--ko foreach:_PedidoVM.GrillaDireccion()-->
+                                    <tr>
+                                        <td data-bind="text:($index()+1)"></td>
+                                        <td>
+                                            <div class="hidden-sm hidden-xs action-buttons">
+                                                @*<a class="green" data-bind="click:_PedidoVM.EditarDomicilio,visible:ACCION()=='L'" title="Editar">
+                                                        <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                    </a>
+                                                    <a class="red" data-bind="click:_PedidoVM.EliminarDomicilio,visible:ACCION()=='L'" title="Eliminar">
+                                                        <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                    </a>
+                                                    <a class="blue" data-bind="click:_PedidoVM.GuardarDomicilio,visible:ACCION()=='E'" title="Guardar">
+                                                        <i class="ace-icon fa fa-save bigger-130"></i>
+                                                    </a>
+                                                    <a class="red" data-bind="click:_PedidoVM.CancelarDomicilio,visible:ACCION()=='E'" title="Cancelar">
+                                                        <i class="ace-icon fa fa-ban bigger-130"></i>
+                                                    </a>*@
+                                                <a class="green" data-bind="click:_PedidoVM.EditarDomicilio" title="Editar">
+                                                    <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                </a>
+                                                <a class="red" data-bind="click:_PedidoVM.EliminarDomicilio" title="Eliminar">
+                                                    <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                </a>
+
+                                            </div>
+                                            @*<div class="hidden-md hidden-lg">
+                                                    <div class="inline pos-rel">
+                                                        <button class="btn btn-minier btn-primary dropdown-toggle" data-toggle="dropdown" data-position="auto">
+                                                            <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                                        </button>
+
+                                                        <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+
+                                                            <li>
+                                                                <a class="green" data-bind="click:_PedidoVM.EditarDomicilio" title="Editar">
+                                                                    <i class="ace-icon fa fa-pencil bigger-130"></i>
+                                                                </a>
+                                                            </li>
+
+                                                            <li>
+                                                                <a class="red" data-bind="click:_PedidoVM.EliminarDomicilio" title="Eliminar">
+                                                                    <i class="ace-icon fa fa-trash-o bigger-130"></i>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>*@
+                                        </td>
+                                        <td>
+                                            <label data-bind="text:DIRECCION"></label>
+                                            @*<input type="text"
+                                                class="form-control"
+                                                name="txtPersonaDireccion"
+                                                data-bind="value:DIRECCION,visible:ACCION()=='E'" />*@
+                                        </td>
+                                        <td>
+                                            <label data-bind="text:UBIGEO_DESC"></label>
+
+                                        </td>
+                                    </tr>
+                                    <!-- /ko -->
+                                    <!-- /ko -->
+                                    <!-- ko if: _PedidoVM.GrillaDireccion().length==0 -->
+                                    <tr>
+                                        <td colspan="4">No se encontraron registros</td>
+                                    </tr>
+                                    <!-- /ko -->
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="4"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @*MODAL DOMICILIO*@
+    <div id="divDomicilioModal">
+        <div class="row">
+            <form id="frmDomicilio">
+                @*DIRECCION*@
+                <div class="form-row">
+                    <div class="col-sm-12">
+                        <label>Dirección</label>
+                        <input type="text" class="form-control input-sm" data-bind="value:_PedidoVM.Domicilio().DIRECCION" name="txtDomicilio" maxlength="100" />
+                    </div>
+                </div>
+                <!--UBIGEO-->
+                <div class="form-row">
+                    <div class="col-sm-4">
+                        <label>Departamento</label>
+                        <select class="form-control" name="ddlDepartamentoDomicilio"
+                                data-bind="options: _PedidoVM.DepartamentosDomicilio,
+                                            optionsText: 'DEPARTAMENTO',
+                                            optionsValue: 'UBIGEO',
+                                            value:_PedidoVM.Domicilio().DEPARTAMENTO,
+                                            optionsCaption: '-- Seleccione --',
+                                            event:{change:_PedidoVM.DepartamentosDomicilioChange}"></select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Provincia</label>
+                        <select class="form-control" name="ddlProvinciaDomicilio" data-bind="options: _PedidoVM.ProvinciasDomicilio, optionsText: 'PROVINCIA', optionsValue: 'UBIGEO',value:_PedidoVM.Domicilio().PROVINCIA,optionsCaption: '-- Seleccione --',event:{change:_PedidoVM.ProvinciasDomicilioChange}"></select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Distrito</label>
+                        <select class="form-control" name="ddlDistritoDomicilio" data-bind="options: _PedidoVM.DistritosDomicilio, optionsText: 'DISTRITO', optionsValue: 'UBIGEO',value:_PedidoVM.Domicilio().UBIGEO,optionsCaption: '-- Seleccione --'"></select>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@Styles.Render("~/Content/css-jquery-ui")
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<script src="~/App_Js/Ventas/Venta/pedido.js"></script>
+@*@Scripts.Render("~/bundles/Pedido/js-Pedido")*@
+
